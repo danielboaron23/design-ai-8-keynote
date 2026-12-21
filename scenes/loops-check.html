@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Loops check · Three Gates</title>
+<style>
+body{margin:0;background:#000;color:#aaa;font:12px/1.4 ui-monospace,Menlo,monospace}
+.g{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+figure{margin:0;position:relative}
+video{display:block;width:100%}
+figcaption{position:absolute;left:6px;top:4px;background:rgba(0,0,0,.7);padding:1px 5px}
+</style>
+</head>
+<body>
+<!-- Working page: every loop next to its neighbours, paused at ?t=seconds (default: playing). Not part of the deck. -->
+<div class="g" id="g"></div>
+<script>
+var names = ['01-airport-four-terminals','02-boarding','03-empty-cockpit','04-cockpit-thesis','05-crew-plane','06-route-map','07-g0-runway','08-g1-three-routes','09-g2-approach','10-three-planes-one-tower','11-dawn-at-the-gate','12-hangar-and-outside','13-blueprint-vs-plane','14-logbook','15-handoff','16-training-stairs','17-the-gate','19-departure-board','21-takeoff-at-dawn','22-curtain-call','23-test-flight','24-away-with-phone','25-empty-cockpit-three-gates'];
+var only = (location.search.match(/[?&]only=([0-9,]+)/) || [])[1];
+var t = (location.search.match(/[?&]t=([0-9.]+)/) || [])[1];
+if (only) document.getElementById('g').style.gridTemplateColumns = '1fr';
+names.forEach(function(n){
+  if (only && only.split(',').indexOf(n.slice(0, 2)) < 0) return;
+  var f = document.createElement('figure'), v = document.createElement('video'), c = document.createElement('figcaption');
+  v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'auto'; v.src = 'loops/' + n + '.mp4';
+  if (t) v.addEventListener('loadedmetadata', function(){ v.currentTime = +t; }); else v.autoplay = true;
+  c.textContent = n; f.appendChild(v); f.appendChild(c); document.getElementById('g').appendChild(f);
+});
+</script>
+</body>
+</html>

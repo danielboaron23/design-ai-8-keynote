@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Draft · the previous conference, one terminal</title>
+<!-- Draft of a NEW slide that goes after "Daniel Boaron" and before "This is how I work today" (four Claude Code terminals).
+     Daniel's idea (26.11): one real-looking Claude Code terminal, and inside it the five nodes of the process he showed at the
+     previous conference, one after the other, as on that deck's workflow slide (~/d2c-conference/index-v4.html).
+     Not part of index.html. The drawing is from Higgsfield; every word is live text; the logos are the files of the previous deck. -->
+<style>
+@font-face{font-family:'Ploni';src:url('../../fonts/ploni-regular.woff2') format('woff2');font-weight:400}
+@font-face{font-family:'Ploni';src:url('../../fonts/ploni-demibold.woff2') format('woff2');font-weight:500 600}
+@font-face{font-family:'Ploni';src:url('../../fonts/ploni-bold.woff2') format('woff2');font-weight:700 800}
+@font-face{font-family:'ElmsSans';src:url('../../fonts/ElmsSans-VariableFont_wght.ttf') format('truetype');font-weight:100 900}
+@font-face{font-family:'JetBrains Mono';src:url('../../fonts/JetBrainsMono-Regular.ttf') format('truetype');font-weight:400}
+:root{--ink:#07070A;--paper:#F4F4F6;--dim:rgba(244,244,246,.6);--line:rgba(244,244,246,.13);--lime:#D6F225;--amber:#FFD79A;
+  --sans:'Ploni','Helvetica Neue',Arial,sans-serif;--lat:'ElmsSans','Helvetica Neue',Arial,sans-serif;--mono:'JetBrains Mono',ui-monospace,Menlo,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;background:#000;color:var(--paper);font-family:var(--sans);overflow:hidden}
+.slide{position:fixed;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;background:#000}
+.art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bar{position:absolute;inset:0 0 auto 0;height:60px;direction:ltr;display:flex;align-items:center;justify-content:space-between;padding:0 40px;
+  border-bottom:1px solid var(--line);background:rgba(7,7,10,.86);font:400 20px/1 var(--mono);color:var(--dim);letter-spacing:.1em}
+.bar b{color:var(--lime);font-weight:400}
+.head{position:absolute;top:88px;right:96px;left:96px}
+.h2{font:800 60px/1.06 var(--sans);letter-spacing:-.015em}
+.lead{font:400 36px/1.25 var(--sans);color:var(--paper);margin-top:10px}
+.lime{color:var(--lime)}
+
+/* the dark inside of the terminal window, in % of the slide. A terminal reads left to right, like the original slide. */
+.t{position:absolute;left:28.3%;width:68.8%;top:29.4%;height:59.6%;padding:26px 30px 0;direction:ltr;display:flex;flex-direction:column}
+.t small{font:400 17px/1 var(--mono);letter-spacing:.14em;color:var(--amber);text-transform:uppercase}
+.stage{position:relative;margin-top:8px;flex:1}
+.arc{position:absolute;left:0;top:18px;width:100%;height:92px;overflow:visible}
+.arc path{fill:none;stroke:rgba(255,180,60,.75);stroke-width:2;stroke-dasharray:7 7;vector-effect:non-scaling-stroke}
+.opt{position:absolute;left:50%;top:-8px;transform:translateX(-50%);font:400 15px/1 var(--mono);letter-spacing:.2em;color:var(--amber)}
+.pill{position:absolute;top:66px;transform:translateX(-50%);white-space:nowrap;font:400 14px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;
+  color:var(--lime);border:1.5px solid rgba(214,242,37,.6);border-radius:999px;padding:8px 13px 7px;background:#050506}
+.nodes{position:absolute;left:0;right:0;top:112px;display:flex;gap:20px}
+.n{flex:1;min-width:0;border:1.5px solid rgba(244,244,246,.4);border-radius:14px;padding:20px 16px 16px;background:rgba(5,5,6,.6);height:408px}
+.n.opt3{border-color:rgba(255,180,60,.75)}
+.n u{display:block;text-decoration:none;font:400 12.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--amber)}
+.n h3{font:800 22px/1.12 var(--lat);letter-spacing:.01em;text-transform:uppercase;margin-top:9px;min-height:50px}
+.rows{margin-top:14px;padding-top:14px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:9px}
+.r{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:9px;padding:8px 9px;min-height:54px}
+.r img{flex:none;width:30px;height:30px;padding:5px;border-radius:7px;background:#fff;object-fit:contain}
+.r b{display:block;font:700 16px/1.15 var(--lat)}
+.r i{display:block;font:400 11px/1.2 var(--mono);font-style:normal;letter-spacing:.1em;text-transform:uppercase;color:var(--amber);margin-top:3px}
+</style>
+</head>
+<body>
+<div class="slide">
+  <img class="art" src="02a-one-real-terminal.png" alt="">
+  <div class="bar"><span style="letter-spacing:0">פתיחה</span><span>DA 8.0 · THREE GATES <b>●</b></span></div>
+  <div class="head">
+    <div class="h2">בכנס הקודם: תהליך אחד, מטיקט ועד PR.</div>
+    <p class="lead">Skills עשו את העבודה. <span class="lime">אני</span> הפעלתי כל שלב.</p>
+  </div>
+  <div class="t">
+    <small>claude code</small>
+    <div class="stage">
+      <svg class="arc" viewBox="0 0 100 92" preserveAspectRatio="none"><path d="M 30 92 C 30 -22, 70 -22, 70 92"/></svg>
+      <span class="opt">OPTIONAL</span>
+      <span class="pill" style="left:19.4%">Pull Jira ticket</span>
+      <span class="pill" style="left:39.8%">Fix design</span>
+      <span class="pill" style="left:60.2%">Back to Claude</span>
+      <span class="pill" style="left:80.6%">Send PR</span>
+      <div class="nodes">
+        <div class="n"><u>Stage 01 · Trigger</u><h3>Discovery</h3><div class="rows">
+          <div class="r"><img src="prev-conf-logos/jira-logo.svg" alt=""><div><b>Jira</b><i>MCP</i></div></div>
+          <div class="r"><img src="prev-conf-logos/slack-logo.svg" alt=""><div><b>Slack</b><i>MCP</i></div></div>
+          <div class="r"><img src="prev-conf-logos/mixpanel-logo.svg" alt=""><div><b>Mixpanel</b><i>MCP</i></div></div></div></div>
+        <div class="n"><u>Stage 02 · Action</u><h3>Ideation / Design</h3><div class="rows">
+          <div class="r"><img src="prev-conf-logos/claude-color.png" alt=""><div><b>Product Manager Skill</b><i>Lenny skill</i></div></div>
+          <div class="r"><img src="prev-conf-logos/claude-color.png" alt=""><div><b>Product Designer Skill</b><i>UI/UX Pro / Design System</i></div></div>
+          <div class="r"><img src="prev-conf-logos/figma-logo-nobg.png" alt=""><div><b>Figma</b><i>MCP</i></div></div></div></div>
+        <div class="n opt3"><u>Stage 03 · Branch</u><h3>UI Fix</h3><div class="rows">
+          <div class="r"><img src="prev-conf-logos/figma-logo-nobg.png" alt=""><div><b>Figma</b><i>MCP</i></div></div>
+          <div class="r"><img src="prev-conf-logos/figma-ai-logo.svg" alt=""><div><b>Figma AI</b><i>Visual</i></div></div></div></div>
+        <div class="n"><u>Stage 04 · Build</u><h3>Dev Prep / Implement</h3><div class="rows">
+          <div class="r"><img src="prev-conf-logos/claude-color.png" alt=""><div><b>Code Review</b><i>Skill</i></div></div>
+          <div class="r"><img src="prev-conf-logos/claude-color.png" alt=""><div><b>Engineering Lead</b><i>Skill</i></div></div></div></div>
+        <div class="n"><u>Stage 05 · Ship</u><h3>Ship</h3><div class="rows">
+          <div class="r"><img src="prev-conf-logos/github-logo-black.svg" alt=""><div><b>PR by parts</b><i>GitHub</i></div></div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>(function(){var el=document.querySelector('.slide');function fit(){var k=Math.min(innerWidth/1920,innerHeight/1080);el.style.transform=(Math.abs(k-1)<.01)?'':'scale('+k+')';}addEventListener('resize',fit);fit();})();</script>
+</body>
+</html>

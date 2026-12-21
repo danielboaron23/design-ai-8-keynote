@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Draft · four Claude Code terminals, the same process</title>
+<!-- Draft of a NEW slide that goes after the "previous conference" draft (slide-02a) and before "Four terminals. One of me." (the airport slide).
+     Daniel's story (26.11): the same process as at the previous conference, now on four features at once.
+     Same scene as slide-02a: the one big terminal splits into four. Each terminal: a feature, and the same five stages in small,
+     each at a different stage. Not part of index.html. The drawing is from Higgsfield; every word is live text.
+     The four feature names are examples (only Reports is real: it was the demo of the previous conference). -->
+<style>
+@font-face{font-family:'Ploni';src:url('../../fonts/ploni-regular.woff2') format('woff2');font-weight:400}
+@font-face{font-family:'Ploni';src:url('../../fonts/ploni-demibold.woff2') format('woff2');font-weight:500 600}
+@font-face{font-family:'Ploni';src:url('../../fonts/ploni-bold.woff2') format('woff2');font-weight:700 800}
+@font-face{font-family:'ElmsSans';src:url('../../fonts/ElmsSans-VariableFont_wght.ttf') format('truetype');font-weight:100 900}
+@font-face{font-family:'JetBrains Mono';src:url('../../fonts/JetBrainsMono-Regular.ttf') format('truetype');font-weight:400}
+@font-face{font-family:'JetBrains Mono';src:url('../../fonts/JetBrainsMono-Bold.ttf') format('truetype');font-weight:700}
+:root{--ink:#07070A;--paper:#F4F4F6;--dim:rgba(244,244,246,.6);--line:rgba(244,244,246,.13);--lime:#D6F225;--amber:#FFD79A;
+  --sans:'Ploni','Helvetica Neue',Arial,sans-serif;--lat:'ElmsSans','Helvetica Neue',Arial,sans-serif;--mono:'JetBrains Mono',ui-monospace,Menlo,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;background:#000;color:var(--paper);font-family:var(--sans);overflow:hidden}
+.slide{position:fixed;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;background:#000}
+.art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bar{position:absolute;inset:0 0 auto 0;height:60px;direction:ltr;display:flex;align-items:center;justify-content:space-between;padding:0 40px;
+  border-bottom:1px solid var(--line);background:rgba(7,7,10,.86);font:400 20px/1 var(--mono);color:var(--dim);letter-spacing:.1em}
+.bar b{color:var(--lime);font-weight:400}
+.head{position:absolute;top:88px;right:96px;left:96px}
+.h2{font:800 60px/1.06 var(--sans);letter-spacing:-.015em}
+.lead{font:400 36px/1.25 var(--sans);color:var(--paper);margin-top:10px}
+.lime{color:var(--lime)}
+
+/* the dark inside of each of the four windows, in % of the slide. Left to right, like the slide before it. */
+.t{position:absolute;padding:0 30px;direction:ltr;display:flex;flex-direction:column;justify-content:center;gap:16px}
+.c1{left:28.6%;width:32.5%} .c2{left:63.7%;width:33.2%}
+.r1{top:27.8%;height:25%} .r2{top:63%;height:25.2%}
+.t small{font:400 16px/1 var(--mono);letter-spacing:.14em;color:var(--amber);text-transform:uppercase}
+.t h3{font:800 44px/1.05 var(--lat);letter-spacing:-.005em}
+.top{display:flex;align-items:center;justify-content:space-between}
+/* each terminal sits on its own git branch */
+.br{display:inline-flex;align-items:center;gap:7px;font:400 16px/1 var(--mono);color:var(--paper);border:1.5px solid rgba(244,244,246,.3);border-radius:999px;padding:7px 12px 6px}
+.br svg{width:15px;height:15px;fill:none;stroke:var(--lime);stroke-width:1.5;stroke-linecap:round}
+.flow{display:flex;gap:7px;margin-top:6px}
+.flow span{flex:1;text-align:center;white-space:nowrap;font:400 13px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;
+  padding:12px 0 11px;border-radius:8px;border:1.5px solid rgba(244,244,246,.22);color:rgba(244,244,246,.42)}
+.flow span.done{border-color:rgba(255,180,60,.7);color:var(--amber)}
+.flow span.now{border-color:var(--lime);background:var(--lime);color:var(--ink);font-weight:700}
+</style>
+</head>
+<body>
+<div class="slide">
+  <img class="art" src="03a-four-terminals-grid.png" alt="">
+  <div class="bar"><span style="letter-spacing:0">פתיחה</span><span>DA 8.0 · THREE GATES <b>●</b></span></div>
+  <div class="head">
+    <div class="h2">ככה <span class="lime">אני</span> עובד היום.</div>
+    <p class="lead">ארבעה טרמינלים של Claude Code. אותו תהליך, בכל אחד פיצ׳ר אחר.</p>
+  </div>
+  <!-- the four features: examples, Daniel swaps in his own. The lime step is where that feature is now. -->
+  <div class="t c1 r1"><div class="top"><small>claude code</small><span class="br"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="4" cy="3.2" r="1.7"/><circle cx="4" cy="12.8" r="1.7"/><circle cx="12" cy="5.4" r="1.7"/><path d="M4 4.9v6.2M12 7.1c0 2.6-3.2 2.9-6.4 3.6"/></svg>feature/reports</span></div><h3>Reports</h3>
+    <div class="flow"><span class="done">Discovery</span><span class="done">Design</span><span class="done">UI Fix</span><span class="now">Build</span><span>Ship</span></div></div>
+  <div class="t c2 r1"><div class="top"><small>claude code</small><span class="br"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="4" cy="3.2" r="1.7"/><circle cx="4" cy="12.8" r="1.7"/><circle cx="12" cy="5.4" r="1.7"/><path d="M4 4.9v6.2M12 7.1c0 2.6-3.2 2.9-6.4 3.6"/></svg>feature/onboarding</span></div><h3>Onboarding</h3>
+    <div class="flow"><span class="done">Discovery</span><span class="now">Design</span><span>UI Fix</span><span>Build</span><span>Ship</span></div></div>
+  <div class="t c1 r2"><div class="top"><small>claude code</small><span class="br"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="4" cy="3.2" r="1.7"/><circle cx="4" cy="12.8" r="1.7"/><circle cx="12" cy="5.4" r="1.7"/><path d="M4 4.9v6.2M12 7.1c0 2.6-3.2 2.9-6.4 3.6"/></svg>feature/notifications</span></div><h3>Notifications</h3>
+    <div class="flow"><span class="now">Discovery</span><span>Design</span><span>UI Fix</span><span>Build</span><span>Ship</span></div></div>
+  <div class="t c2 r2"><div class="top"><small>claude code</small><span class="br"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="4" cy="3.2" r="1.7"/><circle cx="4" cy="12.8" r="1.7"/><circle cx="12" cy="5.4" r="1.7"/><path d="M4 4.9v6.2M12 7.1c0 2.6-3.2 2.9-6.4 3.6"/></svg>feature/settings</span></div><h3>Settings</h3>
+    <div class="flow"><span class="done">Discovery</span><span class="done">Design</span><span class="done">UI Fix</span><span class="done">Build</span><span class="now">Ship</span></div></div>
+</div>
+<script>(function(){var el=document.querySelector('.slide');function fit(){var k=Math.min(innerWidth/1920,innerHeight/1080);el.style.transform=(Math.abs(k-1)<.01)?'':'scale('+k+')';}addEventListener('resize',fit);fit();})();</script>
+</body>
+</html>

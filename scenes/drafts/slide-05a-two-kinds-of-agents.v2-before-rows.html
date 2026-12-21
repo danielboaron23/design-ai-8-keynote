@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Draft · two kinds of agents</title>
+<!-- Draft of a slide that REPLACES "Five personal agents. Pick one." (slide 5), it is not added next to it.
+     Daniel's request (26.11): separate the friendly, ready-made agents from an agent you build yourself in Claude Code
+     with memory and a harness; then, click by click, each card turns over and shows how you build one in a few sentences,
+     while the other card is blurred.
+     Clicks (arrows, space, PageDown/PageUp or a mouse click): 0 both fronts · 1 the ready-made card turns · 2 the built card turns · 3 both fronts + the punch line.
+     For a still picture: ?s=0..3 (no animation).
+     Not part of index.html. The five characters are the deck's own illustrations (assets/crew). Every word is live text.
+     Open: five or six ready-made agents; the product names are still unverified (see the note on slide 5);
+     the four "how you build a ready-made one" steps are rebuilt from slide 6, Daniel knows the real flow. -->
+<style>
+@font-face{font-family:'Ploni';src:url('../../fonts/ploni-regular.woff2') format('woff2');font-weight:400}
+@font-face{font-family:'Ploni';src:url('../../fonts/ploni-demibold.woff2') format('woff2');font-weight:500 600}
+@font-face{font-family:'Ploni';src:url('../../fonts/ploni-bold.woff2') format('woff2');font-weight:700 800}
+@font-face{font-family:'ElmsSans';src:url('../../fonts/ElmsSans-VariableFont_wght.ttf') format('truetype');font-weight:100 900}
+@font-face{font-family:'JetBrains Mono';src:url('../../fonts/JetBrainsMono-Regular.ttf') format('truetype');font-weight:400}
+:root{--ink:#07070A;--paper:#F4F4F6;--dim:rgba(244,244,246,.6);--line:rgba(244,244,246,.13);--lime:#D6F225;--amber:#FFD79A;
+  --sans:'Ploni','Helvetica Neue',Arial,sans-serif;--lat:'ElmsSans','Helvetica Neue',Arial,sans-serif;--mono:'JetBrains Mono',ui-monospace,Menlo,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;background:#000;color:var(--paper);font-family:var(--sans);overflow:hidden}
+.slide{position:relative;width:1920px;height:1080px;overflow:hidden;background:#000;transform-origin:0 0}
+.bar{position:absolute;inset:0 0 auto 0;height:60px;direction:ltr;display:flex;align-items:center;justify-content:space-between;padding:0 40px;
+  border-bottom:1px solid var(--line);background:rgba(7,7,10,.86);font:400 20px/1 var(--mono);color:var(--dim);letter-spacing:.1em}
+.bar b{color:var(--lime);font-weight:400}
+.h2{position:absolute;top:96px;right:96px;left:96px;font:800 68px/1.06 var(--sans);letter-spacing:-.015em}
+.lime{color:var(--lime)}
+.cols{position:absolute;top:212px;right:96px;left:96px;display:grid;grid-template-columns:1fr 1fr;gap:64px;perspective:2400px}
+
+/* a card with two faces; it turns on its click, and the other card goes out of focus */
+.col{position:relative;height:640px;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.3,.7,.2,1),filter .6s ease,opacity .6s ease}
+.face{position:absolute;inset:0;border:1.5px solid rgba(244,244,246,.22);border-radius:22px;padding:34px 38px 30px;background:#000;
+  backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.face.back{transform:rotateY(180deg)}
+.col.a .face{border-color:rgba(214,242,37,.55)}
+.col.b .face.back{border-color:rgba(255,180,60,.7)}
+.slide[data-s="1"] .col.a,.slide[data-s="2"] .col.b{transform:rotateY(180deg)}
+.slide[data-s="1"] .col.b,.slide[data-s="2"] .col.a{filter:blur(9px);opacity:.3}
+.static .col,.static .punch{transition:none}
+
+.k{font:400 22px/1 var(--mono);color:var(--dim)}
+.col.a .k{color:var(--lime)}
+.col.b .back .k{color:var(--amber)}
+.face h3{font:800 54px/1.05 var(--sans);letter-spacing:-.01em;margin-top:14px}
+.face p{font:400 32px/1.3 var(--sans);color:var(--dim);margin-top:12px}
+.chip{position:absolute;bottom:30px;right:38px;font:500 26px/1 var(--sans);padding:12px 18px 10px;border-radius:999px;border:1.5px solid rgba(244,244,246,.35)}
+.col.a .chip{color:var(--ink);background:var(--lime);border-color:var(--lime)}
+/* ready-made: the five characters of the deck */
+.crew{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:26px;direction:ltr;text-align:center}
+.crew img{display:block;width:100%;height:230px;object-fit:contain;object-position:50% 100%;mix-blend-mode:screen}
+.crew b{display:block;margin-top:10px;font:600 23px/1.1 var(--lat);color:var(--dim);white-space:nowrap}
+.crew .pick b{color:var(--lime)}
+/* built: the terminal is Claude Code itself (the harness); inside it, the three things you write */
+.term{margin-top:26px;border:2px solid rgba(244,244,246,.85);border-radius:16px;overflow:hidden;
+  box-shadow:inset 0 0 0 1px rgba(255,160,40,.5),inset 0 0 34px rgba(255,150,30,.3)}
+.term .tb{height:46px;border-bottom:2px solid rgba(244,244,246,.85);display:flex;align-items:center;gap:8px;padding:0 14px;direction:ltr;
+  background:repeating-linear-gradient(135deg,rgba(244,244,246,.16) 0 2px,transparent 2px 6px)}
+.term .tb i{width:12px;height:12px;border-radius:50%;background:#FFA92E}
+.term .tb span{margin-left:auto;direction:rtl;font:500 22px/1 var(--sans);color:var(--paper);background:#000;padding:6px 12px 5px;border-radius:6px}
+.term .tb span b{font:700 20px/1 var(--lat);color:var(--amber)}
+.part{display:flex;align-items:baseline;gap:18px;padding:16px 22px;border-top:1px solid var(--line)}
+.part:first-of-type{border-top:0}
+.part b{flex:none;width:118px;font:800 30px/1.1 var(--sans);color:var(--amber)}
+.part span{font:400 27px/1.25 var(--sans);flex:1}
+/* the back of a card: how you build one, in a few sentences */
+.how{list-style:none;margin-top:28px;display:flex;flex-direction:column;gap:20px}
+.how li{display:flex;align-items:baseline;gap:18px;font:400 34px/1.25 var(--sans)}
+.how li i{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:700 22px/1 var(--mono);font-style:normal;
+  color:var(--ink);background:var(--lime);transform:translateY(-4px)}
+.col.b .how li i{background:var(--amber)}
+.how li b{font-weight:800}
+.how code{font:400 26px/1 var(--mono);color:var(--amber);direction:ltr;unicode-bidi:isolate}
+.punch{position:absolute;bottom:62px;right:96px;left:96px;font:800 50px/1.1 var(--sans);letter-spacing:-.01em;opacity:0;transform:translateY(14px);
+  transition:opacity .6s ease,transform .7s cubic-bezier(.16,.7,.2,1)}
+.slide[data-s="3"] .punch{opacity:1;transform:none}
+</style>
+</head>
+<body>
+<div class="slide" data-s="0">
+  <div class="bar"><span style="letter-spacing:0">פתיחה</span><span>DA 8.0 · THREE GATES <b>●</b></span></div>
+  <div class="h2">שני סוגים של סוכנים.</div>
+  <div class="cols">
+
+    <div class="col a">
+      <div class="face front">
+        <div class="k">סוג 1</div>
+        <h3>סוכן מוכן</h3>
+        <p>פותחים חשבון, נותנים לו שם ותפקיד, ומדברים איתו.</p>
+        <div class="crew">
+          <div><img src="../../assets/crew/crew-1.jpg" alt=""><b>Muse</b></div>
+          <div><img src="../../assets/crew/crew-2.jpg" alt=""><b>dots</b></div>
+          <div class="pick"><img src="../../assets/crew/crew-3.jpg" alt=""><b>Grok Bot</b></div>
+          <div><img src="../../assets/crew/crew-4.jpg" alt=""><b>Instinct</b></div>
+          <div><img src="../../assets/crew/crew-5.jpg" alt=""><b>Claude Duet</b></div>
+        </div>
+        <span class="chip">מתחילים הערב</span>
+      </div>
+      <div class="face back">
+        <div class="k">סוג 1 · ככה בונים אחד</div>
+        <h3>סוכן מוכן</h3>
+        <ol class="how">
+          <li><i>1</i><span>פותחים בוט חדש, ונותנים לו <b>שם ותפקיד</b>.</span></li>
+          <li><i>2</i><span>כותבים לו במילים רגילות <b>מה העבודה</b>, ואיך אוהבים לעבוד.</span></li>
+          <li><i>3</i><span>מחברים לו את <b>הכלים</b> של הצוות.</span></li>
+          <li><i>4</i><span>מדברים איתו. <b>הוא זוכר</b> מפעם לפעם.</span></li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="col b">
+      <div class="face front">
+        <div class="k">סוג 2</div>
+        <h3>סוכן שבונים בעצמכם</h3>
+        <p>ב-Claude Code. המנוע מוכן, ואתם כותבים את השאר.</p>
+        <div class="term">
+          <div class="tb"><i></i><i></i><i></i><span>Claude Code הוא המנוע שמריץ אותו <b>(harness)</b></span></div>
+          <div class="part"><b>הוראות</b><span>מי הוא, מה התפקיד שלו, ומתי קוראים לו</span></div>
+          <div class="part"><b>זיכרון</b><span>פתקים שהוא קורא בהתחלה וכותב בסוף</span></div>
+          <div class="part"><b>כלים</b><span>החיבורים שלו: Jira, Figma, GitHub</span></div>
+        </div>
+        <span class="chip">שלכם, עד הפרט האחרון</span>
+      </div>
+      <div class="face back">
+        <div class="k">סוג 2 · ככה בונים אחד</div>
+        <h3>סוכן שבונים בעצמכם</h3>
+        <ol class="how">
+          <li><i>1</i><span>כותבים <b>קובץ אחד</b>: מי הוא, ומתי קוראים לו. <code>.claude/agents/pm.md</code></span></li>
+          <li><i>2</i><span>נותנים לו <b>זיכרון</b>: תיקיית פתקים. קורא בהתחלה, כותב בסוף.</span></li>
+          <li><i>3</i><span>מחברים לו <b>כלים</b> (MCP) ומלמדים אותו <b>Skills</b>.</span></li>
+          <li><i>4</i><span><b>Claude Code מריץ אותו.</b> את המנוע לא בונים.</span></li>
+        </ol>
+      </div>
+    </div>
+
+  </div>
+  <div class="punch">היום: הסוג הראשון. בוחרים <span class="lime">אחד</span>, ולוקחים אותו לקצה.</div>
+</div>
+<script>
+(function(){
+  var slide=document.querySelector('.slide'), q=new URLSearchParams(location.search), max=3;
+  var s=Math.max(0,Math.min(max,parseInt(q.get('s')||'0',10)||0));
+  if(q.has('s')) slide.classList.add('static');
+  function set(n){ s=Math.max(0,Math.min(max,n)); slide.dataset.s=s; }
+  set(s);
+  addEventListener('keydown',function(e){
+    if(e.repeat) return;
+    if(['ArrowRight','ArrowDown','PageDown',' ','Enter'].indexOf(e.key)>-1){ slide.classList.remove('static'); set(s+1); e.preventDefault(); }
+    if(['ArrowLeft','ArrowUp','PageUp','Backspace'].indexOf(e.key)>-1){ slide.classList.remove('static'); set(s-1); e.preventDefault(); }
+  });
+  addEventListener('click',function(){ slide.classList.remove('static'); set(s>=max?0:s+1); });
+  // fit the 1920x1080 slide to the window when it is opened on its own
+  function fit(){ var k=Math.min(innerWidth/1920, innerHeight/1080); slide.style.transform = (Math.abs(k-1)<.01)?'':'scale('+k+')'; }
+  addEventListener('resize',fit); fit();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Draft · how our work changed, three stops</title>
+<!-- Draft of THREE new slides (Daniel, 26.11): where the industry is, as a night flight route with three airfields.
+     The same route on all three, a different stop lit each time: ?s=1 Tools · ?s=2 Skills (the previous conference) · ?s=3 Agents (what he shows today).
+     Order agreed on 26.11, after the first version did not sit right:
+       Daniel Boaron → stop 1 → stop 2 → "previous conference" (one terminal) → "this is how I work today" (four terminals) → the airport slide
+       → stop 3 → "Test flight".
+     Stop 3 comes only where the talk turns to the experiment: until then he still feeds every terminal himself.
+     Each stop slide carries one word; the slide after it does the explaining. Arrows / space / click move between the three.
+     The drawing is from Higgsfield; every word is live text. No dates and no figures. Not part of index.html. -->
+<style>
+@font-face{font-family:'Ploni';src:url('../../fonts/ploni-regular.woff2') format('woff2');font-weight:400}
+@font-face{font-family:'Ploni';src:url('../../fonts/ploni-demibold.woff2') format('woff2');font-weight:500 600}
+@font-face{font-family:'Ploni';src:url('../../fonts/ploni-bold.woff2') format('woff2');font-weight:700 800}
+@font-face{font-family:'ElmsSans';src:url('../../fonts/ElmsSans-VariableFont_wght.ttf') format('truetype');font-weight:100 900}
+@font-face{font-family:'JetBrains Mono';src:url('../../fonts/JetBrainsMono-Regular.ttf') format('truetype');font-weight:400}
+@font-face{font-family:'JetBrains Mono';src:url('../../fonts/JetBrainsMono-Bold.ttf') format('truetype');font-weight:700}
+:root{--ink:#07070A;--paper:#F4F4F6;--dim:rgba(244,244,246,.6);--faint:rgba(244,244,246,.3);--line:rgba(244,244,246,.13);--lime:#D6F225;--amber:#FFD79A;
+  --sans:'Ploni','Helvetica Neue',Arial,sans-serif;--lat:'ElmsSans','Helvetica Neue',Arial,sans-serif;--mono:'JetBrains Mono',ui-monospace,Menlo,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;background:#000;color:var(--paper);font-family:var(--sans);overflow:hidden}
+.slide{position:fixed;left:0;top:0;width:1920px;height:1080px;overflow:hidden;background:#000;transform-origin:0 0}
+.art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bar{position:absolute;inset:0 0 auto 0;height:60px;direction:ltr;display:flex;align-items:center;justify-content:space-between;padding:0 40px;
+  border-bottom:1px solid var(--line);background:rgba(7,7,10,.86);font:400 20px/1 var(--mono);color:var(--dim);letter-spacing:.1em}
+.bar b{color:var(--lime);font-weight:400}
+.h2{position:absolute;top:104px;right:96px;left:96px;font:800 68px/1.06 var(--sans);letter-spacing:-.015em}
+/* a stop: a label above its airfield, a big word under it. The airfields are at 83.8%, 50.4% and 16.9% of the width. */
+.stops{position:absolute;inset:0}
+.stop{position:absolute;top:0;height:100%;width:30%;transform:translateX(-50%);text-align:center}
+.stop:nth-of-type(1){left:83.8%} .stop:nth-of-type(2){left:50.4%} .stop:nth-of-type(3){left:16.9%}
+.veil{position:absolute;top:34%;height:28%;left:0;right:0;background:#000;opacity:0;transition:opacity .6s ease}
+.when{position:absolute;top:35.5%;left:50%;transform:translateX(-50%);white-space:nowrap;font:500 27px/1 var(--sans);color:var(--amber);
+  padding:11px 16px 10px;border-radius:8px;border:1.5px solid transparent;transition:all .5s ease}
+.name{position:absolute;top:63.5%;left:0;right:0;font:800 104px/1 var(--lat);letter-spacing:-.01em;color:var(--amber);transition:color .5s ease}
+.name.he{font-family:var(--sans)}
+/* stops not reached yet: the airfield is dark and the word is faint */
+.slide[data-s="1"] .stop:nth-of-type(2) .veil,.slide[data-s="1"] .stop:nth-of-type(3) .veil,.slide[data-s="2"] .stop:nth-of-type(3) .veil{opacity:.74}
+.slide[data-s="1"] .stop:nth-of-type(2) .name,.slide[data-s="1"] .stop:nth-of-type(3) .name,.slide[data-s="2"] .stop:nth-of-type(3) .name,
+.slide[data-s="1"] .stop:nth-of-type(2) .when,.slide[data-s="1"] .stop:nth-of-type(3) .when,.slide[data-s="2"] .stop:nth-of-type(3) .when{color:var(--faint)}
+/* the stop we are at: lime label, white word */
+.slide[data-s="1"] .stop:nth-of-type(1) .when,.slide[data-s="2"] .stop:nth-of-type(2) .when,.slide[data-s="3"] .stop:nth-of-type(3) .when{
+  color:var(--ink);background:var(--lime);border-color:var(--lime);font-weight:700}
+.slide[data-s="1"] .stop:nth-of-type(1) .name,.slide[data-s="2"] .stop:nth-of-type(2) .name,.slide[data-s="3"] .stop:nth-of-type(3) .name{color:var(--paper)}
+/* the one sentence the next slide does not say: only on the last stop */
+.say{position:absolute;bottom:74px;right:96px;left:96px;font:800 52px/1.15 var(--sans);letter-spacing:-.01em;color:var(--lime);opacity:0;transition:opacity .6s ease}
+.slide[data-s="3"] .say{opacity:1}
+</style>
+</head>
+<body>
+<div class="slide" data-s="1">
+  <img class="art" src="02b-route-three-airfields.png" alt="">
+  <div class="bar"><span style="letter-spacing:0">פתיחה</span><span>DA 8.0 · THREE GATES <b>●</b></span></div>
+  <div class="h2">איך העבודה שלנו השתנתה.</div>
+  <div class="stops">
+  <div class="stop"><div class="veil"></div><span class="when">לפני כן</span><span class="name he">כלים</span></div>
+  <div class="stop"><div class="veil"></div><span class="when">הכנס הקודם</span><span class="name">Skills</span></div>
+  <div class="stop"><div class="veil"></div><span class="when">מה שאראה היום</span><span class="name">Agents</span></div>
+  </div>
+  <p class="say">על זה הכנס היום. וזה מה שאני רוצה לשתף אתכם.</p>
+</div>
+<script>
+(function(){
+  var slide=document.querySelector('.slide'), q=new URLSearchParams(location.search);
+  function set(n){ slide.dataset.s=Math.max(1,Math.min(3,n)); }
+  set(parseInt(q.get('s')||'1',10)||1);
+  addEventListener('keydown',function(e){ if(e.repeat) return; var s=+slide.dataset.s;
+    if(['ArrowRight','ArrowDown','PageDown',' ','Enter'].indexOf(e.key)>-1){ set(s+1); e.preventDefault(); }
+    if(['ArrowLeft','ArrowUp','PageUp','Backspace'].indexOf(e.key)>-1){ set(s-1); e.preventDefault(); } });
+  addEventListener('click',function(){ var s=+slide.dataset.s; set(s>=3?1:s+1); });
+  function fit(){ var k=Math.min(innerWidth/1920, innerHeight/1080); slide.style.transform=(Math.abs(k-1)<.01)?'':'scale('+k+')'; }
+  addEventListener('resize',fit); fit();
+})();
+</script>
+</body>
+</html>

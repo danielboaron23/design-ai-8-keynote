@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Draft · how to build an agent properly</title>
+<!-- Draft of a ROW of new slides for the opening remarks (Daniel, 29.11): how to build an agent properly, step by step, and the rules.
+     It comes after "Five personal agents", "What is Grok Bot" and "Two kinds of agents".
+     The running example is Shobby, the Senior Product Designer bot of Spring, built by Yossi Guetta in Grok Bot.
+     Every fact about Shobby is taken from Yossi's own deck (~/Downloads/shobby-deck.html, November 2026); nothing was added or rounded.
+     The seven rule headlines are Claude's wording of what that deck shows; Daniel decides.
+     ?n=1..11 picks a slide; arrows / space / click move between them. Words and one growing card, no art yet.
+     Not part of index.html. Not for the public copy until Yossi and Spring agree. -->
+<style>
+@font-face{font-family:'Ploni';src:url('../../fonts/ploni-regular.woff2') format('woff2');font-weight:400}
+@font-face{font-family:'Ploni';src:url('../../fonts/ploni-demibold.woff2') format('woff2');font-weight:500 600}
+@font-face{font-family:'Ploni';src:url('../../fonts/ploni-bold.woff2') format('woff2');font-weight:700 800}
+@font-face{font-family:'ElmsSans';src:url('../../fonts/ElmsSans-VariableFont_wght.ttf') format('truetype');font-weight:100 900}
+@font-face{font-family:'JetBrains Mono';src:url('../../fonts/JetBrainsMono-Regular.ttf') format('truetype');font-weight:400}
+:root{--ink:#07070A;--paper:#F4F4F6;--dim:rgba(244,244,246,.6);--faint:rgba(244,244,246,.26);--line:rgba(244,244,246,.13);--lime:#D6F225;--amber:#FFD79A;
+  --sans:'Ploni','Helvetica Neue',Arial,sans-serif;--lat:'ElmsSans','Helvetica Neue',Arial,sans-serif;--mono:'JetBrains Mono',ui-monospace,Menlo,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;background:#000;color:var(--paper);font-family:var(--sans);overflow:hidden}
+.slide{position:fixed;left:0;top:0;width:1920px;height:1080px;overflow:hidden;background:var(--ink);transform-origin:0 0;
+  background-image:radial-gradient(rgba(244,244,246,.075) 1.5px,transparent 2px);background-size:30px 30px}
+.bar{position:absolute;inset:0 0 auto 0;height:60px;direction:ltr;display:flex;align-items:center;justify-content:space-between;padding:0 40px;
+  border-bottom:1px solid var(--line);background:rgba(7,7,10,.86);font:400 20px/1 var(--mono);color:var(--dim);letter-spacing:.1em}
+.bar b{color:var(--lime);font-weight:400}
+.lime{color:var(--lime)} .amber{color:var(--amber)}
+/* the words: on the right */
+.txt{position:absolute;top:150px;right:96px;width:1010px}
+.k{font:500 30px/1 var(--sans);color:var(--lime)}
+.h2{font:800 82px/1.05 var(--sans);letter-spacing:-.015em;margin-top:22px}
+.ex{margin-top:54px;padding-top:34px;border-top:1.5px solid var(--line)}
+.ex small{display:block;font:500 28px/1 var(--sans);color:var(--amber)}
+.ex p{font:400 42px/1.3 var(--sans);margin-top:18px}
+.ex p b{font-weight:800}
+.ex ul{list-style:none;margin-top:18px;display:flex;flex-direction:column;gap:12px}
+.ex li{font:400 34px/1.25 var(--sans);display:flex;align-items:baseline;gap:16px}
+.ex li b{flex:none;font:700 30px/1.1 var(--lat);color:var(--paper);direction:ltr;unicode-bidi:isolate}
+.ex li span{color:var(--dim)}
+.q{margin-top:30px;font:800 40px/1.2 var(--sans);color:var(--lime)}
+.cr{position:absolute;bottom:66px;right:96px;font:400 26px/1.3 var(--sans);color:var(--dim)}
+/* the agent, put together one row at a time: on the left */
+.card{position:absolute;top:150px;left:96px;width:620px;border:2px solid rgba(244,244,246,.85);border-radius:20px;overflow:hidden;
+  box-shadow:inset 0 0 0 1px rgba(255,160,40,.5),inset 0 0 40px rgba(255,150,30,.26);background:#000}
+.card .tb{height:64px;border-bottom:2px solid rgba(244,244,246,.85);display:flex;align-items:center;gap:9px;padding:0 18px;direction:ltr;
+  background:repeating-linear-gradient(135deg,rgba(244,244,246,.16) 0 2px,transparent 2px 6px)}
+.card .tb i{width:13px;height:13px;border-radius:50%;background:#FFA92E}
+.card .tb span{margin-left:auto;font:800 30px/1 var(--lat);background:#000;padding:8px 14px 7px;border-radius:7px}
+.row{display:flex;align-items:baseline;gap:18px;padding:19px 24px;border-top:1px solid var(--line);min-height:86px}
+.row:first-of-type{border-top:0}
+.row b{flex:none;width:118px;font:800 32px/1.1 var(--sans);color:var(--amber)}
+.row span{flex:1;font:400 30px/1.2 var(--sans)}
+.row.todo b{color:var(--faint)} .row.todo span{color:transparent}
+.row.todo span::after{content:"";display:block;height:14px;border-radius:7px;background:rgba(244,244,246,.09);margin-top:12px}
+.row.now{background:rgba(214,242,37,.1)} .row.now b{color:var(--lime)}
+/* wide slides without the card */
+.wide .txt{width:auto;left:96px}
+.five{margin-top:48px;display:grid;grid-template-columns:repeat(5,1fr);gap:20px}
+.five div{border:1.5px solid rgba(244,244,246,.3);border-radius:16px;padding:26px 22px 24px;min-height:210px}
+.five b{display:block;font:800 36px/1.12 var(--sans)}
+.five span{display:block;margin-top:14px;font:400 28px/1.25 var(--sans);color:var(--dim)}
+.tbl{margin-top:44px;border-top:1.5px solid var(--line)}
+.tbl div{display:grid;grid-template-columns:1fr 1fr;gap:56px;padding:26px 0;border-bottom:1.5px solid var(--line);font:400 36px/1.25 var(--sans)}
+.tbl .hd{font:500 26px/1 var(--sans);color:var(--dim);padding:18px 0}
+.tbl div span:last-child{font-weight:800}
+.tbl .hd span:last-child{font-weight:500;color:var(--lime)}
+.rules{margin-top:36px;display:flex;flex-direction:column;gap:13px;width:1180px}
+.rules div{display:flex;align-items:baseline;gap:20px;font:800 40px/1.15 var(--sans)}
+.rules i{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font:700 23px/1 var(--mono);font-style:normal;color:var(--ink);background:var(--lime);transform:translateY(-5px)}
+.qr{position:absolute;left:96px;top:300px;width:400px;height:400px;border:4px dashed rgba(244,244,246,.4);border-radius:26px;display:grid;place-items:center;text-align:center;
+  font:400 30px/1.35 var(--sans);color:var(--dim);padding:30px}
+.qrl{position:absolute;left:96px;top:724px;width:400px;text-align:center;font:800 36px/1.2 var(--sans);color:var(--lime)}
+</style>
+</head>
+<body>
+<div class="slide" id="slide"></div>
+<script>
+(function(){
+  // the seven rows of the card, in the order they are built
+  var ROWS=[['תפקיד','מעצב מוצר בכיר'],['גבולות','קורא, לא נוגע'],['טעם','חמישה מקורות'],['ידיים','Figma, Linear, GitHub ועוד'],
+            ['מוח','חמישה skills'],['חוקים','עשרה חוקים'],['לולאה','כל תיקון הופך לחוק']];
+  function card(upTo){ // upTo: how many rows are filled; the last filled one is lit
+    return '<div class="card"><div class="tb"><i></i><i></i><i></i><span>Shobby</span></div>'+ROWS.map(function(r,i){
+      var c=i<upTo-1?'':(i===upTo-1?' now':' todo'); if(upTo===8) c='';
+      return '<div class="row'+c+'"><b>'+r[0]+'</b><span>'+r[1]+'</span></div>'; }).join('')+'</div>'; }
+  function step(n,name,rule,ex){ return '<div class="txt"><div class="k">צעד '+n+' מתוך 7 · '+name+'</div><div class="h2">'+rule+'</div><div class="ex"><small>אצל Shobby</small>'+ex+'</div></div>'+card(n); }
+  var S=[
+    // 1 · opening
+    '<div class="txt"><div class="k">הדוגמה שלנו: Shobby</div><div class="h2">ככה בונים סוכן נכון.</div><div class="ex"><p>שבעה צעדים. <b>חוק אחד בכל צעד.</b></p><p>Shobby הוא מעצב המוצר הבכיר של Spring. הוא חי ב-Grok Bot.</p></div></div>'+
+      '<div class="cr">בנה אותו יוסי גואטה, Product &amp; UI Designer ב-Spring.</div>'+card(0),
+    step(1,'תפקיד','תפקיד אחד. ובן אדם אחד שמאשר.','<p><b>Senior Product Designer.</b> מדווח ליוסי, ועונה לו בעברית.</p><p>יוסי מוביל את הצוות, ומאשר כל כיוון.</p>'),
+    step(2,'גבולות','מה מותר לו לגעת, ומה לא.','<p>את <b>Vision DS</b> הוא קורא, רכיב אחרי רכיב. <b>קריאה בלבד.</b></p><p>ויש לו <b>מחשב משלו</b>, נפרד מהמחשב של יוסי.</p>'),
+    step(3,'טעם','מתחילים ממסך אמיתי, לא מאפס.','<p><b>26 חשבונות X</b> שיוסי שומר, ועוד ארבעה מקורות: Mobbin, Marked, Affect UI ו-UI Weekly picks.</p><div class="q">מסך שהומצא מאפס נראה חלש.</div>'),
+    step(4,'ידיים','מחברים רק את הכלים שהתפקיד צריך.','<ul><li><b>עיצוב</b><span>Figma, ו-Vision DS בקריאה בלבד</span></li><li><b>רפרנסים</b><span>Mobbin, X, Marked</span></li><li><b>צוות</b><span>Slack, Linear, Gmail, Google Calendar</span></li><li><b>קוד</b><span>GitHub</span></li></ul>'),
+    step(5,'מוח','את הדרך שלכם כותבים <span style="white-space:nowrap">ב-skills.</span>','<ul><li><b>spring-designer</b><span>איך מעצב בכיר ב-Spring עובד</span></li><li><b>spring-ui-taste</b><span>מה זה טעם טוב, ומה נראה כמו AI</span></li><li><b>spring-ui-design</b><span>איך עובדים עם Vision DS</span></li><li><b>spring-motion</b><span>תנועה עם סיבה</span></li><li><b>spring</b><span>הקול של המותג</span></li></ul>'),
+    step(6,'חוקים','כל תיקון הופך לחוק.','<p>עשרה חוקים, <b>וכל אחד נולד מהערה של יוסי.</b> למשל:</p><ul><li><span>רכיבי DS בדיוק כמו שהם.</span></li><li><span>כל רכיב חדש מסומן Proposed.</span></li><li><span>קופי של בן אדם, לא של סוכן.</span></li></ul><div class="q">ושום חוק לא משתנה בלי אישור של יוסי.</div>'),
+    step(7,'לולאה','בן אדם בוחר. הסוכן לומד.','<p>בריף ← רפרנסים ← כיוונים ← <b>יוסי בוחר</b> ← פרומפט ← <b>חוק חדש</b>.</p><p>כיוון אחד מלוטש קודם. וריאציות רק אחרי אישור.</p><div class="q">והבריף הבא מתחיל חכם יותר.</div>'),
+    // 9 · what it did
+    '<div class="txt"><div class="k">ההוכחה</div><div class="h2">מה Shobby כבר עשה.</div><div class="five">'+
+      '<div><b>מסך הסוכנים</b><span>רשימה שמתעוררת במעבר עכבר</span></div><div><b>ה-PR הראשון</b><span>פאנל מימין, בלי כיסוי</span></div><div><b>שיתוף</b><span>לינק, הרשאות ותוקף</span></div>'+
+      '<div><b>אונבורדינג</b><span>מכירים את הצוות</span></div><div><b>סרגל הסוכנים</b><span>הדמויות האמיתיות</span></div></div></div>',
+    // 10 · mistakes that became rules
+    '<div class="txt"><div class="k">ככה הוא משתפר</div><div class="h2">שלוש טעויות. שלושה חוקים.</div><div class="tbl"><div class="hd"><span>מה קרה</span><span>החוק מאז</span></div>'+
+      '<div><span>מסכים שהוא המציא מאפס יצאו פשוטים מדי.</span><span>מתחילים ממסך אמיתי, מהחשבונות שיוסי אוהב.</span></div>'+
+      '<div><span>דיווח אמר שהאייקון ממלא 72% מהפריים. בפועל 15%.</span><span>הוא מסתכל על כל PNG בעצמו, ומודד עליו.</span></div>'+
+      '<div><span>ליטוש יתר הרג את החיות של מסך הפתיחה.</span><span>מפסיקים ללטש ברגע שזה חי.</span></div></div></div>',
+    // 11 · the seven rules, and take it home
+    '<div class="txt" style="width:1180px"><div class="k">לקחת הביתה</div><div class="h2">שבעה חוקים לסוכן הראשון שלכם.</div><div class="rules">'+
+      ['תפקיד אחד. ובן אדם אחד שמאשר.','מה מותר לו לגעת, ומה לא.','מתחילים ממסך אמיתי, לא מאפס.','מחברים רק את הכלים שהתפקיד צריך.','את הדרך שלכם כותבים ב-skills.','כל תיקון הופך לחוק.','בן אדם בוחר. הסוכן לומד.']
+        .map(function(t,i){ return '<div><i>'+(i+1)+'</i><span>'+t+'</span></div>'; }).join('')+'</div></div>'+
+      '<div class="qr">כאן ייכנס קוד QR<br>לבוט ול-cheat sheet</div><div class="qrl">קחו את Shobby איתכם.</div>'
+  ];
+  var WIDE={9:1,10:1};
+  var el=document.getElementById('slide'), q=new URLSearchParams(location.search), n=1;
+  function show(k){ n=Math.max(1,Math.min(S.length,k)); el.className='slide'+(WIDE[n]?' wide':'');
+    el.innerHTML='<div class="bar"><span style="letter-spacing:0">דברי פתיחה</span><span>DA 8.0 · DESIGN AI <b>●</b></span></div>'+S[n-1]; }
+  show(parseInt(q.get('n')||'1',10)||1);
+  addEventListener('keydown',function(e){ if(e.repeat) return;
+    if(['ArrowRight','ArrowDown','PageDown',' ','Enter'].indexOf(e.key)>-1){ show(n+1); e.preventDefault(); }
+    if(['ArrowLeft','ArrowUp','PageUp','Backspace'].indexOf(e.key)>-1){ show(n-1); e.preventDefault(); } });
+  addEventListener('click',function(){ show(n>=S.length?1:n+1); });
+  function fit(){ var k=Math.min(innerWidth/1920, innerHeight/1080); el.style.transform=(Math.abs(k-1)<.01)?'':'scale('+k+')'; }
+  addEventListener('resize',fit); fit();
+})();
+</script>
+</body>
+</html>

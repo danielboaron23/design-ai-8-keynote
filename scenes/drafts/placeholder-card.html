@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Draft · placeholder card</title>
+<!-- A placeholder for a slide that is planned but has no material yet. Used only to make cards for the slide whiteboard.
+     ?k=<small label>&t=<title>&d=<one line>&w=<what it is waiting for> -->
+<style>
+@font-face{font-family:'Ploni';src:url('../../fonts/ploni-regular.woff2') format('woff2');font-weight:400}
+@font-face{font-family:'Ploni';src:url('../../fonts/ploni-bold.woff2') format('woff2');font-weight:700 800}
+@font-face{font-family:'JetBrains Mono';src:url('../../fonts/JetBrainsMono-Regular.ttf') format('truetype');font-weight:400}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;background:#07070A;color:#F4F4F6;font-family:'Ploni','Helvetica Neue',Arial,sans-serif;overflow:hidden}
+.card{position:absolute;inset:44px;border:6px dashed rgba(244,244,246,.34);border-radius:44px;padding:90px 100px;display:flex;flex-direction:column;justify-content:center}
+.k{font:400 44px/1 'JetBrains Mono',monospace;color:#D6F225}
+h1{font:800 132px/1.04 'Ploni',sans-serif;letter-spacing:-.015em;margin-top:34px}
+p{font:400 68px/1.25 'Ploni',sans-serif;color:rgba(244,244,246,.72);margin-top:34px}
+.w{position:absolute;bottom:70px;right:100px;left:100px;font:400 52px/1.2 'Ploni',sans-serif;color:#FFD79A}
+</style>
+</head>
+<body>
+<div class="card"><div class="k" id="k"></div><h1 id="t"></h1><p id="d"></p><div class="w" id="w"></div></div>
+<script>
+var q=new URLSearchParams(location.search);
+['k','t','d','w'].forEach(function(id){ document.getElementById(id).textContent=q.get(id)||''; });
+</script>
+</body>
+</html>
