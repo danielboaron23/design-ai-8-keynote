@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="he" dir="rtl" data-theme="flight">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>סוכן העיצוב הראשון שלכם · Design AI</title>
+<meta name="description" content="שבע פעולות לבניית סוכן עיצוב ראשון ב-Grok Bot, עם פרומפט מוכן להעתקה בכל צעד וחומרי עזר.">
+<meta property="og:title" content="סוכן העיצוב הראשון שלכם">
+<meta property="og:description" content="שבע פעולות ב-Grok Bot, פרומפטים להעתקה וחומרי עזר. מ-Design AI 8.0.">
+<script>document.documentElement.classList.add('js')</script>
+<meta name="theme-color" content="#050506">
+<style>
+@font-face{font-family:'Ploni';src:url('fonts/ploni-regular-aaa.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Ploni';src:url('fonts/ploni-demibold-aaa.woff2') format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:'Ploni';src:url('fonts/ploni-bold-aaa.woff2') format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'Ploni';src:url('fonts/ploni-black-aaa.woff2') format('woff2');font-weight:900;font-display:swap}
+@font-face{font-family:'JetBrains Mono';src:url('fonts/JetBrainsMono-Regular.ttf') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:'JetBrains Mono';src:url('fonts/JetBrainsMono-Bold.ttf') format('truetype');font-weight:600 800;font-display:swap}
+
+/* two looks, one content: "lab" = the opening (light), "flight" = the gift page (dark) */
+:root,[data-theme="lab"]{
+  --bg:#FBFBFC;--grid:rgba(16,16,18,.055);--surface:#FFFFFF;--ink:#101012;--soft:#4E5058;--line:#E2E3E8;
+  --lime:#D6F225;--on-lime:#101012;--code-bg:#101012;--code-ink:#F1F1F4;--code-soft:rgba(241,241,244,.55);
+  --card-border:3px solid var(--ink);--card-shadow:8px 8px 0 var(--lime);--chip-bg:#fff;--logo-filter:none;
+  --mono:'JetBrains Mono',ui-monospace,monospace;--sans:'Ploni',system-ui,-apple-system,sans-serif;
+}
+[data-theme="flight"]{
+  --bg:#050506;--grid:rgba(255,255,255,.035);--surface:#0C0C0F;--ink:#F4F4F1;--soft:#A4A4AE;--line:#23232A;
+  --lime:#D6F225;--on-lime:#050506;--code-bg:#141418;--code-ink:#F4F4F1;--code-soft:rgba(244,244,241,.5);
+  --card-border:1px solid #2A2A31;--card-shadow:none;--chip-bg:#0C0C0F;--logo-filter:invert(1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.6 var(--sans);-webkit-font-smoothing:antialiased;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:32px 32px}
+a{color:inherit}
+.wrap{max-width:780px;margin:0 auto;padding:0 16px}
+.en{direction:ltr;unicode-bidi:isolate}
+.mono{font-family:var(--mono)}
+.hl{background-image:linear-gradient(var(--lime),var(--lime));background-repeat:no-repeat;background-position:100% 88%;background-size:100% 36%;padding:0 .06em}
+[data-theme="flight"] .hl{background:none;color:var(--lime)}
+
+/* top bar */
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 0 6px;font:700 12px/1 var(--mono);letter-spacing:.14em;color:var(--soft);direction:ltr}
+.top img{height:20px;filter:var(--logo-filter)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1fr;gap:8px;padding:28px 0 8px;position:relative}
+.kicker{font:700 12px/1.4 var(--mono);letter-spacing:.16em;color:var(--soft);direction:ltr;text-align:right}
+h1{font-weight:900;font-size:clamp(44px,11vw,84px);line-height:.98;letter-spacing:-.025em;margin:14px 0 0}
+.lead{font-size:clamp(19px,4.6vw,23px);line-height:1.5;color:var(--soft);margin:20px 0 0;max-width:600px}
+.lead b{color:var(--ink)}
+.hero-img{display:block;width:min(300px,62%);margin:6px auto -10px;mix-blend-mode:multiply}
+[data-theme="flight"] .hero-img{display:none}
+.how{margin-top:24px;border:var(--card-border);background:var(--surface);padding:18px 20px;font-size:17px;line-height:1.55}
+.how b{display:block;font-size:18px;margin-bottom:4px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;direction:ltr;justify-content:flex-end}
+.tags span{font:700 12px/1 var(--mono);letter-spacing:.08em;border:1.5px solid var(--ink);padding:7px 9px;background:var(--chip-bg)}
+[data-theme="flight"] .tags span{border-color:#3A3A42}
+
+/* sticky step chips */
+.steps-nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line);margin-top:26px}
+.steps-nav .wrap{display:flex;gap:8px;overflow-x:auto;padding:10px 16px;scrollbar-width:none}
+.steps-nav .wrap::-webkit-scrollbar{display:none}
+.steps-nav a{flex:none;text-decoration:none;display:flex;align-items:center;gap:7px;font-size:15px;font-weight:700;border:1.5px solid var(--line);background:var(--chip-bg);padding:6px 11px 6px 9px;border-radius:999px;white-space:nowrap}
+.steps-nav a b{font:800 12px/1 var(--mono);width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--bg)}
+.steps-nav a.on{border-color:var(--ink);background:var(--lime);color:var(--on-lime)}
+.steps-nav a.on b{background:var(--on-lime);color:var(--lime)}
+
+/* steps */
+.step{margin:34px 0 0;border:var(--card-border);background:var(--surface);box-shadow:var(--card-shadow);padding:22px 20px 22px}
+.step-h{display:flex;align-items:flex-start;gap:14px}
+.num{flex:none;width:46px;height:46px;border-radius:50%;background:var(--lime);color:var(--on-lime);display:grid;place-items:center;font:800 20px/1 var(--mono);border:2px solid var(--ink)}
+[data-theme="flight"] .num{border:none}
+.step-h .k{font:700 11px/1.3 var(--mono);letter-spacing:.16em;color:var(--soft);direction:ltr;text-align:right}
+.step h2{font-weight:900;font-size:clamp(25px,6vw,32px);line-height:1.12;margin:4px 0 0;letter-spacing:-.01em}
+.why{margin:12px 0 0;color:var(--soft);font-size:17px}
+.step ol,.step ul{margin:12px 0 0;padding:0 22px 0 0}
+.step li{margin:6px 0}
+
+/* prompt blocks */
+.prompt{margin-top:16px;background:var(--code-bg);color:var(--code-ink);border-radius:14px;overflow:hidden}
+.prompt-bar{display:flex;justify-content:space-between;align-items:center;padding:9px 12px 9px 9px;border-bottom:1px solid rgba(255,255,255,.08);font:700 11px/1 var(--mono);letter-spacing:.14em;color:var(--code-soft)}
+.copy{font:700 14px/1 var(--sans);border:0;border-radius:999px;background:var(--lime);color:#101012;padding:8px 14px;cursor:pointer;min-height:34px}
+.copy.done{background:#fff}
+.prompt pre{margin:0;padding:14px 16px 16px;white-space:pre-wrap;word-break:break-word;font:400 16.5px/1.65 var(--sans);direction:rtl;text-align:right}
+.ph{color:var(--lime);font-weight:700}
+
+/* resources */
+.res{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
+.res h3{font-size:16px;font-weight:800;margin:0 0 8px}
+.res h3 small{display:block;font-weight:400;color:var(--soft);font-size:14px;margin-top:2px}
+.links{list-style:none;margin:0;padding:0}
+.links li{margin:0;border-bottom:1px solid var(--line)}
+.links li:last-child{border-bottom:0}
+.links a{display:flex;gap:12px;align-items:baseline;justify-content:space-between;text-decoration:none;padding:10px 0}
+.links a .t{font-weight:700}
+.links a .d{display:block;color:var(--soft);font-size:15px;line-height:1.45;font-weight:400}
+.links a .u{flex:none;font:400 12px/1.3 var(--mono);color:var(--soft);direction:ltr;max-width:44%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.links a:active .t,.links a:hover .t{text-decoration:underline;text-decoration-color:var(--lime);text-decoration-thickness:3px}
+details{margin-top:10px;border:1.5px solid var(--line);border-radius:12px;padding:0 14px;background:var(--bg)}
+details summary{cursor:pointer;padding:12px 0;font-weight:800;list-style:none;display:flex;justify-content:space-between;align-items:center}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"+";font:700 20px/1 var(--mono)}
+details[open] summary::after{content:"–"}
+details .cat{font:700 11px/1 var(--mono);letter-spacing:.14em;color:var(--soft);margin:12px 0 2px;direction:ltr;text-align:right}
+.note{margin-top:14px;font-size:15.5px;color:var(--soft);border-right:3px solid var(--lime);padding:2px 12px 2px 0}
+.note b{color:var(--ink)}
+
+/* after the 7 steps */
+.after{margin:46px 0 0}
+.after h2{font-weight:900;font-size:clamp(30px,7.5vw,44px);line-height:1.05;margin:0}
+.after .grid{display:grid;gap:14px;margin-top:18px}
+.tile{border:var(--card-border);background:var(--surface);padding:18px}
+.tile b{display:block;font-size:19px;margin-bottom:4px}
+.tile p{margin:0;color:var(--soft);font-size:16.5px}
+.more{margin-top:30px}
+.more h3{font:700 12px/1 var(--mono);letter-spacing:.16em;color:var(--soft);direction:ltr;text-align:right;margin:0 0 6px}
+footer{margin:44px 0 0;padding:22px 0 40px;border-top:3px solid var(--ink);display:flex;flex-wrap:wrap;gap:10px 18px;justify-content:space-between;align-items:center;font-size:15px}
+[data-theme="flight"] footer{border-top-color:#2A2A31}
+footer .who b{font-size:17px}
+footer .who span{display:block;color:var(--soft)}
+footer nav{display:flex;gap:14px;flex-wrap:wrap}
+footer nav a{font-weight:700;text-decoration-color:var(--lime);text-decoration-thickness:3px;text-underline-offset:4px}
+
+@media (min-width:760px){
+  .hero{grid-template-columns:1fr 280px;align-items:end}
+  .hero-img{width:100%;margin:0}
+  .step{padding:28px 30px}
+  .after .grid{grid-template-columns:1fr 1fr}
+}
+/* scroll: a progress line, steps that arrive, a hero image that moves slower than the page */
+.prog{position:fixed;top:0;left:0;right:0;height:3px;z-index:9;background:var(--lime);border-bottom:1px solid var(--ink);transform:scaleX(0);transform-origin:100% 50%;pointer-events:none}
+[data-theme="flight"] .prog{border-bottom:0}
+.js .rv{opacity:0;transform:translate3d(0,24px,0);transition:opacity .6s cubic-bezier(.2,.8,.2,1),transform .6s cubic-bezier(.2,.8,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+.hero-img{will-change:transform}
+
+/* more from the talk, and who is behind it */
+.gifts{margin:46px 0 0}
+.gifts h2{font-weight:900;font-size:clamp(30px,7.5vw,44px);line-height:1.05;margin:10px 0 0}
+.gcards{display:grid;gap:14px;margin-top:18px}
+.gc{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center;text-decoration:none;border:var(--card-border);background:var(--surface);box-shadow:var(--card-shadow);padding:18px 20px;min-height:84px;transition:transform .2s cubic-bezier(.2,.8,.2,1)}
+.gc:hover{transform:translate(2px,-2px)}
+.gc:active{transform:scale(.98)}
+.gc b{display:block;font-size:22px;font-weight:900;line-height:1.2}
+.gc div > span{display:block;color:var(--soft);font-size:16px;line-height:1.45;margin-top:3px}
+.gc i{font:700 22px/1 var(--mono);font-style:normal}
+.gc.pri{background:var(--lime);color:var(--on-lime)}
+.gc.pri div > span{color:inherit;opacity:.78}
+.who-card{margin:46px 0 0;background:var(--code-bg);color:var(--code-ink);border-radius:18px;padding:24px 20px}
+[data-theme="flight"] .who-card{border:1px solid #2A2A31}
+.who-card .kicker{color:var(--code-soft)}
+.who-card h2{font-weight:900;font-size:clamp(32px,8vw,46px);line-height:1;margin:10px 0 0}
+.who-card .tag{font-size:clamp(20px,5vw,25px);line-height:1.3;margin:12px 0 0}
+.who-card .tag em{font-style:normal;color:var(--lime)}
+.who-card .role{margin:10px 0 0;color:var(--code-soft);font-size:16px}
+.who-nums{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+.who-nums div{border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:12px 10px}
+.who-nums b{display:block;font:800 clamp(20px,5.6vw,30px)/1 var(--mono);color:var(--lime);direction:ltr;text-align:right}
+.who-nums div > span{display:block;font-size:13.5px;line-height:1.35;color:var(--code-soft);margin-top:6px}
+.who-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.who-links a{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border-radius:999px;border:1.5px solid rgba(255,255,255,.3);text-decoration:none;font-weight:700;font-size:16px}
+.who-links a.pri{background:var(--lime);border-color:var(--lime);color:#101012}
+@media (min-width:760px){.gcards{grid-template-columns:1.2fr 1fr}.who-card{padding:32px 30px}}
+@media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}.gc{transition:none}}
+@media (max-width:520px){.links a{display:block}.links a .u{display:block;max-width:none;text-align:right;margin-top:3px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* gift-site copy: the gift page's fonts and lighter weights */
+@font-face{font-family:'ElmsSans';src:url('../fonts/ElmsSans-VariableFont_wght.ttf') format('truetype');font-weight:100 900;font-display:swap}
+@font-face{font-family:'Heebo';src:url('../fonts/Heebo-Light.ttf') format('truetype');font-weight:300;font-display:swap}
+@font-face{font-family:'Heebo';src:url('../fonts/Heebo-Regular.ttf') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:'Heebo';src:url('../fonts/Heebo-Medium.ttf') format('truetype');font-weight:500;font-display:swap}
+[data-theme="flight"]{--sans:'ElmsSans','Heebo','Helvetica Neue',Arial,sans-serif}
+[data-theme="flight"] h1{font-weight:300;letter-spacing:-.02em}
+[data-theme="flight"] .step h2,[data-theme="flight"] .after h2{font-weight:400}
+[data-theme="flight"] b,[data-theme="flight"] .links a .t,[data-theme="flight"] details summary,[data-theme="flight"] .res h3,[data-theme="flight"] .tile b{font-weight:500}
+[data-theme="flight"] .copy{font-weight:500}
+.home{display:inline-flex;align-items:center;gap:8px;font:400 13px/1 var(--mono);letter-spacing:.12em;color:var(--soft);text-decoration:none;margin-top:14px}
+.home:hover{color:var(--lime)}
+</style>
+</head>
+<body>
+<div class="prog" id="prog" aria-hidden="true"></div>
+
+<div class="wrap">
+  <div class="top"><a class="home" href="../">← THREE GATES · GIFT</a><img src="img/logo.svg" alt="Design AI"></div>
+
+  <header class="hero">
+    <div>
+      <div class="kicker">YOUR FIRST DESIGN AGENT · GROK BOT</div>
+      <h1>סוכן העיצוב<br><span class="hl">הראשון שלכם.</span></h1>
+      <p class="lead">שבע פעולות, ופרומפט מוכן לכל אחת. <b>מעתיקים, ממלאים את מה שבסוגריים, ושולחים לבוט.</b> ומשם ממשיכים לשפר אותו כל שבוע.</p>
+      <div class="tags"><span>7 STEPS</span><span>COPY-PASTE PROMPTS</span><span>REFERENCES · SKILLS · UI</span></div>
+    </div>
+    <img class="hero-img" src="img/build.webp" alt="">
+  </header>
+
+  <div class="how"><b>איך בונים בוט ב־<span class="en">Grok Bot</span>?</b>בשיחה. לבוט אישי אין עמוד הגדרות: אומרים לו מה התפקיד, מה הגבולות ומה החוקים, ומבקשים שיזכור. לכן כל צעד כאן הוא הודעה אחת.</div>
+</div>
+
+<nav class="steps-nav" aria-label="הצעדים">
+  <div class="wrap">
+    <a href="#s0"><b>0</b>פותחים בוט</a>
+    <a href="#s1"><b>1</b>תפקיד</a>
+    <a href="#s2"><b>2</b>גבולות</a>
+    <a href="#s3"><b>3</b>טעם</a>
+    <a href="#s4"><b>4</b>ידיים</a>
+    <a href="#s5"><b>5</b>מוח</a>
+    <a href="#s6"><b>6</b>חוקים</a>
+    <a href="#s7"><b>7</b>לולאה</a>
+    <a href="#after"><b>+</b>ומשם</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <section class="step" id="s0">
+    <div class="step-h"><span class="num">0</span><div><div class="k">BEFORE YOU START</div><h2>פותחים בוט חדש.</h2></div></div>
+    <p class="why">בוט אחד, לתפקיד אחד. לא עוד צ'אט כללי.</p>
+    <ol>
+      <li>מורידים את <span class="en">Grok Bot</span> למחשב או לטלפון (<span class="en">Mac, iPhone, Android</span>).</li>
+      <li>בסרגל הצד לוחצים על <b>+</b> (או <span class="en">⌘N</span>), נותנים לבוט שם, ובוחרים צורה וצבע לדמות שלו.</li>
+      <li>נפתח צ'אט חדש איתו. מכאן, כל צעד הוא הודעה.</li>
+    </ol>
+    <div class="res"><ul class="links">
+      <li><a href="https://docs.x.ai/grok-bot/bots" target="_blank" rel="noopener"><span><span class="t">המדריך הרשמי: יצירה וניהול של בוטים</span></span><span class="u">docs.x.ai/grok-bot/bots</span></a></li>
+    </ul></div>
+  </section>
+
+  <section class="step" id="s1">
+    <div class="step-h"><span class="num">1</span><div><div class="k">RULE 1 · ROLE</div><h2>תפקיד אחד. בן אדם אחד שמאשר.</h2></div></div>
+    <p class="why">בוט שאחראי על הכול, לא אחראי על כלום. שם אחד, תפקיד אחד, ומישהו אחד שאומר "כן".</p>
+    <div class="prompt"><div class="prompt-bar"><span>PROMPT · 01</span><button class="copy" type="button">העתקה</button></div>
+<pre>אתה <span class="ph">[שם הבוט]</span>, מעצב מוצר בכיר ב־<span class="ph">[שם החברה]</span>. אתה מדווח רק לי (<span class="ph">[השם שלך]</span>), ועונה לי בעברית.
+מה שלך, מקצה לקצה: מחקר רפרנסים, מסכים ב־Figma על מערכת העיצוב שלנו, ואב־טיפוס חי.
+כל כיוון עובר דרכי לפני שהוא ממשיך. תזכור את זה.</pre></div>
+  </section>
+
+  <section class="step" id="s2">
+    <div class="step-h"><span class="num">2</span><div><div class="k">RULE 2 · BOUNDARIES</div><h2>מה מותר לו לגעת, ומה לא.</h2></div></div>
+    <p class="why">את הגבולות כותבים לפני העבודה הראשונה, לא אחרי הטעות הראשונה.</p>
+    <div class="prompt"><div class="prompt-bar"><span>PROMPT · 02</span><button class="copy" type="button">העתקה</button></div>
+<pre>גבולות, תזכור אותם:
+1. את קובץ מערכת העיצוב אתה רק קורא. לא עורך אותו.
+2. רכיב שאין במערכת העיצוב מסמנים [Proposed – not in DS].
+3. שום דבר לא יוצא החוצה (מייל, הודעה, טיקט לפיתוח) בלי "כן" ממני.</pre></div>
+  </section>
+
+  <section class="step" id="s3">
+    <div class="step-h"><span class="num">3</span><div><div class="k">RULE 3 · TASTE</div><h2>מתחילים ממסך אמיתי, לא מאפס.</h2></div></div>
+    <p class="why">מסך שהומצא מאפס נראה חלש. הטעם נכנס לפני הפיקסל הראשון.</p>
+    <div class="prompt"><div class="prompt-bar"><span>PROMPT · 03</span><button class="copy" type="button">העתקה</button></div>
+<pre>הטעם שלנו: לפני כל מסך, מתחילים מרפרנס אמיתי.
+המקורות: החשבונות האלה ב־X: <span class="ph">[הדביקו את הרשימה]</span>, ו־Mobbin.
+לכל בריף תביא 3 רפרנסים, ותכתוב במשפט אחד מה לקחת מכל אחד.</pre></div>
+    <div class="res">
+      <h3>26 חשבונות עיצוב ב־<span class="en">X</span> <small>להדביק לבוט, או לעקוב בעצמכם</small></h3>
+      <details>
+        <summary>הרשימה המלאה</summary>
+        <div class="cat">PRODUCT &amp; UI DESIGN</div>
+        <ul class="links">
+          <li><a href="https://x.com/_heyrico" target="_blank" rel="noopener"><span><span class="t">rico</span><span class="d">אובססיבי לממשקים טובים, עיצוב מוצר עם agents</span></span><span class="u">@_heyrico</span></a></li>
+          <li><a href="https://x.com/marcelkargul" target="_blank" rel="noopener"><span><span class="t">Marcel</span><span class="d">מייסד Kargul Studio, עיצוב והנדסה לסקייל־אפים</span></span><span class="u">@marcelkargul</span></a></li>
+          <li><a href="https://x.com/tranmautritam" target="_blank" rel="noopener"><span><span class="t">Tran Mau Tri Tam</span><span class="d">מעצב מוצר, לשעבר מוביל העיצוב של UI8</span></span><span class="u">@tranmautritam</span></a></li>
+          <li><a href="https://x.com/disarto_max" target="_blank" rel="noopener"><span><span class="t">Maxim Kuznetsov</span><span class="d">שותף עיצוב מוצר למייסדים</span></span><span class="u">@disarto_max</span></a></li>
+          <li><a href="https://x.com/jordanphughes" target="_blank" rel="noopener"><span><span class="t">Jordan Hughes</span><span class="d">מעצב מוצר</span></span><span class="u">@jordanphughes</span></a></li>
+          <li><a href="https://x.com/Jakubantalik" target="_blank" rel="noopener"><span><span class="t">Jakub Antalik</span><span class="d">מעצב ומהנדס מוצר, לשעבר Frame.io ו־Intercom</span></span><span class="u">@Jakubantalik</span></a></li>
+          <li><a href="https://x.com/gabriell_lab" target="_blank" rel="noopener"><span><span class="t">Gabriel</span><span class="d">מעצב, לשעבר Porsche ו־Audi</span></span><span class="u">@gabriell_lab</span></a></li>
+          <li><a href="https://x.com/senyil" target="_blank" rel="noopener"><span><span class="t">Muharrem Şenyıl</span><span class="d">מעצב ב־Aaru, בנה את Deck Gallery</span></span><span class="u">@senyil</span></a></li>
+          <li><a href="https://x.com/ryolu_" target="_blank" rel="noopener"><span><span class="t">Ryo Lu</span><span class="d">עיצב את Cursor, ‏Notion ו־Stripe</span></span><span class="u">@ryolu_</span></a></li>
+          <li><a href="https://x.com/benjitaylor" target="_blank" rel="noopener"><span><span class="t">Benji Taylor</span><span class="d">ראש העיצוב של X</span></span><span class="u">@benjitaylor</span></a></li>
+          <li><a href="https://x.com/johnbai" target="_blank" rel="noopener"><span><span class="t">John Bai</span><span class="d">מעצב את Grok</span></span><span class="u">@johnbai</span></a></li>
+          <li><a href="https://x.com/NateWatkin" target="_blank" rel="noopener"><span><span class="t">Nate</span><span class="d">ראש העיצוב של Clerk</span></span><span class="u">@NateWatkin</span></a></li>
+          <li><a href="https://x.com/usrnk1" target="_blank" rel="noopener"><span><span class="t">usrnk1</span><span class="d">מעצב את opencode, קטעי עיצוב ועבודה בתהליך</span></span><span class="u">@usrnk1</span></a></li>
+        </ul>
+        <div class="cat">STUDIOS &amp; DESIGN BUSINESS</div>
+        <ul class="links">
+          <li><a href="https://x.com/BrettFromDJ" target="_blank" rel="noopener"><span><span class="t">Brett</span><span class="d">סטודיו של איש אחד בהיקף של מיליון דולר (DesignJoy)</span></span><span class="u">@BrettFromDJ</span></a></li>
+          <li><a href="https://x.com/startupvisuals" target="_blank" rel="noopener"><span><span class="t">Startup Visuals</span><span class="d">סטודיו עיצוב מוצר של אדם אחד לסטארטאפים של YC ו־a16z</span></span><span class="u">@startupvisuals</span></a></li>
+          <li><a href="https://x.com/designme" target="_blank" rel="noopener"><span><span class="t">DesignMe</span><span class="d">שותף עיצוב ופיתוח לסטארטאפים</span></span><span class="u">@designme</span></a></li>
+          <li><a href="https://x.com/adriankuleszo" target="_blank" rel="noopener"><span><span class="t">Adrian</span><span class="d">מנהל את DesignMe</span></span><span class="u">@adriankuleszo</span></a></li>
+          <li><a href="https://x.com/basit_designs" target="_blank" rel="noopener"><span><span class="t">Basit A. Khan</span><span class="d">שותף עיצוב והנדסה למייסדי AI</span></span><span class="u">@basit_designs</span></a></li>
+        </ul>
+        <div class="cat">DESIGN SYSTEMS &amp; UI LIBRARIES</div>
+        <ul class="links">
+          <li><a href="https://x.com/ersadwork" target="_blank" rel="noopener"><span><span class="t">Erşad</span><span class="d">בונה את AlignUI, מעצב ב־Kargul</span></span><span class="u">@ersadwork</span></a></li>
+          <li><a href="https://x.com/flohoeller" target="_blank" rel="noopener"><span><span class="t">Flo</span><span class="d">בונה ספריית UI מוכנה ל־agents (Affect UI)</span></span><span class="u">@flohoeller</span></a></li>
+          <li><a href="https://x.com/AgenticUi" target="_blank" rel="noopener"><span><span class="t">Agentic Design System</span><span class="d">מערכת עיצוב לחוויות של מוצרי AI</span></span><span class="u">@AgenticUi</span></a></li>
+          <li><a href="https://x.com/AdhamDannaway" target="_blank" rel="noopener"><span><span class="t">Adham Dannaway</span><span class="d">כתב את Practical UI, טיפים ל־UI ולמערכות עיצוב</span></span><span class="u">@AdhamDannaway</span></a></li>
+        </ul>
+        <div class="cat">DESIGN ENGINEERING, AI &amp; TOOLS</div>
+        <ul class="links">
+          <li><a href="https://x.com/MengTo" target="_blank" rel="noopener"><span><span class="t">Meng To</span><span class="d">מייסד Design+Code, מלמד מעצבים קוד</span></span><span class="u">@MengTo</span></a></li>
+          <li><a href="https://x.com/nolansym" target="_blank" rel="noopener"><span><span class="t">Jordan (nolansym)</span><span class="d">אוצרות של הנדסת עיצוב</span></span><span class="u">@nolansym</span></a></li>
+          <li><a href="https://x.com/neropursue" target="_blank" rel="noopener"><span><span class="t">Nero</span><span class="d">כלי AI ומדריכים, בונה את Inspora</span></span><span class="u">@neropursue</span></a></li>
+          <li><a href="https://x.com/stitchbygoogle" target="_blank" rel="noopener"><span><span class="t">Stitch by Google</span><span class="d">ה־AI של Google Labs לעיצוב UI</span></span><span class="u">@stitchbygoogle</span></a></li>
+        </ul>
+      </details>
+      <h3 style="margin-top:16px">גלריות של מסכים אמיתיים</h3>
+      <ul class="links">
+        <li><a href="https://mobbin.com" target="_blank" rel="noopener"><span><span class="t">Mobbin</span><span class="d">מסכים של אפליקציות ואתרים אמיתיים, עם חיפוש</span></span><span class="u">mobbin.com</span></a></li>
+        <li><a href="https://refero.design" target="_blank" rel="noopener"><span><span class="t">Refero</span><span class="d">ספריית רפרנס גדולה ל־UI ו־UX</span></span><span class="u">refero.design</span></a></li>
+        <li><a href="https://component.gallery" target="_blank" rel="noopener"><span><span class="t">Component Gallery</span><span class="d">איך מערכות עיצוב שונות פתרו את אותו רכיב</span></span><span class="u">component.gallery</span></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="step" id="s4">
+    <div class="step-h"><span class="num">4</span><div><div class="k">RULE 4 · HANDS</div><h2>מחברים רק את הכלים שהתפקיד צריך.</h2></div></div>
+    <p class="why">כל כלי מיותר הוא עוד מקום לטעות בו.</p>
+    <ul>
+      <li>בסרגל הצד: <b><span class="en">Connect apps</span></b>. מחפשים, מוסיפים ומתחברים: <span class="en">Figma</span>, <span class="en">Linear</span> או <span class="en">Jira</span>, <span class="en">Slack</span>, <span class="en">GitHub</span>.</li>
+      <li>אין אפליקציה לכלי שלכם? אפשר לבקש מהבוט להוסיף שרת <span class="en">MCP</span> לפי כתובת.</li>
+    </ul>
+    <p class="why" style="margin-top:16px"><b style="color:var(--ink)">ומערכת העיצוב שלכם.</b> זה הדבר הכי חשוב שהוא קורא:</p>
+    <div class="prompt"><div class="prompt-bar"><span>PROMPT · 04</span><button class="copy" type="button">העתקה</button></div>
+<pre>זה קובץ מערכת העיצוב שלנו ב־Figma: <span class="ph">[קישור לקובץ]</span>
+תעבור עליו ותכתוב לי בקצרה: צבעים, טיפוגרפיה, ריווחים, ו־10 הרכיבים שהכי בשימוש.
+מעכשיו כל מסך נבנה רק מהם. תזכור את זה.</pre></div>
+    <div class="res"><ul class="links">
+      <li><a href="https://docs.x.ai/grok-bot/computer-and-apps" target="_blank" rel="noopener"><span><span class="t">המדריך הרשמי: המחשב והאפליקציות של הבוט</span></span><span class="u">docs.x.ai/grok-bot</span></a></li>
+    </ul></div>
+  </section>
+
+  <section class="step" id="s5">
+    <div class="step-h"><span class="num">5</span><div><div class="k">RULE 5 · BRAIN</div><h2>את הדרך שלכם כותבים ב־<span class="en">skills</span>.</h2></div></div>
+    <p class="why"><span class="en">skill</span> הוא הוראות קבועות למשימה. הוא נשמר בספרייה, וכל הבוטים שלכם יכולים להשתמש בו.</p>
+    <div class="prompt"><div class="prompt-bar"><span>PROMPT · 05</span><button class="copy" type="button">העתקה</button></div>
+<pre>תקרא את ה־skill הזה: <span class="ph">[קישור]</span>
+תשמור אותו אצלך כ־skill בשם <span class="ph">[שם]</span>, ותגיד לי במשפט אחד מתי תשתמש בו.</pre></div>
+    <div class="res">
+      <h3><span class="en">7 skills</span> לעיצוב <small>הרשימה של <a href="https://www.instagram.com/ux.robin/" target="_blank" rel="noopener" class="en">@ux.robin</a></small></h3>
+      <ul class="links">
+        <li><a href="https://github.com/Leonxlnx/taste-skill" target="_blank" rel="noopener"><span><span class="t">Taste Skill</span><span class="d">מכוונן גיוון בפריסה, בתנועה ובצפיפות, כדי שהתוצאה לא תיראה גנרית</span></span><span class="u">github.com/Leonxlnx</span></a></li>
+        <li><a href="https://aiforui.dev/skills/emil-design-eng" target="_blank" rel="noopener"><span><span class="t">Emil Kowalski</span><span class="d">החוקים של אנימציית UI טובה</span></span><span class="u">aiforui.dev</span></a></li>
+        <li><a href="https://github.com/oil-oil/oil-ui" target="_blank" rel="noopener"><span><span class="t">Oil UI</span><span class="d">בונה כמה כיוונים זה לצד זה, כדי שתבחרו את הטוב</span></span><span class="u">github.com/oil-oil</span></a></li>
+        <li><a href="https://github.com/fatihaydost/brand-identity-skill" target="_blank" rel="noopener"><span><span class="t">Brand Identity</span><span class="d">לוגו, טיפוגרפיה וצבעים, כמערכת אחת</span></span><span class="u">github.com/fatihaydost</span></a></li>
+        <li><a href="https://benji.org/stageshow" target="_blank" rel="noopener"><span><span class="t">Stageshow</span><span class="d">דמו מונפש של מוצר ובנטו לדף נחיתה. של Benji Taylor</span></span><span class="u">benji.org/stageshow</span></a></li>
+        <li><a href="https://github.com/enesozturk/dimensional-drawing" target="_blank" rel="noopener"><span><span class="t">Dimensional Drawing</span><span class="d">מצייר רכיבים כגיליון מפרט טכני</span></span><span class="u">github.com/enesozturk</span></a></li>
+        <li><a href="https://awwwards-mcp.vercel.app" target="_blank" rel="noopener"><span><span class="t">Awwwards MCP</span><span class="d">לא skill אלא שרת MCP: רפרנסים מאתרים עטורי פרסים לפני שבונים</span></span><span class="u">awwwards-mcp.vercel.app</span></a></li>
+      </ul>
+      <p class="note">הם נכתבו בשביל <span class="en">Claude Code</span>. ב־<span class="en">Grok Bot</span> שולחים לבוט את הקישור עם פרומפט 05. את <span class="en">Awwwards MCP</span> מוסיפים כשרת <span class="en">MCP</span>, כמו בצעד 4.</p>
+      <h3 style="margin-top:16px">התנהגויות וחוויה</h3>
+      <ul class="links">
+        <li><a href="https://designai-ui-resources.vercel.app/" target="_blank" rel="noopener"><span><span class="t">51 ספריות UI, גלריות וכלים</span><span class="d">קומפוננטות, תנועה ורפרנסים שהמעצבים מהרשימה המליצו עליהם</span></span><span class="u">designai-ui-resources</span></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="step" id="s6">
+    <div class="step-h"><span class="num">6</span><div><div class="k">RULE 6 · RULES</div><h2>כל תיקון הופך לחוק.</h2></div></div>
+    <p class="why"><b style="color:var(--ink)">לא לשכוח: אחרי כל הערה, חוק.</b> ככה הבריף הבא מתחיל חכם יותר.</p>
+    <div class="prompt"><div class="prompt-bar"><span>PROMPT · 06 · אחרי כל הערה</span><button class="copy" type="button">העתקה</button></div>
+<pre>מעכשיו: <span class="ph">[החוק]</span>. למשל: בלי צלליות, רק גבולות.
+תוסיף את זה לחוקים שלך.</pre></div>
+    <div class="prompt"><div class="prompt-bar"><span>PROMPT · 06B · פעם בשבוע</span><button class="copy" type="button">העתקה</button></div>
+<pre>מה אתה זוכר על איך אני עובד? תכתוב לי את כל החוקים שלך ברשימה אחת.</pre></div>
+    <p class="note">אין לבוט מסך זיכרון. <b>כדי לראות מה הוא זוכר, שואלים אותו. כדי לתקן, אומרים לו.</b></p>
+  </section>
+
+  <section class="step" id="s7">
+    <div class="step-h"><span class="num">7</span><div><div class="k">RULE 7 · THE LOOP</div><h2>בן אדם בוחר. הסוכן לומד.</h2></div></div>
+    <p class="why">הסוכן עושה את העבודה השוחקת. ההחלטה נשארת אצלכם.</p>
+    <div class="prompt"><div class="prompt-bar"><span>PROMPT · 07</span><button class="copy" type="button">העתקה</button></div>
+<pre>ככה עובדים. תשמור את זה כ־skill בשם "הלולאה":
+1. אני שולח בריף, לרוב צילום מסך.
+2. אתה מביא רפרנסים ובונה שלושה כיוונים. אחד מסומן כהמלצה, עם הסבר.
+3. אתה שולח לי השוואה אחת, ואני בוחר.
+4. ההערות שלי נכנסות לחוקים.
+5. שום דבר לא עובר לפיתוח בלי "כן" ממני.</pre></div>
+  </section>
+
+  <section class="after" id="after">
+    <div class="kicker">AND FROM HERE</div>
+    <h2 style="margin-top:10px">ומשם: <span class="hl">משפרים אותו כל שבוע.</span></h2>
+    <div class="grid">
+      <div class="tile"><b>משימה אמיתית אחת בשבוע.</b><p>נותנים לו עבודה אמיתית, מתקנים, ושומרים את התיקון כחוק או כ־skill.</p></div>
+      <div class="tile"><b>מה שעובד פעמיים, הופך לשגרה.</b><p>מבקשים בשפה רגילה, והוא רץ לפי לוח זמנים גם כשהמחשב סגור.</p>
+        <div class="prompt"><div class="prompt-bar"><span>PROMPT · ROUTINE</span><button class="copy" type="button">העתקה</button></div>
+<pre>כל יום ראשון ב־9:00: <span class="ph">[המשימה]</span>.
+תשלח לי את התוצאה כאן, ואל תשלח שום דבר החוצה בלי אישור.</pre></div></div>
+      <div class="tile"><b>רוצים לשתף עם הצוות?</b><p>בפרטי הבוט: <span class="en">Share</span>, ואז <span class="en">Create a copy</span>, ומקבלים קישור לתבנית. לפני ששולחים, מורידים ממנה כתובות פנימיות ומידע של לקוחות.</p></div>
+      <div class="tile"><b>ומה לגבי השערים?</b><p>כשהבוט עובד, השאלה היא איפה אתם עוצרים אותו. שווה לבנות? זה הכיוון? זה מוכן? בשביל זה יש את ה־<span class="en">Gate Card</span>.</p></div>
+    </div>
+
+    <div class="more">
+      <h3>READ MORE</h3>
+      <ul class="links">
+        <li><a href="https://x.com/felixleezd/status/2126009136550949009" target="_blank" rel="noopener"><span><span class="t">How to turn your Grok Bot into a world-class designer</span><span class="d">Felix Lee: מה נותנים לבוט, ואיך הוא חושב בזמן העבודה</span></span><span class="u">x.com/felixleezd</span></a></li>
+        <li><a href="https://docs.x.ai/grok-bot/skills-routines-and-automations" target="_blank" rel="noopener"><span><span class="t">התיעוד של Grok Bot: skills ושגרות</span></span><span class="u">docs.x.ai/grok-bot</span></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="gifts" id="gifts">
+    <div class="kicker">MORE FROM THE TALK</div>
+    <h2>עוד מתנות <span class="hl">מההרצאה.</span></h2>
+    <div class="gcards">
+      <a class="gc pri" href="../" data-gift-home><div><b>שלושת השערים</b><span>ה־<span class="en">Gate Card</span>, ה־<span class="en">prompt</span>, ה־<span class="en">Skill</span> והודעת ההעברה. הכול להעתקה.</span></div><i aria-hidden="true">←</i></a>
+      <a class="gc" href="https://designai-ui-resources.vercel.app/" target="_blank" rel="noopener"><div><b>51 ספריות <span class="en">UI</span></b><span>ספריות, גלריות וכלים שמעצבים המליצו עליהם.</span></div><i aria-hidden="true">←</i></a>
+    </div>
+  </section>
+
+  <section class="who-card" id="who">
+    <div class="kicker">WHO IS BEHIND THIS</div>
+    <h2>דניאל בוארון</h2>
+    <p class="tag">הופך צוותי עיצוב ומוצר לצוותים <em>שבונים</em>. מעיצוב לקוד, עם <span class="en">AI</span>.</p>
+    <p class="role">מייסד <span class="en">Design AI</span> · <span class="en">VP Design</span> ב־<span class="en">Spring</span></p>
+    <div class="who-nums">
+      <div><b>8</b><span>כנסים של <span class="en">Design AI</span></span></div>
+      <div><b>10,000+</b><span>מעצבים שהוכשרו</span></div>
+      <div><b>50+</b><span>סדנאות לצוותים</span></div>
+    </div>
+    <div class="who-links">
+      <a class="pri" href="https://designai.co.il/workshop-for-product-n-design/" target="_blank" rel="noopener">סדנה לארגונים</a>
+      <a href="https://designai.co.il" target="_blank" rel="noopener"><span class="en">Design AI</span></a>
+      <a href="https://www.linkedin.com/in/danielboaronux" target="_blank" rel="noopener"><span class="en">LinkedIn</span></a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="who"><b>דניאל בוארון</b><span>מייסד Design AI</span></div>
+    <nav>
+      <a href="https://designai.co.il/workshop-for-product-n-design/" target="_blank" rel="noopener">סדנה לארגונים</a>
+      <a href="https://designai.co.il" target="_blank" rel="noopener">Design AI</a>
+      <a href="https://www.linkedin.com/in/danielboaronux" target="_blank" rel="noopener">LinkedIn</a>
+    </nav>
+  </footer>
+</main>
+
+<script>
+/* copy buttons */
+document.querySelectorAll('.prompt').forEach(p=>{
+  const btn=p.querySelector('.copy'), pre=p.querySelector('pre');
+  btn.addEventListener('click',async()=>{
+    const text=pre.innerText.trim();
+    let ok=false;
+    try{await navigator.clipboard.writeText(text);ok=true}catch(e){
+      try{const t=document.createElement('textarea');t.value=text;t.setAttribute('readonly','');t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();ok=document.execCommand('copy');t.remove()}catch(e2){}
+    }
+    btn.textContent=ok?'הועתק ✓':'סמנו והעתיקו';btn.classList.toggle('done',ok);
+    setTimeout(()=>{btn.textContent='העתקה';btn.classList.remove('done')},1800);
+  });
+});
+/* light up the chip of the step on screen */
+(function(){
+  const chips=[...document.querySelectorAll('.steps-nav a')];
+  const map=new Map(chips.map(a=>[a.getAttribute('href').slice(1),a]));
+  if(!('IntersectionObserver' in window)) return;
+  const bar=document.querySelector('.steps-nav .wrap');
+  const center=a=>{const r=a.getBoundingClientRect(),b=bar.getBoundingClientRect();bar.scrollBy({left:(r.left+r.width/2)-(b.left+b.width/2),behavior:'smooth'})};
+  const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){chips.forEach(c=>c.classList.remove('on'));const a=map.get(e.target.id);if(a){a.classList.add('on');center(a)}}})},{rootMargin:'-40% 0px -55% 0px'});
+  document.querySelectorAll('section[id]').forEach(s=>io.observe(s));
+})();
+/* scroll: progress line, steps that arrive, a hero image that moves slower than the page */
+(function(){
+  const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const prog=document.getElementById('prog'), img=document.querySelector('.hero-img');
+  const els=[...document.querySelectorAll('.step,.after,.gifts,.who-card,.how')];
+  if(!calm && 'IntersectionObserver' in window){
+    els.forEach(e=>e.classList.add('rv'));
+    const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -6% 0px',threshold:.05});
+    els.forEach(e=>io.observe(e));
+  }
+  let tick=false;
+  function frame(){
+    tick=false;
+    const y=scrollY, max=document.documentElement.scrollHeight-innerHeight;
+    prog.style.transform='scaleX('+(max>0?Math.min(1,y/max):0).toFixed(4)+')';
+    if(!calm && img && y<900) img.style.transform='translate3d(0,'+(y*.14).toFixed(1)+'px,0) rotate('+(y*.006).toFixed(2)+'deg)';
+  }
+  addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(frame)}},{passive:true});
+  frame();
+})();
+</script>
+</body>
+</html>

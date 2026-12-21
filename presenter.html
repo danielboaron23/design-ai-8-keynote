@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מסך מציג · Three Gates</title>
+<style>
+@font-face{font-family:'Ploni';src:url('fonts/ploni-regular.woff2') format('woff2');font-weight:400}
+@font-face{font-family:'Ploni';src:url('fonts/ploni-demibold.woff2') format('woff2');font-weight:500 600}
+@font-face{font-family:'Ploni';src:url('fonts/ploni-bold.woff2') format('woff2');font-weight:700 800}
+@font-face{font-family:'JetBrains Mono';src:url('fonts/JetBrainsMono-Regular.ttf') format('truetype');font-weight:400}
+@font-face{font-family:'JetBrains Mono';src:url('fonts/JetBrainsMono-Bold.ttf') format('truetype');font-weight:700}
+:root{--ink:#07070A;--surf:#0E0E13;--line:rgba(244,244,246,.13);--paper:#F4F4F6;--dim:rgba(244,244,246,.6);--lime:#D6F225;--violet:#8B5CFF;--green:#3DFFA2;--pink:#FF2E93}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--ink);color:var(--paper);font-family:'Ploni','Helvetica Neue',Arial,sans-serif}
+body{display:grid;grid-template-rows:auto 1fr auto;gap:0}
+.mono{font-family:'JetBrains Mono',ui-monospace,Menlo,monospace;direction:ltr;unicode-bidi:isolate}
+header{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:20px 32px;border-bottom:1px solid var(--line)}
+.count{font-size:22px;color:var(--dim)}
+.count b{color:var(--paper);font-size:34px;font-weight:700}
+.clock{display:flex;align-items:baseline;gap:22px}
+.elapsed{font-size:54px;font-weight:700;line-height:1}
+.target{font-size:20px;color:var(--dim)}
+.delta{font-size:20px;font-weight:700}
+.delta.late{color:var(--pink)} .delta.ok{color:var(--green)}
+button{font:600 17px 'Ploni',sans-serif;color:var(--paper);background:var(--surf);border:1px solid var(--line);border-radius:8px;padding:10px 16px;cursor:pointer}
+button:hover{border-color:var(--dim)}
+button:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+main{padding:30px 32px;overflow:auto}
+.title{font-size:30px;font-weight:800;line-height:1.2;text-align:start;color:var(--lime);margin-bottom:8px}
+.steps{font-size:18px;color:var(--dim);margin-bottom:26px}
+.notes p{font-size:34px;line-height:1.45;margin-bottom:16px;max-width:34em}
+.notes b{color:var(--lime);font-weight:700}
+.notes [data-s]{opacity:.34;transition:opacity .2s}
+.notes [data-s].cur{opacity:1;border-right:4px solid var(--lime);padding-right:16px}
+.notes .todo-n{font-size:22px;color:var(--pink);border-right:3px solid var(--pink);padding-right:14px;margin-top:26px}
+.empty{font-size:26px;color:var(--dim);line-height:1.5}
+footer{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:18px 32px;border-top:1px solid var(--line);font-size:20px;color:var(--dim)}
+.next b{color:var(--paper);font-weight:600;direction:ltr;unicode-bidi:isolate}
+.nav{display:flex;gap:10px}
+.hint{font-size:15px;color:var(--dim)} .hint kbd{font:700 14px 'JetBrains Mono',monospace;color:var(--paper);border:1px solid var(--line);border-radius:5px;padding:2px 6px}
+.steps2,.upnext{display:none}
+/* 2.12: what is on the big screen right now, in the slide's own words: the line the last click brought up, or the caption under a running clip */
+.onscreen{display:flex;align-items:center;gap:12px;margin-bottom:18px;font-size:22px;color:var(--paper);white-space:nowrap;overflow:hidden}
+.onscreen b{flex:none;font-size:15px;font-weight:700;color:var(--ink);background:var(--paper);border-radius:6px;padding:3px 9px}
+.onscreen span{overflow:hidden;text-overflow:ellipsis}
+.onscreen:empty{display:none}
+
+/* ── stage mode (key B, or presenter.html?stage=1): for a monitor a few metres away, in front of the stage.
+      Big type that is fitted to the screen for every slide, a big clock, nothing to click. ── */
+body.stage header{padding:1.6vh 2.2vw;gap:2vw;align-items:center}
+body.stage .count{font-size:3vh;white-space:nowrap}
+body.stage .count b{font-size:6.4vh}
+body.stage #act{display:none}
+body.stage .clock{gap:2vw;align-items:center}
+body.stage .elapsed{font-size:10.5vh}
+body.stage .delta{font-size:5.2vh;padding:.4vh 1.2vw;border-radius:1vh;background:rgba(244,244,246,.08)}
+body.stage .delta.late{background:var(--pink);color:#fff} body.stage .delta.ok{background:rgba(61,255,162,.16)}
+body.stage .target{font-size:2.6vh}
+body.stage header button{font-size:1.7vh;padding:.7vh 1vw;opacity:.45}
+body.stage header button:hover{opacity:1}
+body.stage main{padding:2vh 2.2vw 1vh;overflow:hidden;position:relative}
+body.stage .title,body.stage .steps{display:none}            /* the slide's working name is no use from the stage */
+/* 14.12: on stage the whole top bar (slide number, click chip, target, clock) and the "on the screen now" line are off. He does not read them
+   and has a clock on another screen; the room goes to the words he says. Key B brings the laptop view, with all of it, back. */
+body.stage header,body.stage .onscreen{display:none}
+body.stage .steps2{display:inline-block;margin-inline-start:1.6vw;font-size:3.4vh;font-weight:700;color:var(--ink);background:var(--lime);border-radius:1vh;padding:.5vh 1vw}
+body.stage .steps2:empty{display:none}
+body.stage .notes p{font-size:var(--fs,7vh);line-height:1.28;font-weight:500;margin-bottom:.42em;max-width:none}
+body.stage .notes b{font-weight:800}
+body.stage .notes .todo-n{display:none}                      /* reminders that are not said on stage stay on the laptop view and in the practice sheet */
+body.stage .notes [data-s]{display:none}
+body.stage .notes [data-s].cur{display:block;opacity:1;border:0;padding:0}
+body.stage .onscreen{gap:1vw;margin-bottom:1.6vh;padding-bottom:1.4vh;border-bottom:1px solid var(--line);font-size:3.6vh;font-weight:600}
+body.stage .onscreen b{font-size:2.4vh;border-radius:.8vh;padding:.3vh .8vw}
+body.stage .upnext{display:flex;align-items:center;gap:1vw;margin-top:1.4vh;padding-top:1.4vh;border-top:1px solid var(--line);font-size:4.4vh;color:var(--dim);white-space:nowrap;overflow:hidden}   /* 14.12: a little bigger (was 3.3vh): he leans on it for the move to the next click */
+body.stage .upnext b{flex:none;font-size:3vh;font-weight:700;color:var(--lime);border:1px solid var(--lime);border-radius:.8vh;padding:.3vh .8vw}
+body.stage .upnext span{overflow:hidden;text-overflow:ellipsis}
+body.stage .upnext:empty{display:none}
+body.stage .empty{font-size:4.5vh}
+body.stage footer{padding:1.4vh 2.2vw;font-size:3.6vh}
+body.stage .next b{font-weight:700}
+body.stage .nav,body.stage .hint{display:none}
+</style>
+</head>
+<body>
+<header>
+  <div class="count">שקף <span class="mono"><b id="n">–</b> <span id="of"></span></span> <span id="act" class="mono" style="margin-inline-start:14px"></span><span id="steps2" class="steps2"></span></div>
+  <div class="clock">
+    <span class="target">יעד לשקף הזה: <span class="mono" id="at">–</span></span>
+    <span class="delta mono" id="delta"></span>
+    <span class="elapsed mono" id="elapsed">0:00</span>
+    <button id="toggle" type="button">התחל שעון</button>
+    <button id="reset" type="button">אפס</button>
+  </div>
+</header>
+<main>
+  <div class="title" id="title" dir="auto"></div>
+  <div class="steps" id="steps"></div>
+  <div class="onscreen" id="onscreen"></div>
+  <div class="notes" id="notes"><p class="empty">פתח את stage.html בחלון אחר ולחץ שם על P.<br>אם החלון הזה נשאר ריק, עבור שקף אחד במצגת והוא יתעדכן.</p></div>
+  <div class="upnext" id="upnext"></div>
+</main>
+<footer>
+  <div class="next">הבא: <b id="next">–</b> <span class="mono" id="nextAt"></span></div>
+  <div class="hint"><kbd>B</kbd> מצב מסך במה · <kbd>F</kbd> מסך מלא</div>
+  <div class="nav"><button id="prev" type="button">הקודם</button><button id="nextBtn" type="button">הבא</button></div>
+</footer>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var started = null, banked = 0, targetSec = null, openLen = 0, last = null, cur = null;
+
+  var channel = null;
+  try { channel = new BroadcastChannel('three-gates-2'); } catch (e) {}   /* 6.12: new name, see the note in index.html */
+  function send(msg){
+    msg.id = Date.now() + '-' + Math.random();
+    try { if (window.opener && !window.opener.closed) window.opener.postMessage(msg, '*'); } catch (e) {}
+    if (channel) channel.postMessage(msg);
+  }
+  function secs(t){ var p = String(t || '').split(':'); return p.length === 2 ? (+p[0]) * 60 + (+p[1]) : null; }
+  function fmt(s){ s = Math.max(0, Math.floor(s)); return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2); }
+  function elapsed(){ return banked + (started ? (Date.now() - started) / 1000 : 0); }
+
+  function tick(){
+    var e = elapsed();
+    $('elapsed').textContent = fmt(e);
+    var d = $('delta');
+    if (targetSec === null || (!started && !banked)){ d.textContent = ''; return; }
+    var diff = Math.round(e - targetSec);
+    d.textContent = (diff > 0 ? '+' : diff < 0 ? '−' : '') + fmt(Math.abs(diff));
+    d.className = 'delta mono ' + (diff > 20 ? 'late' : 'ok');
+  }
+  setInterval(tick, 500);
+
+  $('toggle').onclick = function(){
+    if (started){ banked = elapsed(); started = null; this.textContent = 'המשך'; }
+    else { started = Date.now(); this.textContent = 'עצור'; }
+    tick();
+  };
+  $('reset').onclick = function(){ started = null; banked = 0; $('toggle').textContent = 'התחל שעון'; tick(); };
+  $('prev').onclick = function(){ send({ type: 'deck-nav', dir: 'prev' }); };
+  $('nextBtn').onclick = function(){ send({ type: 'deck-nav', dir: 'next' }); };
+
+  function onState(d){
+    if (!d || d.type !== 'deck-state') return;
+    $('n').textContent = d.index + 1;
+    $('of').textContent = '/ ' + d.total;
+    $('act').textContent = d.act || '';
+    /* the opening runs first on the same clock: the flight deck's targets are shifted by the opening's length */
+    if (d.deck === 'opening') openLen = d.deckLen || 0;
+    targetSec = secs(d.at);
+    if (targetSec !== null && d.deck !== 'opening') targetSec += openLen;
+    $('at').textContent = targetSec === null ? '–' : fmt(targetSec);
+    $('title').textContent = d.title || '';
+    cur = { deck: d.deck || 'flight', index: d.index, step: d.step || 0, steps: d.steps || 0, now: d.now || '' };
+    live(d.clip || null);
+    $('notes').innerHTML = d.notes || '';
+    /* a paragraph with data-s belongs to one click (data-e: up to that click). Both decks mark their notes this way. */
+    var nextTxt = '', nextAt = 1e9;
+    [].forEach.call($('notes').querySelectorAll('[data-s]'), function(p){
+      var a = +p.dataset.s, z = p.dataset.e ? +p.dataset.e : a, st = d.step || 0;
+      p.classList.toggle('cur', st >= a && st <= z);
+      if (a > st && a < nextAt){ nextAt = a; nextTxt = p.textContent; }
+    });
+    var up = $('upnext'); up.textContent = '';
+    if (nextTxt){ var tag = document.createElement('b'); tag.textContent = d.clip && !d.clip.ended ? 'בסוף הסרטון' : 'בקליק הבא'; var tx = document.createElement('span'); tx.textContent = nextTxt.replace(/^\s*(קליק|בסוף הסרטון)[^:.·]*[:.·]\s*/, ''); up.appendChild(tag); up.appendChild(tx); }
+    autoClock(d);
+    fit();
+    var curP = $('notes').querySelector('.cur'); if (curP && curP.scrollIntoView) curP.scrollIntoView({ block: 'nearest' });
+    $('next').textContent = d.next || 'סוף';
+    var na = secs(d.nextAt);                                  /* the next slide's time on the same 30-minute clock as everything else here */
+    $('nextAt').textContent = na === null ? '' : fmt(na + (d.deck !== 'opening' ? openLen : 0));
+    tick();
+  }
+  /* the click chip and the "on the screen now" line. On a clip slide the chip counts the clip down instead of counting clicks:
+     the clip's last line comes up by itself, so "click 0 of 1" would ask for a click nobody needs to make. */
+  function live(clip){
+    var chip = '', tag = '', txt = '';
+    if (clip){
+      chip = clip.ended ? 'הסרטון נגמר' : clip.left === null ? 'סרטון' : 'סרטון · נשארו ' + fmt(clip.left);
+      if (cur.now){ tag = 'על המסך עכשיו'; txt = cur.now; }
+      else if (clip.cap && !clip.ended){ tag = 'בסרטון עכשיו' + (clip.pos ? ' ' + clip.pos : ''); txt = clip.cap; }
+    } else {
+      chip = cur.steps ? 'קליק ' + cur.step + ' מתוך ' + cur.steps : '';
+      if (cur.now){ tag = 'על המסך עכשיו'; txt = cur.now; }
+    }
+    $('steps').textContent = $('steps2').textContent = chip;
+    var o = $('onscreen'), had = !!o.firstChild; o.textContent = '';
+    if (txt){ var b = document.createElement('b'); b.textContent = tag; var s = document.createElement('span'); s.textContent = txt; s.dir = 'auto'; o.appendChild(b); o.appendChild(s); }
+    return had !== !!txt;
+  }
+  function onClip(d){
+    if (!d || d.type !== 'deck-clip' || !cur || cur.deck === 'opening' || d.index !== cur.index) return;
+    if (live(d.clip)) fit();
+  }
+  /* stage mode: the clock starts by itself when the show really starts (opening slide 1 -> 2, or the flight's first slide when it runs alone),
+     set to that slide's own target time, so nobody has to press a button at the technician's desk */
+  function autoClock(d){
+    var was = last; last = { deck: d.deck || 'flight', index: d.index };
+    if (!document.body.classList.contains('stage') || !was) return;
+    var first = d.deck === 'opening' || !openLen;
+    if (first && was.deck === last.deck && was.index === 0 && d.index === 1){
+      banked = targetSec || 0; started = Date.now(); $('toggle').textContent = 'עצור';
+    }
+  }
+  /* stage mode: the biggest type at which this slide's notes fit the screen */
+  function fit(){
+    var b = document.body, m = document.querySelector('main');
+    if (!b.classList.contains('stage')){ b.style.removeProperty('--fs'); return; }
+    var vh = innerHeight / 100, lo = 1.6 * vh, hi = 11.5 * vh, i;   /* no floor worth the name: on stage nobody can scroll, so everything always fits */
+    for (i = 0; i < 11; i++){
+      var mid = (lo + hi) / 2; b.style.setProperty('--fs', mid + 'px');
+      if (m.scrollHeight <= m.clientHeight + 1) lo = mid; else hi = mid;
+    }
+    lo *= 0.98;                                                  /* a little air, for a browser that rounds a line differently */
+    b.style.setProperty('--fs', lo + 'px');
+    for (i = 0; i < 40 && m.scrollHeight > m.clientHeight + 1; i++){   /* line breaks can jump: check the result, and step down until it really fits */
+      lo *= 0.97; b.style.setProperty('--fs', lo + 'px');
+    }
+    b.dataset.fs = (lo / vh).toFixed(2);                        /* size as a share of the screen height, for the screen check */
+  }
+  function setStage(on){
+    document.body.classList.toggle('stage', on);
+    try { localStorage.setItem('three-gates-presenter-stage', on ? '1' : '0'); } catch (e) {}
+    fit();
+  }
+  addEventListener('resize', fit);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  (function(){
+    var q = /[?&]stage=([01])/.exec(location.search), saved = null;
+    try { saved = localStorage.getItem('three-gates-presenter-stage'); } catch (e) {}
+    setStage(q ? q[1] === '1' : saved === '1');
+  })();
+
+  addEventListener('message', function(e){ onState(e.data); onClip(e.data); });
+  if (channel) channel.onmessage = function(e){ onState(e.data); onClip(e.data); };
+
+  addEventListener('keydown', function(e){
+    if (e.target && e.target.tagName === 'BUTTON' && (e.key === ' ' || e.key === 'Enter')) return;
+    /* clicker safety, same as the deck: F5 must not reload this window, a held button moves one step */
+    if (e.key === 'F5'){ e.preventDefault(); return; }
+    if (e.key === 'b' || e.key === 'B' || e.key === 'נ'){ setStage(!document.body.classList.contains('stage')); return; }
+    if (e.key === 'f' || e.key === 'F' || e.key === 'כ'){
+      if (document.fullscreenElement) document.exitFullscreen(); else if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(function(){});
+      return;
+    }
+
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ' || e.key === 'PageDown'){ e.preventDefault(); if (!e.repeat) send({ type: 'deck-nav', dir: 'next' }); }
+    else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp' || e.key === 'PageUp'){ e.preventDefault(); if (!e.repeat) send({ type: 'deck-nav', dir: 'prev' }); }
+  });
+
+  send({ type: 'deck-nav', dir: 'hello' });
+})();
+</script>
+</body>
+</html>

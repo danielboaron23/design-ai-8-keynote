@@ -1,0 +1,18 @@
+# Copies that can be built again from the source (python3 -I build-stage.py, build-usb.py, the share builds)
+_stage-vercel/
+_share-vercel/
+_share-opening/
+Design-AI-8-USB/
+
+# Local backups made before each change. Git keeps the history from here on.
+_backup-*/
+*.bak-*
+
+# One file over GitHub's 100 MB limit
+backup-video/demo-all-clips.mp4
+
+# Machine-local
+.vercel/
+node_modules/
+__pycache__/
+.DS_Store

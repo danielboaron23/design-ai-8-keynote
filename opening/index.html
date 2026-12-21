@@ -1,0 +1,1594 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>פתיחת DESIGN AI 8.0</title>
+<link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:'JetBrains Mono';src:url('assets/fonts/JetBrainsMono-Regular.ttf') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:'JetBrains Mono';src:url('assets/fonts/JetBrainsMono-Bold.ttf') format('truetype');font-weight:600 800;font-display:swap}
+@font-face{font-family:'Ploni';src:url('assets/fonts/ploni-regular-aaa.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Ploni';src:url('assets/fonts/ploni-demibold-aaa.woff2') format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:'Ploni';src:url('assets/fonts/ploni-bold-aaa.woff2') format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'Ploni';src:url('assets/fonts/ploni-black-aaa.woff2') format('woff2');font-weight:900;font-display:swap}
+
+:root{
+  --canvas:#FBFBFC; --surface:#FFFFFF; --ink:#101012; --ink-soft:#4E5058; --line:#E7E8EC;
+  --lime:#D6F225; --lime-ink:#7d8c00; --cyan:#38C8F0; --purple:#8B5CF6; --teal:#17c8c2;
+  --mono:'JetBrains Mono',ui-monospace,monospace; --sans:'Ploni',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#0c0c0e;overflow:hidden}
+body{font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased}
+
+/* ---------- stage ---------- */
+.deck{position:fixed;inset:0;display:grid;place-items:center}
+.stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;margin:-540px 0 0 -960px;transform-origin:center center}
+.slide{position:absolute;inset:0;background:var(--canvas);overflow:hidden;visibility:hidden}
+.slide.active{visibility:visible;z-index:2}
+.slide.leaving{visibility:visible;z-index:1}
+.slide::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:64px 64px;background-position:-1px -1px;opacity:.75}
+.slide.dark{background:#0d0d10;color:#F4F4F6}
+.slide.dark::before{background-image:linear-gradient(#1c1d22 1px,transparent 1px),linear-gradient(90deg,#1c1d22 1px,transparent 1px);opacity:1}
+
+/* chrome on every slide */
+.chrome{position:absolute;inset:0;pointer-events:none;z-index:20}
+.chrome .logo{position:absolute;top:52px;right:72px;height:34px}
+.dark .chrome .logo{filter:invert(1)}
+.chrome .meta{position:absolute;top:60px;left:72px;font:600 20px/1 var(--mono);letter-spacing:.14em;color:var(--ink-soft);direction:ltr}
+.chrome .meta b{color:var(--ink);font-weight:700}
+.dark .chrome .meta b{color:var(--lime)}
+.chrome .num{position:absolute;bottom:50px;left:72px;font:600 20px/1 var(--mono);letter-spacing:.12em;color:var(--ink-soft);direction:ltr}
+.bare .chrome .meta,.bare .chrome .num{display:none}
+.bare .chrome .logo{display:block}
+.s-section .chrome .num{display:none}
+.chrome .src{position:absolute;bottom:50px;right:72px;font:400 20px/1.3 var(--sans);color:var(--ink-soft);max-width:1300px}
+
+.content{position:absolute;inset:0}
+
+/* ---------- type ---------- */
+.kicker{font:700 26px/1 var(--mono);letter-spacing:.16em;color:var(--ink-soft);direction:ltr;display:inline-block}
+.h-xxl{font-weight:900;font-size:220px;line-height:.88;letter-spacing:-.035em}
+.h-xl{font-weight:900;font-size:150px;line-height:.92;letter-spacing:-.03em}
+.h-l{font-weight:900;font-size:108px;line-height:.98;letter-spacing:-.025em}
+.h-m{font-weight:800;font-size:72px;line-height:1.04;letter-spacing:-.02em;font-weight:900}
+.lead{font-size:40px;line-height:1.4;color:var(--ink-soft);font-weight:400}
+.lead b{color:var(--ink);font-weight:700}
+.dark .lead{color:#a7a9b2}.dark .lead b{color:#fff}
+.hl{background-image:linear-gradient(var(--lime),var(--lime));background-repeat:no-repeat;background-position:100% 88%;background-size:var(--hl,100%) 34%;padding:0 .06em}
+.en{font-family:var(--sans);direction:ltr;unicode-bidi:isolate}
+.mono{font-family:var(--mono);direction:ltr;unicode-bidi:isolate}
+
+/* tape label, borrowed from the 8.0 bottle labels */
+.label{display:inline-flex;align-items:center;gap:14px;background:#fff;border:3px solid var(--ink);padding:12px 22px 10px;font:800 30px/1 var(--mono);letter-spacing:.08em;color:var(--ink);direction:ltr;position:relative;transform:rotate(-1.5deg);box-shadow:0 2px 0 rgba(0,0,0,.06)}
+.label::after{content:"";position:absolute;top:-14px;left:50%;width:84px;height:26px;margin-left:-42px;background:rgba(139,92,246,.55);transform:rotate(3deg)}
+.label.lime{background:var(--lime)}
+
+/* entrance */
+
+/* ---------- 01 cover ---------- */
+.cover-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left center}
+.s-cover .txt{position:absolute;right:120px;top:400px;width:900px}
+.s-cover .model{font:700 28px/1 var(--mono);letter-spacing:.2em;color:var(--ink);direction:ltr;display:flex;gap:18px;align-items:center;justify-content:flex-end}
+.s-cover .model i{display:inline-block;width:14px;height:14px;background:var(--lime);border:2px solid var(--ink);border-radius:50%}
+.s-cover h1{margin-top:44px}
+.s-cover .cover-title{direction:ltr;text-align:right;white-space:nowrap;font-size:150px;line-height:.9;letter-spacing:-.04em}
+.s-cover .cover-title .hl{display:inline-block;line-height:.74;padding:0 .08em;background-position:100% 78%;background-size:var(--hl,100%) 36%}
+.s-cover .sub{margin-top:44px;font-size:40px;line-height:1.35;color:var(--ink-soft)}
+.s-cover .when{margin-top:70px;display:flex;gap:0;font:600 30px/1 var(--mono);direction:ltr;justify-content:flex-end;letter-spacing:.06em}
+.s-cover .when span{padding:16px 24px;border:2px solid var(--ink);margin-left:-2px;background:#fff}
+.s-cover .when span:last-child{background:var(--ink);color:#fff;font-family:var(--sans);font-weight:700;letter-spacing:0}
+
+
+/* ---------- logos ---------- */
+.lg{display:inline-flex;align-items:center;gap:10px;direction:ltr;white-space:nowrap}
+.lg img{width:30px;height:30px;flex:none}
+
+/* ---------- 02 eighth ---------- */
+.s-eight .cover-img{-webkit-mask-image:linear-gradient(to left,transparent 0,#000 120px);mask-image:linear-gradient(to left,transparent 0,#000 120px)}
+.s-eight .txt{position:absolute;right:120px;top:170px;width:960px}
+.s-eight .txt .h-l{font-size:98px}
+.s-eight .txt .lead{margin-top:30px;font-size:34px}
+.s-eight .facts{margin-top:36px;display:flex;gap:72px;padding-top:30px;border-top:3px solid var(--ink)}
+.fact .n{font-weight:900;font-size:76px;line-height:1;letter-spacing:-.02em}
+.fact .n i{font-style:normal;font-size:.7em;vertical-align:.12em;margin-right:.04em}   /* 15.12: the plus sits to the left of the number, a little smaller than the digits (same as talk slide 2) */
+.fact .t{font-size:30px;color:var(--ink-soft);margin-top:8px}
+/* logo row (6.12.2026): no box, caption in Ploni, one-colour logos from the same set as the flight's intro wall, soft edges */
+.s-eight .clients{position:absolute;right:120px;bottom:60px;width:960px}
+.clients .ct,.works .ct{font:700 22px/1 var(--mono);letter-spacing:.1em;color:var(--ink-soft);margin-bottom:16px}
+.s-eight .clients .ct{font:400 26px/1 var(--sans);letter-spacing:0;color:var(--ink-soft);margin-bottom:20px}
+.s-eight .clients .belt{overflow:hidden;direction:ltr;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 96px,#000 calc(100% - 96px),transparent 100%);mask-image:linear-gradient(to right,transparent 0,#000 96px,#000 calc(100% - 96px),transparent 100%)}
+.s-eight .clients .row{display:flex;align-items:center;width:max-content;height:40px;direction:ltr}
+.s-eight .clients img{display:block;flex:none;height:28px;width:auto;margin-right:54px;filter:brightness(0);opacity:.6}
+
+/* ---------- 05 timeline ---------- */
+.s-time .head{position:absolute;right:120px;top:160px}
+.s-time .track{position:absolute;right:120px;left:120px;top:330px;bottom:120px;display:grid;grid-template-columns:repeat(6,1fr)}
+.s-time .track .tl-line{position:absolute;right:0;left:0;top:64px;height:3px;background:var(--ink);transform-origin:100% 50%}
+.s-time .track .tl-glint{position:absolute;right:0;top:58px;width:70px;height:15px;background:var(--lime);border:3px solid var(--ink);border-radius:8px;opacity:0}
+.month{position:relative;padding:0 22px 0 18px;border-right:1px dashed #cfd1d7}
+.month:first-child{border-right:0}
+.month .m{font:700 24px/1 var(--mono);letter-spacing:.14em;color:var(--ink-soft);direction:ltr;text-align:right;height:40px}
+.month .dot{position:absolute;right:16px;top:54px;width:24px;height:24px;border-radius:50%;background:var(--canvas);border:3px solid var(--ink)}
+.month.hot .dot{background:var(--lime)}
+.month .ev{margin-top:64px}
+.month .ev + .ev{margin-top:34px}
+.month .co{display:flex;gap:8px;margin-bottom:14px}
+.month .co img{width:46px;height:46px;padding:7px;background:#fff;border:2px solid var(--ink);border-radius:12px}
+.month .ev h4{font-weight:900;font-size:34px;line-height:1.08;letter-spacing:-.01em}
+.month .ev p{font-size:27px;line-height:1.36;color:var(--ink-soft);margin-top:8px}
+.month .tag{display:inline-block;margin-top:10px;font:700 17px/1 var(--mono);letter-spacing:.1em;padding:6px 9px;border:2px solid var(--ink);direction:ltr}
+.month .tag.agent{background:var(--lime)}
+.month .tag.model{background:#fff}
+.month .tag.design{background:var(--cyan)}
+
+/* ---------- 06 statement ---------- */
+.s-state .txt{position:absolute;right:120px;top:50%;transform:translateY(-50%);width:1060px}
+.s-state .row{display:flex;align-items:baseline;gap:36px}
+.s-state .row + .row{margin-top:30px}
+.s-state .h-l{font-size:92px}
+.s-state .yr{font:700 44px/1 var(--mono);direction:ltr;width:150px;flex:none;color:var(--ink-soft)}
+.s-state .row.now .yr{color:var(--ink)}
+.s-state .row.then .h-l{color:#b9bbc2}
+.s-state .row.then .h-l s{text-decoration:none;background:linear-gradient(var(--ink-soft),var(--ink-soft)) no-repeat 100% 46%/var(--sx,100%) 8px}
+.s-state .lead{margin-top:60px;margin-right:186px;font-size:38px}
+.s-state .mock{position:absolute;left:120px;top:150px;width:590px}
+.ui{background:#fff;border:3px solid var(--ink);border-radius:16px;overflow:hidden}
+.ui .ub{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;border-bottom:2px solid var(--line);font-size:19px;letter-spacing:.12em;color:var(--ink-soft);direction:ltr}
+.ui.chat{opacity:.55;transform:rotate(-2deg) translateX(-10px);width:470px;padding-bottom:16px}
+.bub{margin:16px 20px 0;padding:14px 18px;border-radius:16px;font-size:28px;line-height:1.35}
+.bub.me{background:#ececf0;margin-left:80px}
+.bub.ai{margin-right:80px;border:2px solid var(--line)}
+.bub.ai i{display:block;height:12px;background:#dfe0e5;border-radius:6px;margin:7px 0}
+.ui .wait{display:block;padding:14px 20px 0;font-size:19px;color:#9a9ca3}
+.ui.agent{margin-top:-40px;margin-left:60px;position:relative;box-shadow:14px 14px 0 var(--ink)}
+.ui.agent .live{background:var(--lime);color:var(--ink);padding:5px 9px;border:2px solid var(--ink);font-weight:800;animation:blink 1.4s steps(2) infinite}
+@keyframes blink{50%{opacity:.35}}
+.ui .task{padding:20px 22px 18px;font-size:30px;font-weight:700;line-height:1.35;border-bottom:2px solid var(--line)}
+.ui .task .mono{display:block;font-size:18px;letter-spacing:.14em;color:var(--ink-soft);margin-bottom:8px}
+.steps{list-style:none;padding:8px 22px 14px}
+.steps li{display:flex;align-items:center;gap:14px;font-size:28px;padding:12px 0;border-bottom:1px dashed var(--line)}
+.steps li:last-child{border-bottom:0}
+.steps li img{width:28px;height:28px;flex:none}
+.steps li b{margin-right:auto;font-size:17px;letter-spacing:.12em;padding:5px 8px;border:2px solid var(--ink);direction:ltr}
+.steps li.ok b{background:#fff}
+.steps li.go{font-weight:700}
+.steps li.go b{background:var(--lime);animation:blink 1.4s steps(2) infinite}
+
+/* ---------- 07 numbers: beakers ---------- */
+.s-nums .head{position:absolute;right:120px;top:150px;width:1680px}
+.s-nums .grid{position:absolute;right:120px;left:120px;top:320px;bottom:120px;display:grid;grid-template-columns:repeat(4,1fr)}
+.stat{padding:0 40px 0 30px;border-left:1px solid #d6d8dd;position:relative;display:flex;flex-direction:column}
+.stat:last-child{border-left:0}
+.beaker{height:280px;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;position:relative;margin-right:4px}
+.beaker .rim{width:150px;height:16px;border:4px solid var(--ink);border-radius:8px;background:#fff;margin-right:-13px;position:relative;z-index:2}
+.tube{position:relative;width:124px;height:250px;border:4px solid var(--ink);border-top:0;border-radius:0 0 62px 62px;background:rgba(255,255,255,.9);overflow:hidden;margin-top:-4px}
+.tube::after{content:"";position:absolute;left:12px;top:30px;bottom:30px;width:16px;background:repeating-linear-gradient(to bottom,var(--ink) 0 3px,transparent 3px 25px);opacity:.35;z-index:3}
+.tube .fill{position:absolute;left:0;right:0;bottom:0;height:var(--v);background:var(--lime);border-top:4px solid var(--ink)}
+.tube .bb{position:absolute;bottom:6px;width:12px;height:12px;border-radius:50%;border:2px solid var(--ink);background:rgba(255,255,255,.6);animation:rise 3.2s ease-in infinite;opacity:0}
+@keyframes rise{0%{transform:translateY(0);opacity:0}15%{opacity:1}85%{opacity:1}100%{transform:translateY(-150px);opacity:0}}
+.tube .mk{position:absolute;right:0;left:0;border-top:3px dashed var(--ink);z-index:4}
+.tube .mk em{position:absolute;right:6px;top:-26px;font-size:18px;font-style:normal;font-weight:700;background:#fff;padding:2px 5px;border:2px solid var(--ink);letter-spacing:.04em}
+.stat .kit{height:280px;display:grid;grid-template-columns:repeat(4,76px);gap:14px;align-content:end;direction:ltr;justify-content:end}
+.stat .kit img{width:76px;height:76px;padding:16px;background:#fff;border:3px solid var(--ink);border-radius:18px}
+.stat .kit img:nth-child(7){background:var(--lime)}
+.stat .big{font-weight:900;font-size:140px;line-height:.9;letter-spacing:-.04em;direction:ltr;text-align:right;margin-top:34px}
+.stat .big small{font-size:.5em;letter-spacing:-.02em}
+.stat p{font-size:32px;line-height:1.35;margin-top:24px}
+.stat p b{font-weight:800}
+
+/* ---------- 08 but ---------- */
+.s-but .cover-img{inset:auto;left:-40px;bottom:0;width:1580px;height:auto;-webkit-mask-image:linear-gradient(to left,transparent 0,#000 260px),linear-gradient(to bottom,transparent 0,#000 140px);-webkit-mask-composite:source-in;mask-image:linear-gradient(to left,transparent 0,#000 260px),linear-gradient(to bottom,transparent 0,#000 140px);mask-composite:intersect}
+.s-but .txt{position:absolute;right:120px;top:150px;width:880px}
+.s-but .txt .h-l{font-size:90px}
+.s-but .txt .lead{margin-top:26px;font-size:34px}
+.s-but .notes{margin-top:40px;display:grid;grid-template-columns:repeat(2,1fr);border-top:3px solid var(--ink)}
+.s-but .note{padding:28px 0 0 34px}
+.s-but .note + .note{padding-right:34px;border-right:1px solid #d6d8dd}
+.s-but .note .n{font-weight:900;font-size:104px;line-height:.9;letter-spacing:-.03em;direction:ltr;text-align:right}
+.s-but .note .n small{font-size:.42em;font-weight:800;letter-spacing:0;color:var(--ink-soft);margin-left:10px}
+.s-but .note p{font-size:28px;line-height:1.4;color:var(--ink-soft);margin-top:14px}
+.s-but .note p b{color:var(--ink)}
+.s-but .punch{margin-top:34px;font-weight:900;font-size:34px;line-height:1.25;letter-spacing:-.01em;background:var(--lime);border:3px solid var(--ink);padding:16px 22px}
+
+/* ---------- anatomy ---------- */
+.s-anat .head{position:absolute;right:120px;top:160px}
+.s-anat .eq{position:absolute;right:120px;left:120px;top:340px;display:flex;align-items:stretch;gap:0}
+.term{flex:1;border:3px solid var(--ink);background:#fff;padding:40px 34px 36px;position:relative}
+.term + .op{flex:none;width:86px;display:grid;place-items:center;font:700 64px/1 var(--mono);color:var(--ink)}
+.term .ix{font:700 21px/1 var(--mono);letter-spacing:.14em;color:var(--ink-soft);direction:ltr;text-align:right}
+.term h3{font-weight:900;font-size:64px;line-height:1;margin-top:26px;letter-spacing:-.02em}
+.term .what{font-size:32px;font-weight:700;margin-top:14px}
+.term p{font-size:32px;line-height:1.45;color:var(--ink-soft);margin-top:18px}
+.term.res{background:var(--lime);flex:.9}
+.term.res h3{font-size:92px}
+.s-anat .foot{position:absolute;right:120px;bottom:110px;font-size:38px;color:var(--ink-soft)}
+.s-anat .foot b{color:var(--ink)}
+
+/* ---------- skill file ---------- */
+.s-file .txt{position:absolute;right:120px;top:240px;width:640px}
+.s-file .txt .lead{margin-top:40px}
+.s-file .win{position:absolute;left:120px;top:190px;width:1000px;background:#111216;border-radius:18px;box-shadow:0 40px 80px -30px rgba(16,16,18,.45);overflow:hidden;color:#e6e7ea}
+.win .bar{height:58px;background:#1b1c21;display:flex;align-items:center;gap:10px;padding:0 22px;direction:ltr}
+.win .bar i{width:14px;height:14px;border-radius:50%;background:#3a3c44}
+.win .bar i:nth-child(1){background:#ff5f57}.win .bar i:nth-child(2){background:#febc2e}.win .bar i:nth-child(3){background:#28c840}
+.win .bar span{margin-left:18px;font:600 22px/1 var(--mono);color:#8b8d96}
+.win pre{padding:40px 48px 46px;font:500 31px/1.75 var(--mono);white-space:pre-wrap}
+.win pre .k{color:#8b8d96}
+.win pre .y{color:var(--lime)}
+.win pre .c{color:var(--cyan)}
+.win .he{font-family:var(--sans);font-size:35px;direction:rtl;display:block;text-align:right;line-height:1.65}
+.win .he b{color:var(--lime);font-family:var(--mono);font-weight:600;margin-left:14px}
+.s-file .stamp{position:absolute;left:1000px;top:120px;transform:rotate(9deg)}
+
+/* ---------- 10 anatomy additions ---------- */
+.term .ico{display:flex;gap:10px;align-items:center;height:60px;margin-top:22px}
+.term .ico img{width:52px;height:52px;padding:9px;background:#fff;border:2px solid var(--ink);border-radius:12px}
+.term .ico .file{font-size:22px;font-weight:700;padding:14px 14px;border:2px solid var(--ink);background:#fff;border-radius:10px;position:relative}
+.term .ico .cyc{width:56px;height:56px;animation:spin 4s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.term h3{margin-top:22px}
+.term.res{overflow:visible}
+.term.res .btl{position:absolute;left:50%;top:-210px;height:230px;transform:translateX(-50%) rotate(6deg);mix-blend-mode:multiply}
+
+/* ---------- 11 skill file additions ---------- */
+.works{position:absolute;left:120px;top:830px;width:1000px;padding-top:24px;border-top:3px solid var(--ink)}
+.works .row{display:flex;flex-wrap:wrap;gap:14px 26px;direction:ltr;justify-content:flex-end}
+.works .lg{font-weight:700;font-size:28px}
+.works .lg img{width:34px;height:34px}
+
+/* ---------- job market ---------- */
+.s-jobs .head{position:absolute;right:120px;top:150px;width:1680px}
+.s-jobs .jg{position:absolute;right:120px;left:120px;top:440px;bottom:150px;display:grid;grid-template-columns:repeat(2,1fr)}
+.jc{padding:0 0 0 50px;border-left:1px solid #d6d8dd;display:flex;flex-direction:column}
+.jc + .jc{padding-right:50px}
+.jc:last-child{border-left:0}
+.jc .viz{height:230px;display:flex;flex-direction:column;justify-content:flex-end}
+.jc .beaker{height:230px}
+.jc .tube{height:200px}
+.jc .big{font-weight:900;font-size:130px;line-height:.9;letter-spacing:-.04em;direction:ltr;text-align:right;margin-top:30px}
+.jc p{font-size:32px;line-height:1.35;margin-top:20px}
+.jc p b{font-weight:800}
+.bars{gap:22px}
+.br{display:flex;align-items:center;gap:16px}
+.br .mono{font-size:22px;font-weight:700;letter-spacing:.06em;width:70px;flex:none;color:var(--ink-soft)}
+.br .trk{flex:1;height:58px;position:relative}
+.br .trk i{position:absolute;right:0;top:0;bottom:0;width:var(--w);border:3px solid var(--ink);background:#e4e5e8;overflow:visible}
+.br.new .trk i{background:var(--lime)}
+.br em{position:absolute;left:-76px;top:50%;transform:translateY(-50%);font-style:normal;font:800 34px/1 var(--sans);direction:ltr}
+.br.old em{color:var(--ink-soft)}
+.rank{gap:14px}
+.rk{display:flex;align-items:center;gap:18px;height:62px;padding:0 16px;border:3px solid var(--ink);background:#fff;direction:ltr}
+.rk b{font-size:22px;width:34px}
+.rk img{width:36px;height:36px}
+.rk span{font-weight:800;font-size:32px}
+.rk.hot{background:var(--lime)}
+.rk.off{border-color:#c4c6cc;color:#a4a6ad}
+.rk.off img{opacity:.35}
+.rk.off span{background:linear-gradient(#a4a6ad,#a4a6ad) no-repeat 0 55%/var(--sx,100%) 3px}
+
+/* ---------- agent types ---------- */
+.s-types .head{position:absolute;right:120px;top:140px}
+.s-types .crew{position:absolute;right:120px;left:120px;top:290px;height:262px;display:grid;grid-template-columns:repeat(5,1fr);align-items:end}
+.s-types .cr{display:flex;justify-content:flex-start;padding-right:0}
+.s-types .cr img{height:250px;width:auto;transform-origin:50% 100%}
+.s-types .rail{position:absolute;right:120px;left:120px;top:556px;height:14px;background:linear-gradient(to left,#ffffff,var(--lime));border:3px solid var(--ink);border-radius:20px}
+.s-types .stops{position:absolute;right:120px;left:120px;top:538px;display:grid;grid-template-columns:repeat(5,1fr)}
+.stop{position:relative;padding:0 0 0 30px}
+.stop .pin{width:50px;height:50px;border-radius:50%;background:#fff;border:3px solid var(--ink);display:grid;place-items:center;font:800 26px/1 var(--mono)}
+.stop:last-child .pin{background:var(--ink);color:var(--lime)}
+.stop h4{font-weight:900;font-size:42px;line-height:1.05;margin-top:22px;letter-spacing:-.01em}
+.stop p{font-size:28px;line-height:1.4;color:var(--ink-soft);margin-top:10px;min-height:80px}
+.stop .tools{margin-top:14px;display:flex;gap:10px;direction:rtl}
+.stop .tools img{width:46px;height:46px;padding:7px;background:#fff;border:2px solid var(--ink);border-radius:12px}
+.stop .you{margin-top:16px;display:inline-block;font-size:25px;font-weight:700;padding:8px 14px;background:#fff;border:2px solid var(--ink)}
+.stop:last-child .you{background:var(--lime)}
+.s-types .note{position:absolute;left:120px;bottom:100px;font-size:34px;color:var(--ink-soft)}
+.s-types .note b{color:var(--ink)}
+.s-lab .cover-img{object-fit:cover;background:#f2f2f3}
+.s-section.s-lab .txt{width:860px}
+.s-section.s-lab .txt .lead{font-size:38px}
+
+/* ---------- fomo ---------- */
+.s-fomo .cloud{position:absolute;inset:0}
+.s-fomo .cloud span{position:absolute;white-space:nowrap;font-weight:700;color:#9fa1a8;direction:ltr;display:inline-flex;align-items:center;gap:.35em;filter:grayscale(1)}
+.s-fomo .cloud span img{width:1.15em;height:1.15em}
+.s-fomo .cloud span.on{filter:none;color:var(--ink)}
+.s-fomo .center{position:absolute;inset:0;display:grid;place-items:center;text-align:center;z-index:3}
+.s-fomo .center .box{background:var(--canvas);padding:56px 90px 60px;border:3px solid var(--ink);box-shadow:16px 16px 0 var(--ink)}
+.s-fomo .center .lead{margin-top:26px;font-size:40px}
+
+/* ---------- deep ---------- */
+.s-deep .txt{position:absolute;right:120px;top:160px;width:900px}
+.s-deep .txt .h-xl{font-size:124px}
+.s-deep .motto{font:800 30px/1 var(--mono);letter-spacing:.14em;display:inline-block;margin-top:34px;color:var(--ink);direction:ltr;background:var(--lime);padding:12px 18px;border:3px solid var(--ink)}
+.s-deep .recipe{margin-top:56px;border-top:3px solid var(--ink)}
+.step{display:flex;gap:30px;align-items:baseline;padding:24px 0;border-bottom:1px solid #d6d8dd}
+/* 12.12: go deep in three beats on one slide. 0: the title. 1: the title goes up, the tools circle (last conference's motion).
+   2: the circle stops and my three tools line up. The tiles are placed by the script at the end of the file. */
+.s-deep.orbit .fig{position:absolute;inset:0;mix-blend-mode:multiply;transform-origin:0 100%;transform:scale(.84);transition:transform 1.1s cubic-bezier(.7,0,.2,1);
+  -webkit-mask-image:linear-gradient(to right,#000 0,#000 50%,transparent 60%),linear-gradient(to bottom,transparent 0,#000 70px);-webkit-mask-composite:source-in;
+  mask-image:linear-gradient(to right,#000 0,#000 50%,transparent 60%),linear-gradient(to bottom,transparent 0,#000 70px);mask-composite:intersect}
+.s-deep.orbit[data-step="1"] .fig,.s-deep.orbit[data-step="2"] .fig{transform:scale(.64)}
+.s-deep.orbit .txt{top:372px;transform-origin:100% 0;transition:transform 1.1s cubic-bezier(.7,0,.2,1);z-index:3}
+.s-deep.orbit[data-step="1"] .txt,.s-deep.orbit[data-step="2"] .txt{transform:translate(-251px,-314px) scale(.66)}
+.s-deep .orb{position:absolute;inset:0;pointer-events:none;z-index:2}
+.s-deep .ot{--z:1;position:absolute;left:0;top:0;width:calc(112px*var(--z));height:calc(112px*var(--z));margin:calc(-56px*var(--z)) 0 0 calc(-56px*var(--z));background:var(--surface);border:3px solid var(--ink);border-radius:18px;box-shadow:6px 6px 0 var(--ink);display:grid;place-items:center;opacity:0;will-change:transform,opacity;transition:background-color .5s}
+.s-deep .ot img{width:56%;height:56%;object-fit:contain;display:block}
+.s-deep .ot.new.lit{background:var(--lime)}
+.s-deep .oq{position:absolute;left:0;top:0;width:480px;margin:-64px 0 0 -240px;text-align:center;font-weight:900;font-size:50px;line-height:1.18;letter-spacing:-.015em;opacity:0}
+.s-deep .ol{position:absolute;left:0;top:0;width:340px;margin-left:-170px;text-align:center;font:900 46px/1 var(--sans);letter-spacing:-.01em;direction:ltr;opacity:0}
+.step .k{font:700 44px/1 var(--mono);color:var(--ink);direction:ltr;width:80px;flex:none}
+.step h4{font-weight:900;font-size:48px;line-height:1.05;letter-spacing:-.015em}
+.step p{font-size:30px;line-height:1.4;color:var(--ink-soft);margin-top:8px}
+
+/* ---------- 03 today: shelf ---------- */
+.s-today .head{position:absolute;right:120px;top:150px;width:1680px;display:flex;justify-content:space-between;align-items:flex-end}
+.s-today .shelf{position:absolute;right:120px;left:120px;top:340px;display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+.shelf .slot{display:flex;flex-direction:column;padding:0 40px}
+.shelf .slot .pic{height:380px;display:flex;align-items:flex-end;justify-content:center;border-bottom:14px solid var(--ink);margin:0 -40px;padding:0 40px}
+.shelf .slot img{height:360px;width:auto;mix-blend-mode:multiply;margin-bottom:-4px}
+.shelf .slot .t{padding-top:34px}
+.shelf .slot h3{font-weight:900;font-size:50px;line-height:1.02;letter-spacing:-.015em}
+.shelf .slot p{font-size:30px;line-height:1.42;color:var(--ink-soft);margin-top:14px}
+.shelf .slot .who{margin-top:18px;font:700 26px/1.6 var(--sans);color:var(--ink)}
+.s-today .count{display:flex;gap:56px}
+.s-today .count div{text-align:center}
+.s-today .count b{display:block;font-weight:900;font-size:80px;line-height:1}
+.s-today .count span{font-size:28px;color:var(--ink-soft)}
+
+/* ---------- section dividers ---------- */
+.s-section .txt{position:absolute;right:120px;top:50%;transform:translateY(-50%);width:1050px}
+.s-section .txt .label{margin-bottom:56px}
+.s-section .txt .lead{margin-top:40px;font-size:44px}
+.s-section .fig{position:absolute;left:0;bottom:0;height:100%;width:auto;mix-blend-mode:multiply;-webkit-mask-image:linear-gradient(to left,transparent 0,#000 22%);mask-image:linear-gradient(to left,transparent 0,#000 22%)}
+.s-section .chap{position:absolute;left:120px;top:150px;font:700 300px/1 var(--mono);color:transparent;-webkit-text-stroke:2px var(--line);direction:ltr}
+
+/* ---------- agenda ---------- */
+.s-agenda .head{position:absolute;right:120px;top:150px;width:1680px;display:flex;justify-content:space-between;align-items:flex-end}
+.s-agenda .head .part{font:700 26px/1 var(--mono);letter-spacing:.14em;color:var(--ink-soft);direction:ltr}
+.s-agenda .list{position:absolute;right:120px;left:120px;top:330px;border-top:3px solid var(--ink)}
+.ag{display:grid;grid-template-columns:150px 92px 1fr;align-items:center;gap:34px;padding:16px 0;border-bottom:1px solid #d6d8dd;height:110px}
+.ag .t{font:700 30px/1 var(--mono);direction:ltr;text-align:right}
+.ag img{width:92px;height:92px;object-fit:cover;object-position:center 12%;border:2px solid var(--ink)}
+.ag h4{font-weight:800;font-size:36px;line-height:1.16;letter-spacing:-.005em}
+.ag .who{font-size:26px;color:var(--ink-soft);margin-top:6px}
+.ag .who b{color:var(--ink);font-weight:700}
+.ag.brk{height:76px;grid-template-columns:150px 1fr}
+.ag.brk h4{font-weight:600;font-size:30px;color:var(--ink-soft)}
+.ag.brk .t{color:var(--ink-soft);font-size:28px}
+.ag.me{background:linear-gradient(var(--lime),var(--lime)) no-repeat 100% 0/var(--rw,100%) 100%;margin:0 -24px;padding:16px 24px;border-bottom-color:var(--ink)}
+.ag.me img{filter:none}
+
+
+/* ---------- vision ---------- */
+.s-vision .cover-img{-webkit-mask-image:linear-gradient(to left,transparent 0,#000 200px);mask-image:linear-gradient(to left,transparent 0,#000 200px)}
+.s-vision .txt{position:absolute;right:120px;top:200px;width:920px}
+.s-vision .txt .lead{margin-top:40px;font-size:38px}
+.s-vision .flow{margin-top:50px;border-top:3px solid var(--ink)}
+.flow .r{display:flex;align-items:center;gap:18px;padding:20px 0;border-bottom:1px solid #d6d8dd;font-size:30px}
+.flow .r .mono{font-size:20px;color:var(--ink-soft);width:96px;flex:none;letter-spacing:.1em}
+.flow .r b{font-weight:800}
+.flow .r i{font-style:normal;color:var(--ink-soft)}
+.flow .r.old{color:#b4b6bd}
+.flow .r.old b{background:linear-gradient(#b4b6bd,#b4b6bd) no-repeat 100% 55%/var(--sx,100%) 3px}
+.flow .r.new{background:linear-gradient(var(--lime),var(--lime)) no-repeat 100% 0/var(--rw,100%) 100%;margin:0 -20px;padding:20px;border-bottom:3px solid var(--ink)}
+.flow .r.new .mono{color:var(--ink)}
+.s-vision .punch{margin-top:40px;font-size:34px;color:var(--ink-soft)}
+.s-vision .punch b{color:var(--ink)}
+
+/* ---------- three things ---------- */
+.s-keep .cover-img{-webkit-mask-image:linear-gradient(to left,transparent 0,#000 200px);mask-image:linear-gradient(to left,transparent 0,#000 200px)}
+.s-keep .txt{position:absolute;right:120px;top:160px;width:920px}
+.s-keep .cols{margin-top:44px;border-top:3px solid var(--ink)}
+.keep{display:grid;grid-template-columns:110px 1fr;align-items:baseline;gap:6px 24px;padding:22px 0;border-bottom:1px solid #d6d8dd}
+.keep .w{font:700 22px/1 var(--mono);letter-spacing:.14em;color:var(--ink-soft);direction:ltr;text-align:right;grid-row:span 2}
+.keep .q{font-weight:900;font-size:56px;line-height:1;letter-spacing:-.02em}
+.keep p{font-size:30px;line-height:1.4;color:var(--ink-soft);grid-column:2}
+.s-keep .punch{margin-top:40px;font-weight:900;font-size:56px;letter-spacing:-.015em}
+
+/* ---------- handoff ---------- */
+.s-hand .cover-img{transform:translateX(-80px);-webkit-mask-image:linear-gradient(to left,transparent 0,#000 160px);mask-image:linear-gradient(to left,transparent 0,#000 160px)}
+.s-hand .txt{position:absolute;right:120px;top:230px;width:740px}
+.s-hand .txt .lead{font-size:38px}
+.s-hand .txt .kicker{margin-bottom:40px}
+.s-hand .txt .lead{margin-top:40px}
+.s-hand .speaker{margin-top:70px;display:flex;align-items:center;gap:26px;border-top:3px solid var(--ink);padding-top:30px}
+.s-hand .speaker b{font-size:40px;font-weight:900;display:block}
+.s-hand .speaker span{font-size:30px;color:var(--ink-soft)}
+.s-hand .speaker .go{margin-right:auto;font:700 26px/1 var(--mono);letter-spacing:.1em;background:var(--ink);color:var(--lime);padding:18px 24px;direction:ltr}
+
+
+/* ---------- motion ---------- */
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .02em .16em;margin-bottom:-.16em}
+.wi,.ch{display:inline-block;will-change:transform}
+canvas.vap{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+canvas.bub{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.wipe{position:absolute;top:0;bottom:0;left:0;width:56px;z-index:40;pointer-events:none;background:var(--lime);border-left:6px solid var(--ink);border-right:6px solid var(--ink);opacity:0}
+.fly{display:flex;gap:10px;align-items:center;height:60px}
+.fly img{width:52px;height:52px;padding:9px;background:#fff;border:2px solid var(--ink);border-radius:12px}
+.fly .file{font:700 22px/1 var(--mono);padding:14px;border:2px solid var(--ink);background:#fff;border-radius:10px}
+.fly .cyc{width:56px;height:56px}
+.win pre .cur{display:inline-block;width:.55em;height:1.05em;background:var(--lime);vertical-align:-.15em;margin:0 2px;animation:blink 1s steps(2) infinite}
+.steps li b.run{background:var(--ink);color:var(--lime)}
+
+/* ---------- ui ---------- */
+.hud{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);display:flex;gap:6px;z-index:50;opacity:0;transition:opacity .3s}
+body:hover .hud{opacity:1}
+.hud button{all:unset;cursor:pointer;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;display:grid;place-items:center;font:600 16px/1 var(--mono)}
+.hud button:hover{background:rgba(255,255,255,.25)}
+/* 6.12.2026: the lime progress line is off, like in the flight deck (Daniel: "כן, גם שם"). Delete "display:none" to bring it back. */
+.progress{position:fixed;left:0;right:0;bottom:0;height:4px;z-index:50;background:transparent;display:none}
+.progress i{display:block;height:100%;background:var(--lime);width:0;transition:width .4s ease;margin-right:0;margin-left:auto}
+
+/* ---------- Shobby: the loop and the gate (added 29.11.2026) ---------- */
+.s-loop .head{position:absolute;right:120px;top:140px}
+.s-loop .row{position:absolute;right:120px;left:120px;top:330px;display:flex;align-items:stretch}
+.s-loop .stn{flex:1;border:3px solid var(--ink);background:#fff;padding:28px 22px 26px;position:relative}
+.s-loop .stn .ix{font:700 20px/1 var(--mono);letter-spacing:.14em;color:var(--ink-soft);direction:ltr;text-align:right}
+.s-loop .stn h4{font-weight:900;font-size:42px;line-height:1.05;margin-top:16px;letter-spacing:-.01em}
+.s-loop .stn p{font-size:25px;line-height:1.35;color:var(--ink-soft);margin-top:10px}
+.s-loop .stn.gate{background:var(--lime);box-shadow:10px 10px 0 var(--ink)}
+.s-loop .stn.gate p{color:var(--ink)}
+.s-loop .stn .tag{position:absolute;top:-18px;left:18px;font:800 18px/1 var(--mono);letter-spacing:.16em;background:var(--ink);color:var(--lime);padding:8px 12px;direction:ltr}
+.s-loop .arr{flex:none;width:46px;display:grid;place-items:center;font:700 34px/1 var(--mono);color:var(--ink)}
+.s-loop .back{position:absolute;right:200px;left:200px;top:572px;height:46px;border:3px solid var(--ink);border-top:none}
+.s-loop .back::after{content:"";position:absolute;right:-12px;top:-16px;border:9px solid transparent;border-bottom:14px solid var(--ink);border-top:none}
+.s-loop .back span.he{font:800 26px/1.2 var(--sans,inherit);letter-spacing:0;color:var(--ink)}
+.s-loop .back span{position:absolute;left:50%;bottom:-17px;transform:translateX(-50%);background:var(--canvas);padding:0 18px;font:700 22px/1.4 var(--mono);letter-spacing:.12em;color:var(--ink-soft);white-space:nowrap}
+.s-loop .fact{position:absolute;right:120px;left:120px;top:672px;font-size:36px;line-height:1.35;color:var(--ink-soft)}
+.s-loop .fact b{color:var(--ink)}
+.s-loop .felix{position:absolute;right:120px;left:120px;top:772px;border-top:3px solid var(--ink);padding-top:26px;display:grid;grid-template-columns:420px 1fr 1fr;gap:40px;align-items:start}
+.s-loop .felix .kicker{font-size:20px;line-height:1.5}
+.s-loop .felix .lbl{font-size:26px;font-weight:800;margin-top:10px;color:var(--ink)}
+.s-loop .felix p{font-size:29px;line-height:1.4;color:var(--ink-soft)}
+.s-loop .felix p b{color:var(--ink)}
+
+/* ---------- two kinds of agents (added 29.11.2026) ---------- */
+.s-kinds .head{position:absolute;right:120px;top:140px}
+.s-kinds .pair{position:absolute;right:120px;left:120px;top:370px;display:grid;grid-template-columns:1fr 1fr;gap:64px}
+.s-kinds .kind{border:3px solid var(--ink);background:#fff;padding:34px 40px 32px;position:relative}
+.s-kinds .kind.one{box-shadow:14px 14px 0 var(--lime)}
+.s-kinds .kind .mascot{position:absolute;left:34px;top:-92px;height:200px;width:auto}
+.s-kinds .kind .ix{font:700 22px/1 var(--mono);letter-spacing:.14em;color:var(--ink-soft);direction:ltr;text-align:right}
+.s-kinds .kind h3{font-weight:900;font-size:64px;line-height:1;margin-top:16px;letter-spacing:-.02em}
+.s-kinds .kind .lead{font-size:29px;line-height:1.35;color:var(--ink-soft);margin-top:14px}
+.s-kinds .rows{margin-top:24px;border-top:3px solid var(--ink)}
+.s-kinds .rw{display:grid;grid-template-columns:140px 1fr;gap:18px;padding:13px 0;border-bottom:1px solid #d6d8dd;font-size:26px;line-height:1.3}
+.s-kinds .rw b{font-weight:900}
+.s-kinds .rw span{color:var(--ink-soft)}
+.s-kinds .ex{display:flex;align-items:center;gap:12px;margin-top:22px;direction:ltr;justify-content:flex-end}
+.s-kinds .ex img{width:46px;height:46px;padding:8px;background:#fff;border:2px solid var(--ink);border-radius:12px}
+.s-kinds .ex img.main{background:var(--lime)}
+.s-kinds .ex .file{font:700 23px/1 var(--mono);padding:12px 14px;border:2px solid var(--ink);background:var(--canvas)}
+.s-kinds .kind .tag{position:absolute;top:-19px;right:30px;font:800 22px/1 var(--sans);background:var(--ink);color:var(--lime);padding:9px 14px}
+
+/* ---------- meet Shobby ---------- */
+.s-shobby .txt{position:absolute;right:120px;top:150px;width:930px}
+.s-shobby .txt .h-l{font-size:100px}
+.s-shobby .txt .lead{font-size:34px;line-height:1.4;color:var(--ink-soft);margin-top:24px}
+.s-shobby .txt .lead b{color:var(--ink)}
+.s-shobby .owns{margin-top:36px;border-top:3px solid var(--ink)}
+.s-shobby .owns .cap{font:800 22px/1 var(--sans);color:var(--ink-soft);padding:16px 0 4px}
+.s-shobby .own{display:grid;grid-template-columns:190px 1fr;gap:24px;padding:14px 0;border-bottom:1px solid #d6d8dd;font-size:29px;line-height:1.3}
+.s-shobby .own b{font-weight:900;text-align:right}
+.s-shobby .own span{color:var(--ink-soft)}
+.s-shobby .card{position:absolute;left:170px;top:230px;width:560px;border:3px solid var(--ink);background:#fff;padding:40px 40px 36px;box-shadow:14px 14px 0 var(--ink);transform:rotate(-2deg);direction:ltr;text-align:left}
+.s-shobby .card .lbl{font:700 20px/1 var(--mono);letter-spacing:.16em;color:var(--ink-soft)}
+.s-shobby .card .nm{font-weight:900;font-size:112px;line-height:1;margin-top:18px;letter-spacing:-.03em}
+.s-shobby .card .role{font:700 24px/1.3 var(--mono);margin-top:14px;background:var(--lime);display:inline-block;padding:6px 10px}
+.s-shobby .card dl{margin:30px 0 0;border-top:2px solid var(--ink)}
+.s-shobby .card dl div{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-bottom:1px solid #d6d8dd;font:700 22px/1.2 var(--mono)}
+.s-shobby .card dt{color:var(--ink-soft);letter-spacing:.12em}
+.s-shobby .card dd{margin:0;display:flex;align-items:center;gap:10px}
+.s-shobby .card dd img{width:30px;height:30px}
+.s-shobby .card .sticker{position:absolute;right:-34px;bottom:-30px;background:var(--lime);border:3px solid var(--ink);font:800 22px/1 var(--mono);letter-spacing:.12em;padding:12px 16px;transform:rotate(5deg)}
+
+/* ---------- what Shobby is made of ---------- */
+.s-made .head{position:absolute;right:120px;top:140px}
+.s-made .tbl{position:absolute;right:120px;left:120px;top:330px;border-top:3px solid var(--ink)}
+.s-made .tr{display:grid;grid-template-columns:70px 200px 1fr;align-items:baseline;gap:20px;padding:15px 16px;border-bottom:1px solid #d6d8dd}
+.s-made .tr .ix{font:700 20px/1 var(--mono);letter-spacing:.14em;color:var(--ink-soft);direction:ltr;text-align:right}
+.s-made .tr h4{font-weight:900;font-size:38px;line-height:1}
+.s-made .tr p{font-size:28px;line-height:1.3;color:var(--ink-soft)}
+.s-made .tr p b{color:var(--ink)}
+.s-made .tr.hot{background:var(--lime)}
+.s-made .tr.hot p,.s-made .tr.hot .ix{color:var(--ink)}
+.s-made .chip{font:700 21px/1 var(--mono);direction:ltr;display:inline-block;border:2px solid var(--ink);padding:6px 9px;margin:0 0 4px 8px;background:#fff;color:var(--ink)}
+
+/* ---------- every correction becomes a rule ---------- */
+.s-rules .head{position:absolute;right:120px;top:140px}
+/* rebuilt 6.12.2026: one correction, the human decision, one rule in the file (was a three-row table) */
+.s-rules .flow{position:absolute;right:120px;left:120px;top:428px;display:grid;grid-template-columns:580px 1fr 250px 1fr 640px;grid-template-rows:auto 400px;align-items:center;justify-items:center}
+.s-rules .lb{font:800 26px/1 var(--sans);color:var(--ink-soft);justify-self:center;padding-bottom:20px}
+.s-rules .ar{font:700 44px/1 var(--mono);color:var(--ink)}
+.s-rules .card{width:580px;background:#fff;border:3px solid var(--ink);padding:34px 40px 38px}
+.s-rules .card .cap{font-size:28px;line-height:1.3;color:var(--ink-soft)}
+.s-rules .card .q{margin-top:22px;font-weight:900;font-size:54px;line-height:1.08;letter-spacing:-.01em}
+.s-rules .card .q2{margin-top:14px;font-size:38px;line-height:1.2;color:var(--ink-soft)}
+.s-rules .stamp{width:236px;height:236px;border-radius:50%;background:var(--lime);border:3px solid var(--ink);box-shadow:10px 10px 0 var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;transform:rotate(-5deg)}
+.s-rules .stamp svg{width:58px;height:58px}
+.s-rules .stamp b{font-weight:900;font-size:36px;line-height:1}
+.s-rules .file{width:640px;background:#fff;border:3px solid var(--ink)}
+.s-rules .file .bar{background:var(--ink);color:#fff;font:700 24px/1 var(--sans);padding:16px 26px}
+.s-rules .file ul{list-style:none;margin:0;padding:16px 0 18px}
+.s-rules .file li{font-size:29px;line-height:1.25;color:#a3a6ae;padding:13px 28px}
+.s-rules .file li.new{color:var(--ink);font-weight:900;font-size:30px;line-height:1.2;background:var(--lime);margin:8px 14px 0;padding:18px 16px;display:flex;align-items:center;gap:14px}
+.s-rules .file li.new i{font:800 18px/1 var(--sans);font-style:normal;background:var(--ink);color:var(--lime);padding:7px 10px 6px;flex:none}
+
+/* ---------- take him: seven rules + QR ---------- */
+.s-take .head{position:absolute;right:120px;top:140px}
+.s-take ol{position:absolute;right:120px;top:330px;width:1010px;list-style:none;margin:0;padding:0;border-top:3px solid var(--ink)}
+.s-take li{display:flex;align-items:center;gap:22px;padding:13px 0;border-bottom:1px solid #d6d8dd;font-size:32px;font-weight:800;line-height:1.25}
+.s-take li .pin{flex:none;width:50px;height:50px;border:3px solid var(--ink);background:var(--lime);border-radius:50%;display:grid;place-items:center;font:800 22px/1 var(--mono)}
+.s-take .qr{position:absolute;left:150px;top:300px;width:460px;text-align:center}
+.s-take .qr .box{width:400px;height:400px;margin:0 auto;border:3px dashed var(--ink);display:grid;place-items:center;align-content:center;gap:14px;background:#fff;box-shadow:14px 14px 0 var(--lime)}
+.s-take .qr .box .m{font:700 26px/1 var(--mono);letter-spacing:.14em;direction:ltr}
+.s-take .qr .box .w{font-size:24px;line-height:1.4;color:var(--ink-soft);padding:0 40px}
+.s-take .qr .cta{font-weight:900;font-size:42px;margin-top:40px}
+.s-take .qr .sub{font-size:25px;line-height:1.4;color:var(--ink-soft);margin-top:10px}
+.s-take .qr .box.has-qr{border:3px solid var(--ink);padding:24px}
+.s-take .qr .box.has-qr img{width:100%;height:100%;display:block}
+.s-take .qr .cta{font-size:38px;line-height:1.15}
+.s-take .qr .sub .url{display:inline-block;margin-top:8px;font:700 22px/1 var(--mono);color:var(--ink);background:var(--lime);padding:6px 10px}
+
+/* ---------- Grok Bot interface (illustration, added 29.11.2026) ---------- */
+.s-gbui .head,.s-gbchat .head{position:absolute;right:120px;top:118px}
+.gb-illu{position:absolute;left:120px;top:250px;font-size:22px;font-weight:700;color:var(--ink-soft)}
+.gb-illu .mono{font:700 18px/1 var(--mono);letter-spacing:.16em;background:var(--ink);color:var(--lime);padding:6px 9px;margin-left:10px}
+.s-gbchat .gb-illu{left:auto;right:120px;top:252px}
+.gb-win{position:absolute;left:120px;right:120px;top:306px;height:690px;display:flex;background:#0E0E11;border:3px solid var(--ink);border-radius:20px;box-shadow:14px 14px 0 var(--lime);overflow:hidden;color:#ECECF1;font-family:var(--sans);text-align:left}
+.gb-win svg{display:block;width:100%;height:100%}
+.gb-side{flex:none;width:318px;background:#131317;border-right:1px solid rgba(255,255,255,.07);padding:14px 14px 10px;display:flex;flex-direction:column;gap:2px;transition:opacity .35s ease,box-shadow .35s ease}
+.gb-side.slim{width:92px;align-items:center}
+.gb-lights{display:flex;gap:8px;margin:0 0 14px 4px}
+.gb-lights i{width:13px;height:13px;border-radius:50%;background:#FF5F57}.gb-lights i+i{background:#FEBC2E}.gb-lights i+i+i{background:#28C840}
+.gb-side.slim .gb-lights{margin-left:0}
+.gb-row{display:flex;align-items:center;gap:12px;padding:4px 8px;border-radius:14px}
+.gb-row.sel{background:#26262C}
+.gb-row .gb-av{width:38px;height:38px;flex:none}
+.gb-nm{display:flex;flex-direction:column;min-width:0}
+.gb-nm b{font-size:18px;font-weight:700;color:#F2F2F5;white-space:nowrap}
+.gb-nm small{font-size:14px;color:rgba(236,236,241,.5);white-space:nowrap;margin-top:2px}
+.gb-div{height:1px;background:rgba(255,255,255,.08);margin:6px 8px}
+.gb-grp{display:grid;grid-template-columns:1fr 1fr;gap:1px;width:38px;height:38px}
+.gb-grp i{display:block}
+.gb-sfill{flex:1}
+.gb-sfoot{display:flex;align-items:center;gap:12px;padding:4px 10px;color:rgba(236,236,241,.7);font-size:17px}
+.gb-ic{width:26px;height:26px;display:grid;place-items:center;font-size:26px;line-height:1;color:rgba(236,236,241,.75)}
+.gb-grid{display:grid;grid-template-columns:1fr 1fr;gap:3px;width:20px;height:20px}
+.gb-grid i{border:2px solid rgba(236,236,241,.7);border-radius:3px}
+.gb-me-av{width:34px;height:34px;border-radius:50%;background:#3B3B44;display:grid;place-items:center;font-weight:800;font-size:16px}
+.gb-chat{flex:1;min-width:0;display:flex;flex-direction:column;padding:16px 24px 18px;position:relative;transition:opacity .35s ease,box-shadow .35s ease}
+.gb-top{display:flex;justify-content:center;position:relative;height:40px;flex:none}
+.gb-pill{display:flex;align-items:center;gap:10px;background:#1C1C21;border-radius:22px;padding:5px 16px 5px 6px;font-size:18px;font-weight:700}
+.gb-pill .gb-av{width:30px;height:30px}
+.gb-share{position:absolute;right:0;top:0;border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:8px 16px;font-size:16px;color:#ECECF1}
+.gb-list{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:flex-end;gap:14px;overflow:hidden;padding:10px 0 14px;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 56px);mask-image:linear-gradient(to bottom,transparent 0,#000 56px)}
+.gb-me{align-self:flex-end;max-width:76%;background:#2C2C34;border-radius:20px 20px 6px 20px;padding:13px 18px;display:flex;flex-direction:column;gap:10px;align-items:flex-end}
+.gb-bot{align-self:flex-start;max-width:82%;display:flex;gap:12px;align-items:flex-start}
+.gb-bot .gb-av{width:34px;height:34px;flex:none;margin-top:4px}
+.gb-bb{background:#1A1A1F;border-radius:6px 20px 20px 20px;padding:11px 18px 13px;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.gb-bb>b{align-self:flex-start;font-size:15px;color:rgba(236,236,241,.6)}
+.gb-tx{font-size:21px;line-height:1.45;text-align:right;color:#ECECF1}
+.gb-file{display:flex;align-items:center;gap:10px;font-size:15px;color:rgba(236,236,241,.7);direction:ltr}
+.gb-fthumb{width:58px;height:40px;border-radius:6px;background:#3A3A44;display:flex;flex-direction:column;gap:4px;padding:6px}
+.gb-fthumb i{height:4px;border-radius:2px;background:rgba(255,255,255,.35)}.gb-fthumb i+i{width:70%}.gb-fthumb i+i+i{width:45%}
+.gb-compare{display:grid;grid-template-columns:repeat(3,96px);gap:10px;background:#0E0E11;border-radius:10px;padding:10px;direction:ltr;align-self:stretch;justify-content:end}
+.gb-cmp{height:120px;border-radius:8px;background:#F4F4F6;padding:20px 8px 8px;position:relative;display:flex;flex-direction:column;gap:6px}
+.gb-cmp i{height:12px;border-radius:3px;background:#D9D9E0}.gb-cmp i:first-of-type{background:#8B5CF6;width:60%}
+.gb-cmp .k{position:absolute;left:7px;top:4px;font:800 12px/1 var(--mono);color:#111}
+.gb-compare small{grid-column:1/-1;text-align:left;font-size:13px;color:rgba(236,236,241,.5)}
+.gb-composer{flex:none;display:flex;align-items:flex-end;gap:14px;background:#1C1C21;border:1px solid rgba(255,255,255,.08);border-radius:26px;padding:10px 12px 10px 14px}
+.gb-plus{width:36px;height:36px;border-radius:50%;background:#2A2A31;display:grid;place-items:center;font-size:24px;flex:none}
+.gb-field{flex:1;min-height:36px;display:flex;align-items:center;justify-content:flex-start;font-size:19px}
+.gb-ph{color:rgba(236,236,241,.42)}
+.gb-typed{flex:1;font-size:19px;line-height:1.45;text-align:right;color:#ECECF1;max-height:84px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
+.gb-typed:empty{display:none}
+.gb-mic{width:36px;height:36px;border-radius:50%;flex:none;display:grid;place-items:center}
+.gb-mic svg{width:24px;height:24px}
+.gb-voice{width:38px;height:38px;border-radius:50%;background:#3B82F6;flex:none;display:flex;align-items:center;justify-content:center;gap:2.5px}
+.gb-voice i{width:3px;height:9px;border-radius:2px;background:#fff}.gb-voice i:nth-child(2){height:16px}.gb-voice i:nth-child(3){height:12px}
+.gb-panel{flex:none;width:330px;background:#131317;border-left:1px solid rgba(255,255,255,.07);padding:18px 20px;display:flex;flex-direction:column;align-items:stretch;position:relative;transition:opacity .35s ease,box-shadow .35s ease}
+.gb-x{position:absolute;right:16px;top:12px;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.14);display:grid;place-items:center;font-size:22px;color:rgba(236,236,241,.7)}
+.gb-big{width:82px;height:82px;margin:30px auto 0}
+.gb-pname{text-align:center;font-size:24px;font-weight:700;margin-top:12px}
+.gb-plabel{text-align:center;font-size:15px;color:rgba(236,236,241,.5);margin-top:3px}
+.gb-tabs{display:flex;justify-content:center;gap:6px;margin:16px 0 6px;font-size:16px}
+.gb-tabs span{padding:6px 12px;border-radius:10px;color:rgba(236,236,241,.55)}.gb-tabs .on{background:#26262C;color:#ECECF1}
+.gb-h{display:flex;justify-content:space-between;font-size:16px;color:rgba(236,236,241,.65);margin:16px 2px 8px}
+.gb-dim{color:rgba(236,236,241,.45)}
+.gb-card{background:#1C1C21;border-radius:14px;padding:6px 12px}
+.gb-li{display:flex;align-items:center;gap:10px;padding:9px 0;font-size:16px}
+.gb-li+.gb-li{border-top:1px solid rgba(255,255,255,.06)}
+.gb-gl{width:20px;text-align:center;color:rgba(236,236,241,.7)}
+.gb-chev{margin-left:auto;color:rgba(236,236,241,.5);font-size:20px}
+.gb-pc{display:flex;align-items:center;justify-content:space-between;padding:12px}
+.gb-pc b{display:block;font-size:16px;font-weight:600}.gb-pc small{font-size:14px;color:#4ADE80}
+.gb-thumb{width:76px;height:44px;border-radius:8px;background:#2C2C34;display:flex;flex-direction:column;gap:5px;padding:9px}
+.gb-thumb i{height:5px;border-radius:3px;background:rgba(255,255,255,.3)}.gb-thumb i+i{width:60%}
+.gb-kv{display:flex;justify-content:space-between;align-items:center;padding:8px 0;font-size:15px}
+.gb-sel{border:1px solid rgba(255,255,255,.12);border-radius:8px;padding:4px 8px;color:rgba(236,236,241,.85)}
+/* zones on the interface slide: each click lights one part */
+.gb-zone{position:absolute;z-index:4;direction:rtl;text-align:right;background:var(--lime);color:var(--ink);border:3px solid var(--ink);font:800 26px/1.25 var(--sans);padding:12px 18px;display:flex;align-items:center;gap:12px;opacity:0;transform:translateY(10px);transition:opacity .3s ease,transform .3s ease;pointer-events:none}
+.gb-zone b{font:800 22px/1 var(--mono);background:var(--ink);color:var(--lime);width:34px;height:34px;display:grid;place-items:center;border-radius:50%;flex:none}
+.gb-zone.on{opacity:1;transform:none}
+.gb-zone.z1{left:18px;bottom:96px;width:290px}
+.gb-zone.z2{left:420px;top:62px}
+.gb-zone.z3{right:20px;bottom:24px;width:300px}
+.s-gbui[data-step="1"] .gb-chat,.s-gbui[data-step="1"] .gb-panel,
+.s-gbui[data-step="2"] .gb-side,.s-gbui[data-step="2"] .gb-panel,
+.s-gbui[data-step="3"] .gb-side,.s-gbui[data-step="3"] .gb-chat{opacity:.28}
+.s-gbui[data-step="1"] .gb-zone.z2,.s-gbui[data-step="1"] .gb-zone.z3,.s-gbui[data-step="2"] .gb-zone.z3,
+.s-gbui[data-step="2"] .gb-zone.z1,.s-gbui[data-step="3"] .gb-zone.z1,.s-gbui[data-step="3"] .gb-zone.z2{opacity:0}
+/* chat slide */
+.rules7{position:absolute;left:120px;top:244px;display:flex;gap:10px;direction:rtl}
+.rules7 .r{display:flex;align-items:center;gap:8px;border:2px solid #cfd1d8;color:#9a9ca5;background:#fff;padding:7px 14px 7px 12px;font-size:21px;font-weight:800;transition:all .25s ease}
+.rules7 .r b{font:800 16px/1 var(--mono);width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:#e7e8ec;color:#777}
+.rules7 .r.done{border-color:var(--ink);color:var(--ink)}
+.rules7 .r.done b{background:var(--ink);color:#fff}
+.rules7 .r.cur{background:var(--lime);border-color:var(--ink);color:var(--ink);transform:translateY(-3px);box-shadow:4px 4px 0 var(--ink)}
+.rules7 .r.cur b{background:var(--ink);color:var(--lime)}
+.gb-intro{align-self:center;margin:auto 0;display:flex;flex-direction:column;align-items:center;gap:6px;color:rgba(236,236,241,.85)}
+.gb-intro .gb-big{margin:0 0 8px}
+.gb-intro b{font-size:26px}.gb-intro small{font-size:16px;color:rgba(236,236,241,.5)}
+.gb-introtx{margin-top:14px;font-size:19px;color:rgba(236,236,241,.55)}
+.gb-chips{display:flex;flex-wrap:wrap;gap:7px;justify-content:flex-end;margin-top:8px}
+.gb-chips i{font:600 15px/1 var(--mono);font-style:normal;background:#2A2A31;border:1px solid rgba(255,255,255,.12);border-radius:8px;padding:6px 9px;color:#ECECF1}
+.gb-me.fresh,.gb-bot.fresh{animation:gbIn .35s ease both}
+@keyframes gbIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.gb-bot.typing .gb-tx{display:flex;gap:6px;padding:8px 2px;direction:ltr}
+.gb-bot.typing .gb-tx i{width:9px;height:9px;border-radius:50%;background:rgba(236,236,241,.55);animation:gbDot 1s ease-in-out infinite}
+.gb-bot.typing .gb-tx i:nth-child(2){animation-delay:.15s}.gb-bot.typing .gb-tx i:nth-child(3){animation-delay:.3s}
+@keyframes gbDot{0%,100%{opacity:.3;transform:none}50%{opacity:1;transform:translateY(-4px)}}
+
+/* ---------- hope slide after the job numbers (29.11.2026) ---------- */
+.s-vision .txt{top:150px}
+.s-vision .txt .h-xl{font-size:124px}
+.s-vision .stats{margin-top:36px;display:grid;grid-template-columns:1fr 1fr;border-top:3px solid var(--ink)}
+.s-vision .st{padding:22px 0 0 28px}
+.s-vision .st + .st{padding-right:28px;border-right:1px solid #d6d8dd}
+.s-vision .st .n{display:block;font-weight:900;font-size:76px;line-height:.9;letter-spacing:-.03em;direction:ltr;text-align:right}
+.s-vision .st p{font-size:26px;line-height:1.35;color:var(--ink-soft);margin-top:10px}
+.s-vision .st p b{color:var(--ink)}
+.s-vision .punch{margin-top:30px}
+
+/* ---------- the sources on stage: real charts + source cards (29.11.2026) ---------- */
+.s-jobs .evid{position:absolute;left:120px;top:170px;width:660px;margin:0;border:3px solid var(--ink);border-radius:22px;overflow:hidden;box-shadow:12px 12px 0 var(--lime);background:#fff}
+.s-jobs .evid img,.s-vision .evid2 img{display:block;width:100%;height:auto}
+.s-jobs .jg{left:auto;width:900px;top:420px;bottom:auto}
+.s-jobs .jc .big{margin-top:0}
+.srccard{position:absolute;right:120px;display:flex;align-items:center;gap:16px;border:2px solid var(--ink);background:#fff;padding:12px 20px 12px 14px}
+.srccard img{width:60px;height:60px;border-radius:12px;flex:none}
+.srccard b{display:block;font-weight:900;font-size:26px;line-height:1.15;text-align:right}
+.srccard div>span{display:block;font:400 18px/1.35 var(--mono);direction:ltr;text-align:right;color:var(--ink-soft)}
+.srccard small{display:block;font-size:19px;line-height:1.3;color:var(--ink-soft)}
+.srccard small .en{display:inline;font:inherit;direction:ltr;unicode-bidi:isolate}
+.s-jobs .srccard{top:780px}
+.s-vision .evid2{position:absolute;left:120px;top:150px;width:640px}
+.s-vision .evid2 figure{margin:0;border:3px solid var(--ink);border-radius:22px;overflow:hidden;background:#fff}
+.s-vision .evid2 .chart{box-shadow:12px 12px 0 var(--lime)}
+.s-vision .evid2 .cover{width:400px;margin:36px 0 0 auto;border-radius:14px;transform:rotate(-1.5deg)}
+.s-vision .txt .h-xl{font-size:110px}
+.s-vision .flow{margin-top:40px}
+.srcchip{display:inline-flex;align-items:center;gap:8px;margin-top:12px;font:700 15px/1 var(--mono);direction:ltr;border:1.5px solid var(--ink);padding:5px 10px 5px 5px;background:#fff;color:var(--ink)}
+.srcchip img{width:26px;height:26px;border-radius:6px;object-fit:cover}
+.srcchip img.wide{width:46px;height:24px;object-position:0 0}
+
+/* ---------- short quotes from Lenny's report (29.11.2026) ---------- */
+.quote{margin-top:26px;direction:ltr;text-align:right;border-right:6px solid var(--lime);padding-right:18px}
+.quote .q{display:block;font-weight:800;font-size:32px;line-height:1.25;letter-spacing:-.005em}
+.quote .by{display:block;font:400 18px/1.4 var(--mono);color:var(--ink-soft);margin-top:6px}
+.s-keep .quote{margin-top:30px}
+
+/* ---------- NN/g on slide 5, Contra on slide 16 (29.11.2026) ---------- */
+.s-but .evid3{position:absolute;left:120px;top:170px;width:700px}
+.s-but .evid3 figure{margin:0;border:3px solid var(--ink);border-radius:18px;overflow:hidden;background:#fff}
+.s-but .evid3 img{display:block;width:100%;height:auto}
+.s-but .evid3 .chart{box-shadow:12px 12px 0 var(--lime)}
+.s-but .evid3 .cover{width:380px;margin:36px 0 0 auto;border-radius:12px;transform:rotate(-1.5deg)}
+.s-but .txt{top:140px}
+.s-but .where{margin-top:26px}
+.s-but .where .wk{font-size:24px;font-weight:800;color:var(--ink-soft)}
+.s-but .where .wr{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.s-but .where .wr>span{font-size:24px;font-weight:800;border:2px solid var(--ink);padding:7px 14px;background:#fff}
+.s-but .where .wr span .en{font:inherit}
+.s-but .punch{margin-top:26px}
+.s-but .srcchip{margin-top:16px}
+.s-keep .paid{margin-top:26px}
+.s-keep .paid .pk{font-size:24px;font-weight:800;color:var(--ink-soft)}
+.s-keep .paid .pr{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;direction:ltr;justify-content:flex-end}
+.s-keep .paid .pr span{font:800 20px/1 var(--mono);border:2px solid var(--ink);padding:10px 12px;background:#fff}
+
+/* ---------- less subtext (29.11.2026) ---------- */
+.s-jobs .jobs-src{position:absolute;right:120px;top:700px}
+.s-loop .felix{top:700px}
+
+/* ---------- chat slide: a camera that zooms inside the app window (29.11.2026) ---------- */
+.s-gbchat .gb-cam{flex:1;display:flex;width:100%;height:100%;transform-origin:0 0;transition:transform .9s cubic-bezier(.65,0,.35,1)}
+.s-gbchat .gb-typed{max-width:780px;margin-left:auto}
+.s-gbchat .gb-me{max-width:780px}
+.s-gbchat .gb-bot{max-width:830px}
+@media (prefers-reduced-motion:reduce){.s-gbchat .gb-cam{transition:none}}
+
+/* what you get from us: a full-screen video, played one part per click */
+.s-after{background:#f5f5f0}
+.s-after .after-v{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.s-after .chrome{display:none}
+</style>
+</head>
+<body>
+<div class="deck"><div class="stage" id="stage">
+
+<!-- 01 · COVER -->
+<section class="slide s-cover bare" data-title="פתיחה" data-time="0:00">
+  <template class="spk"><p>"בוקר טוב, וברוכים הבאים ל־Design AI 8.0."</p></template>
+  <img class="cover-img" src="assets/img/cover.webp?v=2" alt="דמות המעבדה של DESIGN AI 8.0">
+  <div class="content">
+    <div class="txt">
+      <div class="model in"><span>EXPLORE. COMBINE. CREATE.</span><i></i><span>MODEL 8.0</span></div>
+      <h1 class="h-xl cover-title in d1">DESIGN AI <span class="hl">8.0</span></h1>
+    </div>
+  </div>
+</section>
+
+<!-- 02 · WHAT YOU GET FROM US (video in three parts, one part per click) -->
+<section class="slide s-after bare" data-title="מה מקבלים מאיתנו" data-steps="2" data-time="0:15">
+  <template class="spk"><p data-s="0">"לפני שמתחילים, שיהיה לכם סדר: <b>מה אתם מקבלים מאיתנו.</b>"</p><p data-s="0">"דבר ראשון, <b>המחברת החכמה</b>. תקבלו אותה בסוף הכנס, ומחכים לכם בה סיכומים מיוחדים לכל הרצאה."</p><p data-s="1"><b>קליק:</b> "אחרי הכנס נשלח לכם <b>סיכום של כל הרצאה</b>, ישר לתיבת המייל."</p><p data-s="2"><b>קליק:</b> "ויש גם <b>פודקאסט: ראיונות עם המרצים</b> של הכנס, במגזין שלנו באתר."</p><p data-s="2">מעבר: "אז יש לכם סדר. ועכשיו, לעניין."</p><p class="todo-n">הסרטון רץ לבד בכל חלק ועוצר: המחברת כ־5 שניות, הניוזלטר כ־6, הראיונות כ־8. אין בו קול.</p></template>
+  <video class="after-v" src="assets/video/after-conference-v2.mp4" muted playsinline preload="auto"></video>
+</section>
+
+<section class="slide s-jobs" data-title="שוק העבודה" data-time="0:50">
+  <template class="spk"><p>"נתחיל במה שכולנו רואים, ולא אוהבים להגיד בקול: <b>משרות העיצוב מתמעטות.</b>"</p><p>"לני רצ׳יצקי, לשעבר מוביל מוצר ב־Airbnb, פרסם בנובמבר ניתוח של שוק העבודה בהייטק."</p><p>"מספר המשרות הפתוחות למעצבי מוצר הוא <b>הנמוך ביותר</b> מאז שהוא התחיל לעקוב."</p><p>"ובאותו זמן, משרות ניהול המוצר דווקא עולות. על כל משרת עיצוב יש היום <b>כמעט ארבע</b> משרות PM."</p><p>"ואני רואה את זה גם בשטח: מנהלי מוצר לוקחים על עצמם עוד ועוד עבודה, שעד לפני שנתיים הייתה שלנו."</p><p>"מבחינתי זה לא אומר שהעיצוב מת. זה אומר שהשוק צריך מעצבים שמובילים את המוצר. <b>המשרות לא נעלמו. המעצב שרק מגיש מסכים, נעלם.</b>"</p><p>מעבר: "ואני חושב שהדרישה למעצבים טובים דווקא תעלה."</p><p class="todo-n">לא לומר שלני כתב שמנהלי מוצר לוקחים עבודה של מעצבים. זו ההתרשמות שלך, לא מהניתוח שלו.</p></template>
+  <div class="content">
+    <div class="head">
+      <span class="kicker in">JOB MARKET · NOV 2026</span>
+      <h2 class="h-m in d1" style="margin-top:26px">המשרות לא נעלמו.<br><span class="hl">המעצב שרק מגיש מסכים, נעלם.</span></h2>
+    </div>
+    <figure class="evid in d2"><img src="assets/img/sources/lenny-chart-design.png" alt="Open design roles are at a record low: 1,924 open design jobs. Source: TrueUp, Lenny's Newsletter"></figure>
+    <div class="jg">
+      <div class="jc in d3"><div class="big">1,924</div><p>משרות עיצוב פתוחות.<br><b>שפל שיא.</b></p></div>
+      <div class="jc in d4"><div class="big">3.8</div><p>משרות <span class="en">PM</span><br><b>על כל משרת עיצוב.</b></p></div>
+    </div>
+    <span class="srcchip jobs-src in d5"><img src="assets/img/sources/lenny-icon.png" alt="">Lenny's Newsletter · Nov 2026</span>
+  </div>
+</section>
+
+<section class="slide s-vision bare" data-title="החזון" data-time="1:40">
+  <template class="spk"><p>"כשכל אחד יכול לייצר מסך ב־AI, עיצוב טוב הופך ליתרון. ומישהו צריך לדעת להגיד <b>מה זה טוב.</b>"</p><p>"והשוק כבר מראה את זה: <b>Claude</b> הוא הכישור השני הכי מבוקש במודעות למעצבים, אחרי Figma."</p><p>"<b>חצי</b> מהמעצבים כבר העלו קוד לפרודקשן."</p><p>"השוק כבר מחפש מעצבים שבונים. <b>והחצי השני? באולם.</b>"</p></template>
+  <div class="content">
+    <div class="evid2">
+      <figure class="chart in d2"><img src="assets/img/sources/lenny-chart-skills.png" alt="The #2 design skill is now Claude: share of design job descriptions that mention each skill. Figma 37%, Claude 13%, CSS 7%. Source: TrueUp, Lenny's Newsletter"></figure>
+      <figure class="cover in d4"><img src="assets/img/sources/aiid-cover.png" alt="AI in Design Report 2026, by Designer Fund in partnership with Foundation Capital"></figure>
+    </div>
+    <div class="txt">
+      <span class="kicker in">THE GOOD NEWS</span>
+      <h2 class="h-xl in d1" style="margin-top:30px">מעצבים<br><span class="hl">הם הבונים.</span></h2>
+      <div class="flow">
+        <div class="r old in d3"><span class="mono">BEFORE</span><b>עיצוב</b><i>←</i><b>מסירה לפיתוח</b><i>←</i><b>לחכות</b></div>
+        <div class="r new in d5"><span class="mono">NOW</span><b>עיצוב</b><i>←</i><b>סוכנים בונים ובודקים</b><i>←</i><b>באוויר</b></div>
+      </div>
+      <div class="stats in d6">
+        <div class="st"><b class="n">#2</b><p>הכישור השני במודעות למעצבים: <b><span class="en">Claude</span>.</b></p><span class="srcchip"><img src="assets/img/sources/lenny-icon.png" alt="">Lenny's Newsletter</span></div>
+        <div class="st"><b class="n">חצי</b><p>מהמעצבים כבר העלו קוד לפרודקשן.</p><span class="srcchip"><img class="wide" src="assets/img/sources/aiid-cover.png" alt="">AI in Design Report 2026</span></div>
+      </div>
+      <p class="punch in d7"><b>השוק כבר מחפש מעצבים שבונים.</b> החצי השני באולם.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide s-state" data-title="מה השתנה" data-time="2:25">
+  <template class="spk"><p>"ב־2025 שאלנו את ה־AI שאלות. <b>ב־2026 אנחנו נותנים לו משימות.</b>"</p></template>
+  <div class="content">
+    <div class="txt">
+      <div class="row then in"><div class="yr">2025</div><div class="h-l">שאלנו את ה־<span class="en">AI</span> <s>שאלות.</s></div></div>
+      <div class="row now in d2"><div class="yr">2026</div><div class="h-l">נתנו לו <span class="hl">משימות.</span></div></div>
+    </div>
+    <div class="mock">
+      <div class="ui chat in d1">
+        <div class="ub"><span class="mono">CHAT · 2025</span></div>
+        <div class="bub me">איך כותבים מייל ללקוח שמאחר בתשלום?</div>
+        <div class="bub ai"><i style="width:92%"></i><i style="width:64%"></i></div>
+      </div>
+      <div class="ui agent in d3">
+        <div class="ub"><span class="mono">AGENT · 2026</span><span class="live mono">RUNNING</span></div>
+        <div class="task"><span class="mono">TASK</span>לבדוק 12 מסכים חדשים מול מערכת העיצוב</div>
+        <ol class="steps">
+          <li class="ok"><img src="assets/logos/figma-color.svg" alt="">פתח את הקובץ ב־<span class="en">Figma</span><b class="mono">DONE</b></li>
+          <li class="ok"><img src="assets/logos/googlechrome.svg" alt="">בדק בדסקטופ ובמובייל<b class="mono">DONE</b></li>
+          <li class="ok"><img src="assets/logos/claudecode-color.svg" alt="">תיקן 7 פערים<b class="mono">DONE</b></li>
+          <li class="go"><img src="assets/logos/notion.svg" alt="">שולח לך סיכום<b class="mono">NOW</b></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide s-but bare" data-title="אבל" data-time="2:45">
+  <template class="spk"><p>"אז נתנו לו משימות. <b>91%</b> מהמעצבים כבר עובדים עם AI כל שבוע. ומי פה מרגיש שיש לו יותר זמן?"</p><p>"ב־Nielsen Norman Group שאלו על זה <b>מאות</b> אנשי UX."</p><p>"מצד אחד, המשימות באמת מתקצרות."</p><p>"מצד שני, הזמן שהתפנה הולך על תיקונים של מה שה־AI הוציא. מה שאנחנו קוראים לו <b>AI slop</b>."</p><p>"מבחינתי זה לא אומר שה־AI לא עובד. זה אומר שהחלפנו כלי, ולא שינינו את איך שעובדים. <b>כי הכלי לבד לא משנה את התהליך.</b>"</p><p class="todo-n">69% זה מהתגובות הפתוחות, לא מכל המשיבים. לא לומר "רוב המעצבים נגד AI".</p></template>
+  <div class="content">
+    <div class="evid3">
+      <figure class="chart in d2"><img src="assets/img/sources/nng-reasons.png" alt="NN/g: Why respondents feel negatively about AI's effect on their work. Top reasons: unreliable output and verification burden (40), increased expectations and workload (18), burden from others' AI use (17)."></figure>
+      <figure class="cover in d4"><img src="assets/img/sources/nng-og.png" alt="NN/g: AI in UX: Work Is Faster, But Practitioners Have Mixed Feelings"></figure>
+    </div>
+    <div class="txt">
+      <span class="kicker in">BUT…</span>
+      <h2 class="h-l in d1" style="margin-top:30px"><span class="en">AI</span> חוסך זמן.<br><span class="hl">אבל הזמן הולך לתיקונים.</span></h2>
+      <div class="notes">
+        <div class="note in d3"><div class="n">4.2/5</div><p><b>משימות מהירות יותר עם <span class="en">AI</span>.</b></p></div>
+        <div class="note in d4"><div class="n">69%</div><p><b>מהתגובות הביעו ביקורת.</b></p></div>
+      </div>
+      <div class="where in d5"><div class="wr"><span>לבדוק ולתקן פלט לא אמין</span><span>ציפיות ועומס שגדלו</span><span>לתקן את ה־<span class="en">AI</span> של אחרים</span></div></div>
+      <p class="punch in d6">כי הכלי לבד לא משנה את התהליך.</p>
+      <span class="srcchip in d6"><img src="assets/img/sources/nng-og.png" alt="" class="wide">Nielsen Norman Group · 2026</span>
+    </div>
+  </div>
+</section>
+
+<section class="slide s-eight bare" data-title="הכנס השמיני" data-time="3:30">
+  <template class="spk"><p>"ולכן השנה, בכנס השמיני, לא מדברים על עוד כלי. <b>מדברים על איך עובדים.</b>"</p></template>
+  <img class="cover-img" src="assets/img/eight.webp" alt="">
+  <div class="content">
+    <div class="txt">
+      <span class="kicker in">DESIGN AI · EDITION 08</span>
+      <h2 class="h-l in d1" style="margin-top:30px">הכנס השמיני.<br><span class="hl">הפעם לא על הכלים.<br>על איך עובדים.</span></h2>
+      <p class="quote in d2"><span class="q">“The right unit of analysis should be the system.”</span><span class="by">Nielsen Norman Group · AI in UX survey, Oct 2026</span></p>
+      <div class="facts">
+        <div class="fact in d3"><div class="n"><span class="en"><i>+</i>3,000</span></div><div class="t">משתתפים עד היום</div></div>
+        <div class="fact in d4"><div class="n">11</div><div class="t">מרצים היום</div></div>
+        <div class="fact in d5"><div class="n">1</div><div class="t">נושא מרכזי</div></div>
+      </div>
+    </div>
+    <div class="clients in d6"><div class="ct">צוותים שכבר בונים איתנו</div><div class="belt"><div class="row"><img src="assets/clients/Lightricks.webp" alt="Lightricks" style="height:31px"><img src="assets/clients/white/remitly.png" alt="Remitly" style="height:32px"><img src="assets/clients/white/cellebrite.png" alt="Cellebrite" style="height:28px"><img src="assets/clients/white/wsc-sports-new.png" alt="WSC Sports" style="height:30px"><img src="assets/clients/white/natural-intelligence.png" alt="Natural Intelligence" style="height:31px"><img src="assets/clients/white/rubrik.png" alt="Rubrik" style="height:29px"><img src="assets/clients/white/siemens.png" alt="Siemens" style="height:22px"><img src="assets/clients/white/radware.png" alt="Radware" style="height:26px"><img src="assets/clients/white/cato.png" alt="Cato Networks" style="height:36px"><img src="assets/clients/white/nanit.png" alt="Nanit" style="height:29px"><img src="assets/clients/white/anima.png" alt="Anima" style="height:29px"><img src="assets/clients/white/balance.png" alt="Balance" style="height:28px"><img src="assets/clients/white/stor.png" alt="stor.ai" style="height:32px"><img src="assets/clients/white/myop.png" alt="myop" style="height:26px"></div></div></div>
+  </div>
+</section>
+
+<section class="slide s-today" data-title="מה יהיה היום" data-time="3:50">
+  <template class="spk"><p>"שלושה מסלולים: סוכנים בעבודה. קשב, סיפור ויצירה. ומעצבים שבונים."</p><p>מעבר: "ולפני שמתחילים, שתי דקות על <b>מה זה בכלל סוכן</b>, ועל אחד שבנינו."</p></template>
+  <div class="content">
+    <div class="head">
+      <div>
+        <span class="kicker in">TODAY IN THE LAB</span>
+        <h2 class="h-l in d1" style="margin-top:30px">שלושה מבחנים, יום אחד.</h2>
+      </div>
+      <div class="count in d2">
+        <div><b>11</b><span>הרצאות</span></div>
+        <div><b>3</b><span>הפסקות</span></div>
+        <div><b>0</b><span>שקפי תיאוריה</span></div>
+      </div>
+    </div>
+    <div class="shelf">
+      <div class="slot in d3">
+        <div class="pic"><img src="assets/img/shelf-agents.webp?v=2" alt=""></div>
+        <div class="t"><h3>סוכנים בעבודה</h3><div class="who">חני · טל ז. · תום · קרן</div></div>
+      </div>
+      <div class="slot in d4">
+        <div class="pic"><img src="assets/img/shelf-mix.webp" alt=""></div>
+        <div class="t"><h3>קשב, סיפור ויצירה</h3><div class="who">שני · אדם · רון · אלחנן</div></div>
+      </div>
+      <div class="slot in d5">
+        <div class="pic"><img src="assets/img/shelf-build.webp" alt=""></div>
+        <div class="t"><h3>מעצבים שבונים</h3><div class="who">דניאל · טל פ. · אייל</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide s-kinds" data-title="שני סוגים" data-time="4:15">
+  <template class="spk"><p>"יש שני סוגים. <b>סוכן מוכן</b>: פותחים חשבון, נותנים לו שם ותפקיד, ומדברים איתו."</p><p>"<b>וסוכן שבונים לבד</b>: Claude Code הוא המנוע, ואת כל השאר כותבים אתם."</p><p>"Shobby הוא מהסוג הראשון. ובהרצאה תראו איך שני הסוגים עובדים אצלי ביחד."</p></template>
+  <div class="content">
+    <div class="head">
+      <span class="kicker in">TWO KINDS OF AGENTS</span>
+      <h2 class="h-m in d1" style="margin-top:26px">שני סוגים <span class="hl">של סוכנים.</span></h2>
+    </div>
+    <div class="pair">
+      <div class="kind one in d2">
+        <span class="tag">ככה בנינו את <span class="en">Shobby</span></span>
+        <img class="mascot" src="assets/img/crew/c5.webp" alt="">
+        <div class="ix">TYPE 01</div>
+        <h3>סוכן מוכן</h3>
+        <p class="lead">פותחים חשבון, נותנים לו שם ותפקיד, ומדברים איתו.</p>
+        <div class="rows">
+          <div class="rw"><b>הוראות</b><span>כותבים לו בתוך האפליקציה</span></div>
+          <div class="rw"><b>זיכרון</b><span>מובנה. לומד מהעבודה איתכם</span></div>
+          <div class="rw"><b>כלים</b><span>מחברים מתוך האפליקציה</span></div>
+          <div class="rw"><b>איפה</b><span>באפליקציה. עובד גם כשאתם לא מול המחשב</span></div>
+        </div>
+        <div class="ex"><img class="main" src="assets/logos/grokbot.svg" alt="Grok Bot" title="Grok Bot"><img src="assets/logos/claude-color.svg" alt="Claude Duet" title="Claude Duet"><img src="assets/logos/meta-color.svg" alt="Meta Muse" title="Meta Muse"><img src="assets/logos/openai.svg" alt="OpenAI dots" title="OpenAI dots"></div>
+      </div>
+      <div class="kind two in d3">
+        <img class="mascot" src="assets/img/crew/c2.webp" alt="">
+        <div class="ix">TYPE 02</div>
+        <h3>סוכן שבונים לבד</h3>
+        <p class="lead">המנוע מוכן. את כל השאר כותבים אתם.</p>
+        <div class="rows">
+          <div class="rw"><b>הוראות</b><span>קובץ טקסט אחד שאתם כותבים</span></div>
+          <div class="rw"><b>זיכרון</b><span>קבצים שאתם שומרים, והוא קורא וכותב</span></div>
+          <div class="rw"><b>כלים</b><span>אתם מחברים: <span class="en">Skills</span> ו־<span class="en">MCP</span></span></div>
+          <div class="rw"><b>איפה</b><span>בטרמינל, בתוך הפרויקט שלכם</span></div>
+        </div>
+        <div class="ex"><span class="file">.claude/agents/designer.md</span><img src="assets/logos/claudecode-color.svg" alt="Claude Code" title="Claude Code"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide s-shobby" data-title="מכירים את Shobby" data-time="4:55">
+  <template class="spk"><p>"מכירים את <b>Shobby</b>. מעצב המוצר הבכיר שיוסי בנה אצלנו ב־Spring, ב־Grok Bot."</p><p>"מחקר, עיצוב, אב־טיפוס ו־handoff. <b>תפקיד אחד, ובן אדם אחד שמאשר: יוסי.</b>"</p></template>
+  <div class="content">
+    <div class="card in d3">
+      <div class="lbl">SPECIMEN · SPRING DESIGN LAB</div>
+      <div class="nm">Shobby</div>
+      <div class="role">SENIOR PRODUCT DESIGNER</div>
+      <dl>
+        <div><dt>REPORTS TO</dt><dd>Yossi</dd></div>
+        <div><dt>LIVES IN</dt><dd><img src="assets/logos/grokbot.svg" alt="">Grok Bot</dd></div>
+        <div><dt>ANSWERS IN</dt><dd>Hebrew</dd></div>
+      </dl>
+      <span class="sticker">ONE ROLE · ONE HUMAN</span>
+    </div>
+    <div class="txt">
+      <span class="kicker in">OUR EXAMPLE</span>
+      <h2 class="h-l in d1" style="margin-top:26px">מכירים את <span class="hl en">Shobby.</span></h2>
+      <p class="lead in d2">מעצב המוצר הבכיר שיוסי בנה אצלנו ב־<span class="en">Spring</span>, ב־<span class="en">Grok Bot</span>.</p>
+      <div class="owns in d4">
+        <div class="cap">מה שלו, מקצה לקצה</div>
+        <div class="own"><b>מחקר</b><span>רפרנסים מ־<span class="en">X</span>, <span class="en">Mobbin</span> ו־<span class="en">Marked</span></span></div>
+        <div class="own"><b>עיצוב</b><span>מסכים על <span class="en">Vision DS</span> ב־<span class="en">Figma</span></span></div>
+        <div class="own"><b>אב־טיפוס</b><span>קובץ <span class="en">HTML</span> אחד, חי ולחיץ</span></div>
+        <div class="own"><b class="en">Handoff</b><span>פרומפט באנגלית לסוכן של <span class="en">Spring</span></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide s-gbui" data-title="בתוך Grok Bot" data-steps="3" data-time="5:25">
+  <template class="spk"><p data-s="0">"ככה זה נראה מבפנים." (המחשה של הממשק, לא צילום)</p><p data-s="1"><b>הצוות:</b> "לכל סוכן שם ותפקיד. Shobby עובד עם סוכן קופי, סוכן תנועה, סוכן השראה."</p><p data-s="2"><b>השיחה:</b> "ככה בונים אותו, וככה עובדים איתו. בשיחה."</p><p data-s="3"><b>המחשב:</b> "ויש לו מחשב משלו. הוא עובד גם כשאני לא מול המחשב."</p></template>
+  <div class="content">
+    <div class="head">
+      <span class="kicker in">INSIDE GROK BOT</span>
+      <h2 class="h-m in d1" style="margin-top:22px">ככה זה נראה <span class="hl">מבפנים.</span></h2>
+    </div>
+    <div class="gb-illu in d1"><span class="mono">ILLUSTRATION</span> המחשה של הממשק</div>
+    <div class="gb-win in d2" dir="ltr">
+      <aside class="gb-side"><div class="gb-lights"><i></i><i></i><i></i></div><div class="gb-row"><span class="gb-av"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2.5c10 0 17.5 7 17.5 17.2 0 10.4-7.4 17.8-17.6 17.8C9.6 37.5 2.5 30.3 2.5 20 2.5 9.6 9.9 2.5 20 2.5z" fill="#F4F4F6"/><ellipse cx="15.2" cy="17" rx="2.5" ry="4.1" transform="rotate(-14 15.2 17)" fill="#111"/><ellipse cx="25.4" cy="15.6" rx="2.5" ry="4.1" transform="rotate(-14 25.4 15.6)" fill="#111"/></svg></span><span class="gb-nm"><b>Sunny</b><small>CEO of the bots</small></span></div><div class="gb-div"></div><div class="gb-row"><span class="gb-av"><span class="gb-grp"><i><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2.5c10 0 17.5 7 17.5 17.2 0 10.4-7.4 17.8-17.6 17.8C9.6 37.5 2.5 30.3 2.5 20 2.5 9.6 9.9 2.5 20 2.5z" fill="#8B5CF6"/><ellipse cx="15.2" cy="17" rx="2.5" ry="4.1" transform="rotate(-14 15.2 17)" fill="#111"/><ellipse cx="25.4" cy="15.6" rx="2.5" ry="4.1" transform="rotate(-14 25.4 15.6)" fill="#111"/></svg></i><i><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2.5c10 0 17.5 7 17.5 17.2 0 10.4-7.4 17.8-17.6 17.8C9.6 37.5 2.5 30.3 2.5 20 2.5 9.6 9.9 2.5 20 2.5z" fill="#F59E0B"/><ellipse cx="15.2" cy="17" rx="2.5" ry="4.1" transform="rotate(-14 15.2 17)" fill="#111"/><ellipse cx="25.4" cy="15.6" rx="2.5" ry="4.1" transform="rotate(-14 25.4 15.6)" fill="#111"/></svg></i><i><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2.5c10 0 17.5 7 17.5 17.2 0 10.4-7.4 17.8-17.6 17.8C9.6 37.5 2.5 30.3 2.5 20 2.5 9.6 9.9 2.5 20 2.5z" fill="#EF4444"/><ellipse cx="15.2" cy="17" rx="2.5" ry="4.1" transform="rotate(-14 15.2 17)" fill="#111"/><ellipse cx="25.4" cy="15.6" rx="2.5" ry="4.1" transform="rotate(-14 25.4 15.6)" fill="#111"/></svg></i><i><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2.5c10 0 17.5 7 17.5 17.2 0 10.4-7.4 17.8-17.6 17.8C9.6 37.5 2.5 30.3 2.5 20 2.5 9.6 9.9 2.5 20 2.5z" fill="#38C8F0"/><ellipse cx="15.2" cy="17" rx="2.5" ry="4.1" transform="rotate(-14 15.2 17)" fill="#111"/><ellipse cx="25.4" cy="15.6" rx="2.5" ry="4.1" transform="rotate(-14 25.4 15.6)" fill="#111"/></svg></i></span></span><span class="gb-nm"><b>Design Room</b><small>Group</small></span></div><div class="gb-row"><span class="gb-av"><span class="gb-grp"><i><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2.5c10 0 17.5 7 17.5 17.2 0 10.4-7.4 17.8-17.6 17.8C9.6 37.5 2.5 30.3 2.5 20 2.5 9.6 9.9 2.5 20 2.5z" fill="#A0703C"/><ellipse cx="15.2" cy="17" rx="2.5" ry="4.1" transform="rotate(-14 15.2 17)" fill="#111"/><ellipse cx="25.4" cy="15.6" rx="2.5" ry="4.1" transform="rotate(-14 25.4 15.6)" fill="#111"/></svg></i><i><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2.5c10 0 17.5 7 17.5 17.2 0 10.4-7.4 17.8-17.6 17.8C9.6 37.5 2.5 30.3 2.5 20 2.5 9.6 9.9 2.5 20 2.5z" fill="#22C55E"/><ellipse cx="15.2" cy="17" rx="2.5" ry="4.1" transform="rotate(-14 15.2 17)" fill="#111"/><ellipse cx="25.4" cy="15.6" rx="2.5" ry="4.1" transform="rotate(-14 25.4 15.6)" fill="#111"/></svg></i><i><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2.5c10 0 17.5 7 17.5 17.2 0 10.4-7.4 17.8-17.6 17.8C9.6 37.5 2.5 30.3 2.5 20 2.5 9.6 9.9 2.5 20 2.5z" fill="#8B5CF6"/><ellipse cx="15.2" cy="17" rx="2.5" ry="4.1" transform="rotate(-14 15.2 17)" fill="#111"/><ellipse cx="25.4" cy="15.6" rx="2.5" ry="4.1" transform="rotate(-14 25.4 15.6)" fill="#111"/></svg></i><i><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2.5c10 0 17.5 7 17.5 17.2 0 10.4-7.4 17.8-17.6 17.8C9.6 37.5 2.5 30.3 2.5 20 2.5 9.6 9.9 2.5 20 2.5z" fill="#F4F4F6"/><ellipse cx="15.2" cy="17" rx="2.5" ry="4.1" transform="rotate(-14 15.2 17)" fill="#111"/><ellipse cx="25.4" cy="15.6" rx="2.5" ry="4.1" transform="rotate(-14 25.4 15.6)" fill="#111"/></svg></i></span></span><span class="gb-nm"><b>Products Room</b><small>Group</small></span></div><div class="gb-row sel"><span class="gb-av"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2.5c10 0 17.5 7 17.5 17.2 0 10.4-7.4 17.8-17.6 17.8C9.6 37.5 2.5 30.3 2.5 20 2.5 9.6 9.9 2.5 20 2.5z" fill="#8B5CF6"/><ellipse cx="15.2" cy="17" rx="2.5" ry="4.1" transform="rotate(-14 15.2 17)" fill="#111"/><ellipse cx="25.4" cy="15.6" rx="2.5" ry="4.1" transform="rotate(-14 25.4 15.6)" fill="#111"/></svg></span><span class="gb-nm"><b>Shobby</b><small>Senior Product Designer</small></span></div><div class="gb-row"><span class="gb-av"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2.5c10 0 17.5 7 17.5 17.2 0 10.4-7.4 17.8-17.6 17.8C9.6 37.5 2.5 30.3 2.5 20 2.5 9.6 9.9 2.5 20 2.5z" fill="#F59E0B"/><ellipse cx="15.2" cy="17" rx="2.5" ry="4.1" transform="rotate(-14 15.2 17)" fill="#111"/><ellipse cx="25.4" cy="15.6" rx="2.5" ry="4.1" transform="rotate(-14 25.4 15.6)" fill="#111"/></svg></span><span class="gb-nm"><b>Kobbi</b><small>Copy</small></span></div><div class="gb-row"><span class="gb-av"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2.5c10 0 17.5 7 17.5 17.2 0 10.4-7.4 17.8-17.6 17.8C9.6 37.5 2.5 30.3 2.5 20 2.5 9.6 9.9 2.5 20 2.5z" fill="#EF4444"/><ellipse cx="15.2" cy="17" rx="2.5" ry="4.1" transform="rotate(-14 15.2 17)" fill="#111"/><ellipse cx="25.4" cy="15.6" rx="2.5" ry="4.1" transform="rotate(-14 25.4 15.6)" fill="#111"/></svg></span><span class="gb-nm"><b>Motion Designer</b><small>Motion</small></span></div><div class="gb-row"><span class="gb-av"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2.5c10 0 17.5 7 17.5 17.2 0 10.4-7.4 17.8-17.6 17.8C9.6 37.5 2.5 30.3 2.5 20 2.5 9.6 9.9 2.5 20 2.5z" fill="#38C8F0"/><ellipse cx="15.2" cy="17" rx="2.5" ry="4.1" transform="rotate(-14 15.2 17)" fill="#111"/><ellipse cx="25.4" cy="15.6" rx="2.5" ry="4.1" transform="rotate(-14 25.4 15.6)" fill="#111"/></svg></span><span class="gb-nm"><b>UI Weekly picks</b><small>Weekly inspiration</small></span></div><div class="gb-row"><span class="gb-av"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2.5c10 0 17.5 7 17.5 17.2 0 10.4-7.4 17.8-17.6 17.8C9.6 37.5 2.5 30.3 2.5 20 2.5 9.6 9.9 2.5 20 2.5z" fill="#A0703C"/><ellipse cx="15.2" cy="17" rx="2.5" ry="4.1" transform="rotate(-14 15.2 17)" fill="#111"/><ellipse cx="25.4" cy="15.6" rx="2.5" ry="4.1" transform="rotate(-14 25.4 15.6)" fill="#111"/></svg></span><span class="gb-nm"><b>Spring PM</b><small>Product</small></span></div><div class="gb-row"><span class="gb-av"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2.5c10 0 17.5 7 17.5 17.2 0 10.4-7.4 17.8-17.6 17.8C9.6 37.5 2.5 30.3 2.5 20 2.5 9.6 9.9 2.5 20 2.5z" fill="#22C55E"/><ellipse cx="15.2" cy="17" rx="2.5" ry="4.1" transform="rotate(-14 15.2 17)" fill="#111"/><ellipse cx="25.4" cy="15.6" rx="2.5" ry="4.1" transform="rotate(-14 25.4 15.6)" fill="#111"/></svg></span><span class="gb-nm"><b>Springer</b><small>Head of UX</small></span></div><div class="gb-sfill"></div><div class="gb-sfoot"><span class="gb-ic">+</span><span class="gb-ftx">New Bot</span></div><div class="gb-sfoot"><span class="gb-ic gb-grid"><i></i><i></i><i></i><i></i></span><span class="gb-ftx">Connect apps</span></div></aside><main class="gb-chat"><div class="gb-top"><span class="gb-pill"><span class="gb-av"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2.5c10 0 17.5 7 17.5 17.2 0 10.4-7.4 17.8-17.6 17.8C9.6 37.5 2.5 30.3 2.5 20 2.5 9.6 9.9 2.5 20 2.5z" fill="#8B5CF6"/><ellipse cx="15.2" cy="17" rx="2.5" ry="4.1" transform="rotate(-14 15.2 17)" fill="#111"/><ellipse cx="25.4" cy="15.6" rx="2.5" ry="4.1" transform="rotate(-14 25.4 15.6)" fill="#111"/></svg></span>Shobby</span><span class="gb-share">Share</span></div><div class="gb-list"><div class="gb-me"><span class="gb-file"><span class="gb-fthumb"><i></i><i></i><i></i></span>brief.png</span><div class="gb-tx" dir="rtl">בריף למסך הסוכנים: רשימה שמתעוררת במעבר עכבר.</div></div><div class="gb-bot"><span class="gb-av"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2.5c10 0 17.5 7 17.5 17.2 0 10.4-7.4 17.8-17.6 17.8C9.6 37.5 2.5 30.3 2.5 20 2.5 9.6 9.9 2.5 20 2.5z" fill="#8B5CF6"/><ellipse cx="15.2" cy="17" rx="2.5" ry="4.1" transform="rotate(-14 15.2 17)" fill="#111"/><ellipse cx="25.4" cy="15.6" rx="2.5" ry="4.1" transform="rotate(-14 25.4 15.6)" fill="#111"/></svg></span><div class="gb-bb"><b>Shobby</b><div class="gb-tx" dir="rtl">שלושה כיוונים מוכנים, זה לצד זה:</div><div class="gb-compare"><div class="gb-cmp"><span class="k">A</span><i></i><i></i><i></i></div><div class="gb-cmp"><span class="k">B</span><i></i><i></i><i></i></div><div class="gb-cmp"><span class="k">C</span><i></i><i></i><i></i></div><small>compare.png</small></div></div></div><div class="gb-me"><div class="gb-tx" dir="rtl">B. תמשיך.</div></div><div class="gb-bot"><span class="gb-av"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2.5c10 0 17.5 7 17.5 17.2 0 10.4-7.4 17.8-17.6 17.8C9.6 37.5 2.5 30.3 2.5 20 2.5 9.6 9.9 2.5 20 2.5z" fill="#8B5CF6"/><ellipse cx="15.2" cy="17" rx="2.5" ry="4.1" transform="rotate(-14 15.2 17)" fill="#111"/><ellipse cx="25.4" cy="15.6" rx="2.5" ry="4.1" transform="rotate(-14 25.4 15.6)" fill="#111"/></svg></span><div class="gb-bb"><b>Shobby</b><div class="gb-tx" dir="rtl">מעולה. שולח פרומפט באנגלית לסוכן של <span dir="ltr">Spring</span>.</div></div></div></div><div class="gb-composer"><span class="gb-plus">+</span><span class="gb-field"><span class="gb-ph">Message Shobby</span><span class="gb-typed" dir="rtl"></span></span><span class="gb-mic"><svg viewBox="0 0 24 24" fill="none" stroke="rgba(236,236,241,.75)" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></span><span class="gb-voice"><i></i><i></i><i></i><i></i></span></div></main><aside class="gb-panel"><span class="gb-x">×</span><div class="gb-big"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2.5c10 0 17.5 7 17.5 17.2 0 10.4-7.4 17.8-17.6 17.8C9.6 37.5 2.5 30.3 2.5 20 2.5 9.6 9.9 2.5 20 2.5z" fill="#8B5CF6"/><ellipse cx="15.2" cy="17" rx="2.5" ry="4.1" transform="rotate(-14 15.2 17)" fill="#111"/><ellipse cx="25.4" cy="15.6" rx="2.5" ry="4.1" transform="rotate(-14 25.4 15.6)" fill="#111"/></svg></div><div class="gb-pname">Shobby</div><div class="gb-plabel">Senior Product Designer</div><div class="gb-tabs"><span class="on">Activity</span><span>Library</span></div><div class="gb-h"><span>Suggested</span><span class="gb-dim">Hide</span></div><div class="gb-card"><div class="gb-li"><span class="gb-gl">◷</span>Create a routine<span class="gb-chev">›</span></div><div class="gb-li"><span class="gb-gl">▦</span>Add to meeting<span class="gb-chev">›</span></div></div><div class="gb-h"><span>Computer</span></div><div class="gb-card gb-pc"><div><b>Bot's computer</b><small>Working</small></div><span class="gb-thumb"><i></i><i></i></span></div><div class="gb-h"><span>Voice chat</span></div><div class="gb-card"><div class="gb-kv"><span>Voice</span><span class="gb-sel">Luna 1.0x ⌄</span></div><div class="gb-kv"><span>Language</span><span class="gb-sel">Auto-detect ⌄</span></div></div></aside>
+      <div class="gb-zone z1" data-at="1"><b>1</b>הצוות. לכל סוכן שם ותפקיד.</div>
+      <div class="gb-zone z2" data-at="2"><b>2</b>השיחה. ככה בונים אותו, וככה עובדים איתו.</div>
+      <div class="gb-zone z3" data-at="3"><b>3</b>המחשב שלו, השגרות והקול.</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide s-gbchat" data-title="שבע הודעות" data-steps="7" data-time="6:05">
+  <template class="spk"><p data-s="0">"ואיך בונים סוכן כזה? אין עמוד הגדרות. אומרים לו בשיחה. <b>כל חוק הוא הודעה אחת.</b>"</p><p data-s="1"><b>1 · תפקיד:</b> "מי הוא, למי הוא מדווח, מה שלו."</p><p data-s="2"><b>2 · גבולות:</b> "את מערכת העיצוב הוא רק קורא."</p><p data-s="3"><b>3 · טעם:</b> "מתחילים ממסך אמיתי, מ־26 חשבונות שיוסי שומר."</p><p data-s="4"><b>4 · ידיים:</b> "רק הכלים שהתפקיד צריך."</p><p data-s="5"><b>5 · מוח:</b> "הדרך שלנו נשמרת כ־skills."</p><p data-s="6"><b>6 · חוקים:</b> "כל הערה הופכת לחוק."</p><p data-s="7"><b>7 · שגרה:</b> "ככה עובדים כל יום." לחכות לזום־אאוט: "שבע הודעות. וזה סוכן."</p></template>
+  <div class="content">
+    <div class="head">
+      <span class="kicker in">7 RULES · 7 MESSAGES</span>
+      <h2 class="h-m in d1" style="margin-top:22px">שבעה חוקים. <span class="hl">שבע הודעות.</span></h2>
+    </div>
+    <div class="rules7 in d1"><span class="r"><b>1</b>תפקיד</span><span class="r"><b>2</b>גבולות</span><span class="r"><b>3</b>טעם</span><span class="r"><b>4</b>ידיים</span><span class="r"><b>5</b>מוח</span><span class="r"><b>6</b>חוקים</span><span class="r"><b>7</b>שגרה</span></div>
+    <div class="gb-illu in d1"><span class="mono">ILLUSTRATION</span> המחשה. הניסוח לפי המצגת של <bdi>Shobby</bdi></div>
+    <div class="gb-win in d2" dir="ltr"><div class="gb-cam">
+      <aside class="gb-side slim"><div class="gb-lights"><i></i><i></i><i></i></div><div class="gb-row"><span class="gb-av"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2.5c10 0 17.5 7 17.5 17.2 0 10.4-7.4 17.8-17.6 17.8C9.6 37.5 2.5 30.3 2.5 20 2.5 9.6 9.9 2.5 20 2.5z" fill="#F4F4F6"/><ellipse cx="15.2" cy="17" rx="2.5" ry="4.1" transform="rotate(-14 15.2 17)" fill="#111"/><ellipse cx="25.4" cy="15.6" rx="2.5" ry="4.1" transform="rotate(-14 25.4 15.6)" fill="#111"/></svg></span></div><div class="gb-div"></div><div class="gb-row"><span class="gb-av"><span class="gb-grp"><i><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2.5c10 0 17.5 7 17.5 17.2 0 10.4-7.4 17.8-17.6 17.8C9.6 37.5 2.5 30.3 2.5 20 2.5 9.6 9.9 2.5 20 2.5z" fill="#8B5CF6"/><ellipse cx="15.2" cy="17" rx="2.5" ry="4.1" transform="rotate(-14 15.2 17)" fill="#111"/><ellipse cx="25.4" cy="15.6" rx="2.5" ry="4.1" transform="rotate(-14 25.4 15.6)" fill="#111"/></svg></i><i><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2.5c10 0 17.5 7 17.5 17.2 0 10.4-7.4 17.8-17.6 17.8C9.6 37.5 2.5 30.3 2.5 20 2.5 9.6 9.9 2.5 20 2.5z" fill="#F59E0B"/><ellipse cx="15.2" cy="17" rx="2.5" ry="4.1" transform="rotate(-14 15.2 17)" fill="#111"/><ellipse cx="25.4" cy="15.6" rx="2.5" ry="4.1" transform="rotate(-14 25.4 15.6)" fill="#111"/></svg></i><i><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2.5c10 0 17.5 7 17.5 17.2 0 10.4-7.4 17.8-17.6 17.8C9.6 37.5 2.5 30.3 2.5 20 2.5 9.6 9.9 2.5 20 2.5z" fill="#EF4444"/><ellipse cx="15.2" cy="17" rx="2.5" ry="4.1" transform="rotate(-14 15.2 17)" fill="#111"/><ellipse cx="25.4" cy="15.6" rx="2.5" ry="4.1" transform="rotate(-14 25.4 15.6)" fill="#111"/></svg></i><i><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2.5c10 0 17.5 7 17.5 17.2 0 10.4-7.4 17.8-17.6 17.8C9.6 37.5 2.5 30.3 2.5 20 2.5 9.6 9.9 2.5 20 2.5z" fill="#38C8F0"/><ellipse cx="15.2" cy="17" rx="2.5" ry="4.1" transform="rotate(-14 15.2 17)" fill="#111"/><ellipse cx="25.4" cy="15.6" rx="2.5" ry="4.1" transform="rotate(-14 25.4 15.6)" fill="#111"/></svg></i></span></span></div><div class="gb-row"><span class="gb-av"><span class="gb-grp"><i><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2.5c10 0 17.5 7 17.5 17.2 0 10.4-7.4 17.8-17.6 17.8C9.6 37.5 2.5 30.3 2.5 20 2.5 9.6 9.9 2.5 20 2.5z" fill="#A0703C"/><ellipse cx="15.2" cy="17" rx="2.5" ry="4.1" transform="rotate(-14 15.2 17)" fill="#111"/><ellipse cx="25.4" cy="15.6" rx="2.5" ry="4.1" transform="rotate(-14 25.4 15.6)" fill="#111"/></svg></i><i><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2.5c10 0 17.5 7 17.5 17.2 0 10.4-7.4 17.8-17.6 17.8C9.6 37.5 2.5 30.3 2.5 20 2.5 9.6 9.9 2.5 20 2.5z" fill="#22C55E"/><ellipse cx="15.2" cy="17" rx="2.5" ry="4.1" transform="rotate(-14 15.2 17)" fill="#111"/><ellipse cx="25.4" cy="15.6" rx="2.5" ry="4.1" transform="rotate(-14 25.4 15.6)" fill="#111"/></svg></i><i><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2.5c10 0 17.5 7 17.5 17.2 0 10.4-7.4 17.8-17.6 17.8C9.6 37.5 2.5 30.3 2.5 20 2.5 9.6 9.9 2.5 20 2.5z" fill="#8B5CF6"/><ellipse cx="15.2" cy="17" rx="2.5" ry="4.1" transform="rotate(-14 15.2 17)" fill="#111"/><ellipse cx="25.4" cy="15.6" rx="2.5" ry="4.1" transform="rotate(-14 25.4 15.6)" fill="#111"/></svg></i><i><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2.5c10 0 17.5 7 17.5 17.2 0 10.4-7.4 17.8-17.6 17.8C9.6 37.5 2.5 30.3 2.5 20 2.5 9.6 9.9 2.5 20 2.5z" fill="#F4F4F6"/><ellipse cx="15.2" cy="17" rx="2.5" ry="4.1" transform="rotate(-14 15.2 17)" fill="#111"/><ellipse cx="25.4" cy="15.6" rx="2.5" ry="4.1" transform="rotate(-14 25.4 15.6)" fill="#111"/></svg></i></span></span></div><div class="gb-row sel"><span class="gb-av"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2.5c10 0 17.5 7 17.5 17.2 0 10.4-7.4 17.8-17.6 17.8C9.6 37.5 2.5 30.3 2.5 20 2.5 9.6 9.9 2.5 20 2.5z" fill="#8B5CF6"/><ellipse cx="15.2" cy="17" rx="2.5" ry="4.1" transform="rotate(-14 15.2 17)" fill="#111"/><ellipse cx="25.4" cy="15.6" rx="2.5" ry="4.1" transform="rotate(-14 25.4 15.6)" fill="#111"/></svg></span></div><div class="gb-row"><span class="gb-av"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2.5c10 0 17.5 7 17.5 17.2 0 10.4-7.4 17.8-17.6 17.8C9.6 37.5 2.5 30.3 2.5 20 2.5 9.6 9.9 2.5 20 2.5z" fill="#F59E0B"/><ellipse cx="15.2" cy="17" rx="2.5" ry="4.1" transform="rotate(-14 15.2 17)" fill="#111"/><ellipse cx="25.4" cy="15.6" rx="2.5" ry="4.1" transform="rotate(-14 25.4 15.6)" fill="#111"/></svg></span></div><div class="gb-row"><span class="gb-av"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2.5c10 0 17.5 7 17.5 17.2 0 10.4-7.4 17.8-17.6 17.8C9.6 37.5 2.5 30.3 2.5 20 2.5 9.6 9.9 2.5 20 2.5z" fill="#EF4444"/><ellipse cx="15.2" cy="17" rx="2.5" ry="4.1" transform="rotate(-14 15.2 17)" fill="#111"/><ellipse cx="25.4" cy="15.6" rx="2.5" ry="4.1" transform="rotate(-14 25.4 15.6)" fill="#111"/></svg></span></div><div class="gb-row"><span class="gb-av"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2.5c10 0 17.5 7 17.5 17.2 0 10.4-7.4 17.8-17.6 17.8C9.6 37.5 2.5 30.3 2.5 20 2.5 9.6 9.9 2.5 20 2.5z" fill="#38C8F0"/><ellipse cx="15.2" cy="17" rx="2.5" ry="4.1" transform="rotate(-14 15.2 17)" fill="#111"/><ellipse cx="25.4" cy="15.6" rx="2.5" ry="4.1" transform="rotate(-14 25.4 15.6)" fill="#111"/></svg></span></div><div class="gb-row"><span class="gb-av"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2.5c10 0 17.5 7 17.5 17.2 0 10.4-7.4 17.8-17.6 17.8C9.6 37.5 2.5 30.3 2.5 20 2.5 9.6 9.9 2.5 20 2.5z" fill="#A0703C"/><ellipse cx="15.2" cy="17" rx="2.5" ry="4.1" transform="rotate(-14 15.2 17)" fill="#111"/><ellipse cx="25.4" cy="15.6" rx="2.5" ry="4.1" transform="rotate(-14 25.4 15.6)" fill="#111"/></svg></span></div><div class="gb-row"><span class="gb-av"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2.5c10 0 17.5 7 17.5 17.2 0 10.4-7.4 17.8-17.6 17.8C9.6 37.5 2.5 30.3 2.5 20 2.5 9.6 9.9 2.5 20 2.5z" fill="#22C55E"/><ellipse cx="15.2" cy="17" rx="2.5" ry="4.1" transform="rotate(-14 15.2 17)" fill="#111"/><ellipse cx="25.4" cy="15.6" rx="2.5" ry="4.1" transform="rotate(-14 25.4 15.6)" fill="#111"/></svg></span></div><div class="gb-sfill"></div><div class="gb-sfoot"><span class="gb-ic">+</span></div><div class="gb-sfoot"><span class="gb-ic gb-grid"><i></i><i></i><i></i><i></i></span></div><div class="gb-sfoot"><span class="gb-me-av">Y</span></div></aside><main class="gb-chat"><div class="gb-top"><span class="gb-pill"><span class="gb-av"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2.5c10 0 17.5 7 17.5 17.2 0 10.4-7.4 17.8-17.6 17.8C9.6 37.5 2.5 30.3 2.5 20 2.5 9.6 9.9 2.5 20 2.5z" fill="#8B5CF6"/><ellipse cx="15.2" cy="17" rx="2.5" ry="4.1" transform="rotate(-14 15.2 17)" fill="#111"/><ellipse cx="25.4" cy="15.6" rx="2.5" ry="4.1" transform="rotate(-14 25.4 15.6)" fill="#111"/></svg></span>Shobby</span><span class="gb-share">Share</span></div><div class="gb-list"><div class="gb-intro"><span class="gb-big"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2.5c10 0 17.5 7 17.5 17.2 0 10.4-7.4 17.8-17.6 17.8C9.6 37.5 2.5 30.3 2.5 20 2.5 9.6 9.9 2.5 20 2.5z" fill="#8B5CF6"/><ellipse cx="15.2" cy="17" rx="2.5" ry="4.1" transform="rotate(-14 15.2 17)" fill="#111"/><ellipse cx="25.4" cy="15.6" rx="2.5" ry="4.1" transform="rotate(-14 25.4 15.6)" fill="#111"/></svg></span><b>Shobby</b><small>Senior Product Designer</small><span class="gb-introtx" dir="rtl">צ'אט חדש. כל חוק הוא הודעה אחת.</span></div></div><div class="gb-composer"><span class="gb-plus">+</span><span class="gb-field"><span class="gb-ph">Message Shobby</span><span class="gb-typed" dir="rtl"></span></span><span class="gb-mic"><svg viewBox="0 0 24 24" fill="none" stroke="rgba(236,236,241,.75)" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></span><span class="gb-voice"><i></i><i></i><i></i><i></i></span></div></main><aside class="gb-panel"><span class="gb-x">×</span><div class="gb-big"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2.5c10 0 17.5 7 17.5 17.2 0 10.4-7.4 17.8-17.6 17.8C9.6 37.5 2.5 30.3 2.5 20 2.5 9.6 9.9 2.5 20 2.5z" fill="#8B5CF6"/><ellipse cx="15.2" cy="17" rx="2.5" ry="4.1" transform="rotate(-14 15.2 17)" fill="#111"/><ellipse cx="25.4" cy="15.6" rx="2.5" ry="4.1" transform="rotate(-14 25.4 15.6)" fill="#111"/></svg></div><div class="gb-pname">Shobby</div><div class="gb-plabel">Senior Product Designer</div><div class="gb-tabs"><span class="on">Activity</span><span>Library</span></div><div class="gb-h"><span>Suggested</span><span class="gb-dim">Hide</span></div><div class="gb-card"><div class="gb-li"><span class="gb-gl">◷</span>Create a routine<span class="gb-chev">›</span></div><div class="gb-li"><span class="gb-gl">▦</span>Add to meeting<span class="gb-chev">›</span></div></div><div class="gb-h"><span>Computer</span></div><div class="gb-card gb-pc"><div><b>Bot's computer</b><small>Working</small></div><span class="gb-thumb"><i></i><i></i></span></div><div class="gb-h"><span>Voice chat</span></div><div class="gb-card"><div class="gb-kv"><span>Voice</span><span class="gb-sel">Luna 1.0x ⌄</span></div><div class="gb-kv"><span>Language</span><span class="gb-sel">Auto-detect ⌄</span></div></div></aside></div>
+    </div>
+    <div class="gb-msgs" hidden><div class="m" data-k="1"><div class="me">אתה <span dir="ltr">Shobby</span>, מעצב מוצר בכיר ב־<span dir="ltr">Spring</span>. אתה מדווח רק לי, ועונה לי בעברית. מה שלך, מקצה לקצה: מחקר רפרנסים, מסכים ב־<span dir="ltr">Figma</span>, אב־טיפוס ב־<span dir="ltr">HTML</span>, ופרומפט לסוכן של <span dir="ltr">Spring</span>. תזכור את זה.</div><div class="bot">נשמר. מעצב מוצר בכיר, מדווח לך, עונה בעברית.</div></div><div class="m" data-k="2"><div class="me">גבולות: את <span dir="ltr">Vision DS</span> אתה רק קורא, לא נוגע בקובץ. אתה עובד על המחשב שלך, לא על שלי. רכיב שאין ב־DS מסמנים, למשל: <span dir="ltr">[Proposed – not in DS]</span>.</div><div class="bot">נשמר. שלושה גבולות בזיכרון.</div></div><div class="m" data-k="3"><div class="me">לפני כל מסך, מתחילים ממסך אמיתי. המקורות: 26 החשבונות שאני שומר ב־<span dir="ltr">X</span>, <span dir="ltr">Mobbin</span>, <span dir="ltr">Marked</span>, <span dir="ltr">Affect UI</span> וה־picks של <span dir="ltr">UI Weekly</span>. מסך שהומצא מאפס נראה חלש.</div><div class="bot">נשמר. לפני כל מסך: רפרנס אמיתי מאחד המקורות.</div></div><div class="m" data-k="4"><div class="me">חיברתי לך רק מה שהתפקיד צריך: <span dir="ltr">Figma, Mobbin, X, Marked, Slack, Linear, Gmail, Google Calendar, GitHub</span>.</div><div class="bot">מחובר: <span class="gb-chips" dir="ltr"><i>Figma</i><i>Mobbin</i><i>X</i><i>Marked</i><i>Slack</i><i>Linear</i><i>Gmail</i><i>Calendar</i><i>GitHub</i></span></div></div><div class="m" data-k="5"><div class="me">תשמור את הדרך שלנו כ־skills: <span dir="ltr">spring-designer</span>, איך מעצב בכיר עובד אצלנו. <span dir="ltr">spring-ui-taste</span>, מה זה טעם טוב ומה נראה כמו AI. <span dir="ltr">spring-ui-design</span>, רכיבים, אפורים וגריד של 4px. <span dir="ltr">spring-motion</span>, תנועה עם סיבה. <span dir="ltr">spring</span>, הקול שלנו: רגוע, ישיר, בלי לנפח.</div><div class="bot">שמרתי חמישה skills: <span class="gb-chips" dir="ltr"><i>spring-designer</i><i>spring-ui-taste</i><i>spring-ui-design</i><i>spring-motion</i><i>spring</i></span></div></div><div class="m" data-k="6"><div class="me">הערה על המסך האחרון: יש בו צלליות. מעכשיו בלי צלליות, רק גבולות. ותוסיף את זה לחוקים.</div><div class="bot">צודק. נשמר בחוקים: בלי צלליות, רק גבולות.</div></div><div class="m" data-k="7"><div class="me">ככה עובדים: אני שולח בריף, לרוב צילום מסך. אתה מביא רפרנסים ובונה שלושה כיוונים ב־<span dir="ltr">HTML</span> חי. שולח לי <span dir="ltr">PNG</span> השוואה אחד, ואני בוחר. ההערות שלי נכנסות לחוקים, ושום חוק לא משתנה בלי אישור שלי.</div><div class="bot">נשמר. מחכה לבריף הראשון.</div></div></div>
+  </div>
+</section>
+
+<!-- 7.12.2026 · the word "לולאה / LOOP" is gone from the stage slides (a rehearsal viewer mixed it up with an agent's loop). Daniel approved: rule 7 is "שגרה", the kicker here is EVERY DAY, the return arrow says "ושוב" (his own word, from the appendix slide). The drawing did not change. The appendix slide "האנטומיה של סוכן" keeps "לולאה": there it is the agent's loop. Before: _backup-2026-12-07/opening.before-loop-word.html -->
+<section class="slide s-loop" data-title="השגרה של Shobby" data-time="7:35">
+  <template class="spk"><p>"ככה הוא עובד כל יום: בריף, רפרנסים, שלושה כיוונים חיים, <b>ויוסי בוחר. זה השער.</b>"</p><p>"וכשאנחנו רואים תיקון שאנחנו רוצים להכניס כחוק, אנחנו פשוט אומרים את זה."</p><p>"למשל, הערה כמו ׳למה כפתור חדש? יש לנו כבר כפתור׳ הופכת אצלו לחוק: <b>קודם מחפשים רכיב קיים.</b>"</p></template>
+  <div class="content">
+    <div class="head">
+      <span class="kicker in">SHOBBY · EVERY DAY</span>
+      <h2 class="h-m in d1" style="margin-top:26px">הוא עושה את העבודה. <span class="hl">יוסי מחליט.</span></h2>
+    </div>
+    <div class="row">
+      <div class="stn in d2"><div class="ix">01</div><h4>בריף</h4><p>לרוב צילום מסך</p></div>
+      <div class="arr in d2">←</div>
+      <div class="stn in d3"><div class="ix">02</div><h4>רפרנסים</h4><p><span dir="ltr">X, Mobbin, Marked</span></p></div>
+      <div class="arr in d3">←</div>
+      <div class="stn in d4"><div class="ix">03</div><h4>כיוונים</h4><p>ב־<span dir="ltr">HTML</span> חי ולחיץ</p></div>
+      <div class="arr in d4">←</div>
+      <div class="stn gate in d5"><span class="tag">GATE</span><div class="ix">04</div><h4>יוסי בוחר</h4><p>מתוך <span dir="ltr">PNG</span> השוואה</p></div>
+      <div class="arr in d5">←</div>
+      <div class="stn in d6"><div class="ix">05</div><h4>פרומפט</h4><p>באנגלית, לסוכן של <span dir="ltr">Spring</span></p></div>
+      <div class="arr in d6">←</div>
+      <div class="stn in d7"><div class="ix">06</div><h4>חוק חדש</h4><p>הבריף הבא מתחיל חכם יותר</p></div>
+    </div>
+    <div class="back in d7"><span class="he">↻ ושוב</span></div>
+        <div class="felix in d9">
+      <div><span class="kicker">INSPIRED BY · FELIX LEE</span><div class="lbl">שני חוקים שכדאי להוסיף לו</div></div>
+      <p><b>טיוטה? עושה לבד.</b><br>לפיתוח? רק אחרי "כן".</p>
+      <p><b>אין שינוי? שותק.</b></p>
+    </div>
+  </div>
+</section>
+
+<section class="slide s-take" data-title="קחו אותו" data-time="8:11">
+  <template class="spk"><p>"וזה בשבילכם. <b>סרקו</b>: שבעה צעדים, פרומפט מוכן לכל אחד, ורשימות רפרנסים ו־skills."</p><p>"אלה הגדרות שמתאימות לכל סוג של סוכן. הכול מוכן, עם הרפרנסים שאני הכי אוהב, כדי שתוכלו לבנות סוכן משלכם."</p></template>
+  <div class="content">
+    <div class="head">
+      <span class="kicker in">YOUR FIRST AGENT</span>
+      <h2 class="h-m in d1" style="margin-top:26px">שבעה חוקים <span class="hl">לסוכן הראשון שלכם.</span></h2>
+    </div>
+    <ol>
+      <li class="in d2"><span class="pin">1</span>תפקיד אחד. בן אדם אחד שמאשר.</li>
+      <li class="in d2"><span class="pin">2</span>מה מותר לו לגעת, ומה לא.</li>
+      <li class="in d3"><span class="pin">3</span>מתחילים ממסך אמיתי, לא מאפס.</li>
+      <li class="in d3"><span class="pin">4</span>מחברים רק את הכלים שהתפקיד צריך.</li>
+      <li class="in d4"><span class="pin">5</span><span>את הדרך שלכם כותבים ב־<span class="en">skills</span>.</span></li>
+      <li class="in d4"><span class="pin">6</span>כל תיקון הופך לחוק.</li>
+      <li class="in d5"><span class="pin">7</span>בן אדם בוחר. הסוכן לומד.</li>
+    </ol>
+    <div class="qr in d6">
+      <div class="box has-qr"><img src="assets/img/qr-agent.svg" alt="QR: first-design-agent.vercel.app"></div>
+      <div class="cta">בנו את סוכן העיצוב הראשון שלכם.</div>
+      <div class="sub"><span class="en url">first-design-agent.vercel.app</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide s-deep orbit bare" data-title="Go deep" data-steps="2" data-time="8:49">
+  <template class="spk"><p data-s="0">"ולפני שרצים לבנות: מתחילים מסוכן אחד, ומתהליך אחד שמציק. <b>לא צריך עשרים כלים.</b>"</p><p data-s="0">"להוריד את הפומו, וללכת לעומק."</p><p data-s="1"><b>קליק:</b> "את זה אמרתי גם בכנס הקודם. כל כך הרבה כלים. <b>מאיפה מתחילים?</b>"</p><p data-s="1">"והתשובה שלי לא השתנתה: בוחרים שניים-שלושה, והולכים איתם לעומק."</p><p data-s="2"><b>קליק:</b> "גם השנה אני ב-Claude Code. זה הכלי שלי. השנה התמקדתי בלשלב תהליכים אייג'נטיים בתהליך העיצוב שלי, אז <b>Cursor ירד, ובמקומו נכנס Grok Bot.</b>"</p><p data-s="2">"אלה השלושה שאני הולך איתם לעומק השנה: <b>GitHub, Grok Bot ו-Claude Code.</b> את שלושתם תראו עוד כמה דקות, בהרצאה שלי."</p><p data-s="2">"לעומק, לא לרוחב. ועדיין ערניים לכלים חדשים."</p><p data-s="2">מעבר: "וכשהלכתי לעומק עם שלושתם, חזרתי עם שאלה אחת: <b>מה נשאר אצלנו?</b>"</p><p class="todo-n">לא לומר ש-Figma ירד: הוא מופיע בהרצאה, ב-G1.</p></template>
+  <div class="fig"><img class="cover-img" src="assets/img/deep.webp" alt=""></div>
+  <div class="content">
+    <div class="txt">
+      <h2 class="h-xl in">להוריד את הפומו.<br><span class="hl">ללכת לעומק.</span></h2>
+      <span class="motto in d1">GO DEEP, NOT WIDE.</span>
+    </div>
+    <div class="orb">
+      <div class="oq">כל כך הרבה כלים.<br>מאיפה מתחילים?</div>
+      <div class="ot" data-k="github"><img src="assets/logos/github.svg" alt=""></div><div class="ot" data-k="x"><img src="assets/logos/openai.svg" alt=""></div><div class="ot" data-k="x"><img src="assets/logos/gemini-color.svg" alt=""></div><div class="ot" data-k="x"><img src="assets/logos/midjourney.svg" alt=""></div><div class="ot" data-k="x"><img src="assets/logos/cursor.svg" alt=""></div><div class="ot" data-k="x"><img src="assets/logos/lovable-color.svg" alt=""></div><div class="ot" data-k="x"><img src="assets/logos/v0.svg" alt=""></div><div class="ot new" data-k="grokbot"><img src="assets/logos/grokbot.svg" alt=""></div><div class="ot" data-k="x"><img src="assets/logos/perplexity-color.svg" alt=""></div><div class="ot" data-k="x"><img src="assets/logos/notion.svg" alt=""></div><div class="ot" data-k="x"><img src="assets/logos/framer.svg" alt=""></div><div class="ot" data-k="claudecode"><img src="assets/logos/claudecode-color.svg" alt=""></div><div class="ot" data-k="x"><img src="assets/logos/replit-color.svg" alt=""></div><div class="ot" data-k="x"><img src="assets/logos/figma-color.svg" alt=""></div>
+      <div class="ol" data-k="github">GitHub</div><div class="ol" data-k="grokbot">Grok Bot</div><div class="ol" data-k="claudecode">Claude Code</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide s-keep bare" data-title="מה נשאר אצלנו" data-time="9:44">
+  <template class="spk"><p>"הסוכנים יודעים לבנות. הם לא עונים על שלוש שאלות:"</p><p>"<b>שווה לבנות את זה? זה הכיוון? זה מוכן לפיתוח?</b>"</p><p>"וזה בדיוק התפקיד שלנו."</p></template>
+  <img class="cover-img" src="assets/img/keep.webp" alt="">
+  <div class="content">
+    <div class="txt">
+      <span class="kicker in">WHAT AGENTS CAN'T DO</span>
+      <h2 class="h-m in d1" style="margin-top:26px">הסוכנים יודעים לבנות.<br>הם לא עונים על שלוש שאלות.</h2>
+      <div class="cols">
+        <div class="keep in d2"><div class="w">SCOPE</div><div class="q">שווה לבנות את זה?</div></div>
+        <div class="keep in d3"><div class="w">TASTE</div><div class="q">זה הכיוון?</div></div>
+        <div class="keep in d4"><div class="w">READY</div><div class="q">זה מוכן לפיתוח?</div></div>
+      </div>
+      <p class="punch in d5">וזה בדיוק <span class="hl">התפקיד שלנו.</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="slide s-hand bare" data-title="ועכשיו" data-time="10:19">
+  <template class="spk"><p>"שלוש השאלות האלה הן שלושה שערים. <b>ועכשיו, ממריאים.</b>"</p><p>הלחיצה הבאה פותחת את הרצאת הטיסה.</p></template>
+  <img class="cover-img" src="assets/img/handoff.webp?v=2" alt="דמות המעבדה מעבירה לדניאל בוארון את הבמה">
+  <div class="content">
+    <div class="txt">
+      <span class="kicker in">NEXT ON STAGE</span>
+      <h2 class="h-xl in d1">ועכשיו,<br><span class="hl">ממריאים.</span></h2>
+      <div class="speaker in d3"><div><b>שלושה שערים</b><span>דניאל בוארון · מייסד DESIGN AI</span></div><div class="go">THREE GATES →</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Slides cut on 29.11.2026 (opening/DESIGN.md). Kept here, out of the deck, so they are easy to bring back. -->
+<template id="cut-slides">
+<!-- Cut on 14.12.2026 at Daniel's word: "כל תיקון הופך לחוק" (was opening slide 14). Its example moved into the notes of slide 13. -->
+<section class="slide s-rules" data-title="כל תיקון הופך לחוק" data-time="8:05">
+  <template class="spk"><p>"כל תיקון שאנחנו נותנים לסוכן יכול להיכנס אצלו כחוק. <b>ואנחנו מחליטים אם.</b>"</p><p>"הערה שכל מעצב כתב פעם: למה כפתור חדש? יש לנו כבר כפתור. כותבים אותה פעם אחת, מאשרים, ומאז זה חוק: קודם מחפשים רכיב קיים."</p><p class="todo-n">הדוגמה על השקף היא המחשה, לא מהרשימה של Shobby. לא לומר שיוסי כתב אותה.</p></template>
+  <div class="content">
+    <div class="head">
+      <span class="kicker in">EVERY CORRECTION · EXAMPLE</span>
+      <h2 class="h-m in d1" style="margin-top:26px">כל תיקון יכול להפוך לחוק. <span class="hl">אנחנו מחליטים.</span></h2>
+    </div>
+    <div class="flow">
+      <div class="lb in d2" style="grid-column:1">תיקון</div>
+      <div class="lb in d4" style="grid-column:3">החלטה</div>
+      <div class="lb in d6" style="grid-column:5">חוק</div>
+      <div class="card in d2" style="grid-row:2;grid-column:1">
+        <div class="cap">הערה ב־<span class="en">review</span></div>
+        <div class="q">למה כפתור חדש?</div><div class="q2">יש לנו כבר כפתור.</div>
+      </div>
+      <div class="ar in d3" style="grid-row:2;grid-column:2">←</div>
+      <div class="stamp in d4" style="grid-row:2;grid-column:3"><svg viewBox="0 0 24 24" fill="none" stroke="#0b0b0e" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><b>מאשרים</b></div>
+      <div class="ar in d5" style="grid-row:2;grid-column:4">←</div>
+      <div class="file in d6" style="grid-row:2;grid-column:5">
+        <div class="bar">החוקים של הסוכן</div>
+        <ul><li>כל מסך מגיע גם עם מצב ריק.</li><li>ריווחים רק מהסקייל.</li><li class="new"><i>חדש</i><span>קודם מחפשים רכיב קיים. רק אז בונים.</span></li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide s-time" data-title="ציר זמן">
+  <div class="content">
+    <div class="head">
+      <span class="kicker in">2026 · H2 CHANGELOG</span>
+      <h2 class="h-m in d1" style="margin-top:26px">שישה חודשים. מצ׳אט <span class="hl">לעמית לעבודה.</span></h2>
+    </div>
+    <div class="track">
+      <div class="month in d2"><div class="m">JUN</div><i class="dot"></i>
+        <div class="ev"><div class="co"><img src="assets/logos/figma-color.svg" alt=""></div><h4>Figma Config</h4><span class="tag design">DESIGN</span></div>
+        <div class="ev"><div class="co"><img src="assets/logos/gemini-color.svg" alt=""></div><h4>Gemini Spark</h4><span class="tag agent">AGENTS</span></div>
+      </div>
+      <div class="month in d3"><div class="m">JUL</div><i class="dot"></i>
+        <div class="ev"><div class="co"><img src="assets/logos/claude-color.svg" alt=""><img src="assets/logos/openai.svg" alt=""></div><h4>Claude Opus 5<br>GPT‑5.6</h4><span class="tag model">MODELS</span></div>
+        <div class="ev"><div class="co"><img src="assets/logos/kimi-color.svg" alt=""></div><h4>Kimi K3</h4><span class="tag model">OPEN</span></div>
+      </div>
+      <div class="month hot in d4"><div class="m">AUG</div><i class="dot"></i>
+        <div class="ev"><div class="co"><img src="assets/logos/grokbot.svg" alt=""></div><h4>Grok Bot</h4><span class="tag agent">AGENTS</span></div>
+      </div>
+      <div class="month hot in d5"><div class="m">SEP</div><i class="dot"></i>
+        <div class="ev"><div class="co"><img src="assets/logos/meta-color.svg" alt=""></div><h4>Meta Muse</h4><span class="tag agent">AGENTS</span></div>
+        <div class="ev"><div class="co"><img src="assets/logos/openai.svg" alt=""></div><h4>OpenAI dots</h4><span class="tag agent">AGENTS</span></div>
+      </div>
+      <div class="month hot in d6"><div class="m">OCT</div><i class="dot"></i>
+        <div class="ev"><div class="co"><img src="assets/logos/claude-color.svg" alt=""></div><h4>Claude Duet</h4><span class="tag agent">AGENTS</span></div>
+        <div class="ev"><div class="co"><img src="assets/logos/gemini-color.svg" alt=""></div><h4>Gemini agent</h4><span class="tag agent">AGENTS</span></div>
+      </div>
+      <div class="month in d7"><div class="m">NOV</div><i class="dot"></i>
+        <div class="ev"><div class="co"><img src="assets/logos/claude-color.svg" alt=""></div><h4>Claude Fable 5.2</h4><span class="tag model">MODELS</span></div>
+        <div class="ev"><div class="co"><img src="assets/logos/copilot-color.svg" alt=""></div><h4>Copilot Autopilot</h4><span class="tag agent">EARLY ACCESS</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide s-made" data-title="ממה הוא בנוי">
+  <div class="content">
+    <div class="head">
+      <span class="kicker in">WHAT SHOBBY IS MADE OF</span>
+      <h2 class="h-m in d1" style="margin-top:26px">טעם, ידיים, מוח, <span class="hl">חוקים ושגרה אחת.</span></h2>
+    </div>
+    <div class="tbl">
+      <div class="tr in d2"><div class="ix">01</div><h4>תפקיד</h4><p><b><span class="en">Senior Product Designer</span>.</b> מדווח ליוסי, ועונה לו בעברית.</p></div>
+      <div class="tr in d2"><div class="ix">02</div><h4>גבולות</h4><p>את <b><span class="en">Vision DS</span></b> הוא קורא בלבד. יש לו מחשב משלו, נפרד מזה של יוסי.</p></div>
+      <div class="tr in d3"><div class="ix">03</div><h4>טעם</h4><p><b>26 חשבונות <span class="en">X</span> שיוסי שומר</b>, ועוד <span class="en">Mobbin</span>, <span class="en">Marked</span>, <span class="en">Affect UI</span> ו־<span class="en">UI Weekly picks</span>.</p></div>
+      <div class="tr in d3"><div class="ix">04</div><h4>ידיים</h4><p><b>רק הכלים שהתפקיד צריך:</b> <span class="en">Figma, Linear, Slack, Gmail, Google Calendar, GitHub</span>.</p></div>
+      <div class="tr in d4"><div class="ix">05</div><h4>מוח</h4><p><b>חמישה <span class="en">skills</span> שיוסי כתב:</b> <span class="chip">spring-designer</span><span class="chip">spring-ui-taste</span><span class="chip">spring-ui-design</span><span class="chip">spring-motion</span><span class="chip">spring</span></p></div>
+      <div class="tr in d4"><div class="ix">06</div><h4>חוקים</h4><p><b>כל חוק נולד מהערה של יוסי.</b> למשל: בלי צלליות, רק גבולות.</p></div>
+      <div class="tr hot in d5"><div class="ix">07</div><h4>שגרה</h4><p><b>בריף, כיוונים, יוסי בוחר, חוק חדש. ושוב.</b></p></div>
+    </div>
+  </div>
+  <div class="chrome-src">המצגת של <bdi>Shobby</bdi>, <bdi>Yossi Guetta · Spring</bdi></div>
+</section>
+
+<section class="slide s-section s-lab bare" data-title="חצי שנה במעבדה">
+  <video class="cover-img lab" src="assets/video/globe.mp4" poster="assets/img/globe.webp" muted playsinline preload="auto"></video>
+  <div class="content">
+    <div class="txt">
+      <div class="label lime in">LOG · JUN → NOV 2026</div>
+      <h2 class="h-xl in d1">חצי שנה<br>במעבדה.</h2>
+      <p class="lead in d2">מה קרה מאז הקיץ, בשתי דקות.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide s-nums" data-title="במספרים">
+  <div class="content">
+    <div class="head">
+      <span class="kicker in">BY THE NUMBERS · 2026</span>
+      <h2 class="h-m in d1" style="margin-top:26px">מה זה עושה למעצבים.</h2>
+    </div>
+    <div class="grid">
+      <div class="stat in d2">
+        <div class="beaker"><div class="rim"></div><div class="tube"><div class="fill" style="--v:91%"><i class="bb" style="left:22%;animation-delay:0s"></i><i class="bb" style="left:55%;animation-delay:0.9s"></i><i class="bb" style="left:38%;animation-delay:1.7s"></i><i class="bb" style="left:70%;animation-delay:2.4s"></i></div><span class="mk" style="bottom:54%"><em class="mono">2025 · 54%</em></span></div></div>
+        <div class="big">91<small>%</small></div>
+        <p>עובדים עם <b>AI כל שבוע</b></p>
+      </div>
+      <div class="stat in d3">
+        <div class="kit"><img src="assets/logos/claude-color.svg" alt=""><img src="assets/logos/openai.svg" alt=""><img src="assets/logos/figma-color.svg" alt=""><img src="assets/logos/midjourney.svg" alt=""><img src="assets/logos/cursor.svg" alt=""><img src="assets/logos/gemini-color.svg" alt=""><img src="assets/logos/runway.svg" alt=""></div>
+        <div class="big">7</div>
+        <p>כלי <span class="en">AI</span> <b>לכל מעצב</b></p>
+      </div>
+      <div class="stat in d4">
+        <div class="beaker"><div class="rim"></div><div class="tube"><div class="fill" style="--v:50%"><i class="bb" style="left:22%;animation-delay:0s"></i><i class="bb" style="left:55%;animation-delay:0.9s"></i><i class="bb" style="left:38%;animation-delay:1.7s"></i><i class="bb" style="left:70%;animation-delay:2.4s"></i></div></div></div>
+        <div class="big">50<small>%</small></div>
+        <p><b>העלו קוד לפרודקשן</b></p>
+      </div>
+      <div class="stat in d5">
+        <div class="beaker"><div class="rim"></div><div class="tube"><div class="fill" style="--v:81%"><i class="bb" style="left:22%;animation-delay:0s"></i><i class="bb" style="left:55%;animation-delay:0.9s"></i><i class="bb" style="left:38%;animation-delay:1.7s"></i><i class="bb" style="left:70%;animation-delay:2.4s"></i></div></div></div>
+        <div class="big">6+<small>h</small></div>
+        <p>שעות <b>נחסכות בשבוע</b></p>
+      </div>
+    </div>
+  </div>
+  <div class="chrome-src">AI in Design Report 2026 (Designer Fund · Foundation Capital, 906 מעצבים) · Adobe Creative Pro Survey, מרץ 2026</div>
+</section>
+
+<section class="slide s-section" data-title="מה זה סוכן">
+  <div class="content">
+    <img class="fig smile" src="assets/img/presenter2.webp" alt="">
+    <div class="txt">
+      <div class="label in">AGENTS · 101</div>
+      <h2 class="h-xl in d1">רגע,<br>מה זה בכלל<br>סוכן?</h2>
+      <p class="lead in d2">ספוילר: הרבה יותר פשוט ממה שנראה בטוויטר.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide s-anat" data-title="האנטומיה של סוכן">
+  <div class="content">
+    <div class="head">
+      <span class="kicker in">ANATOMY OF AN AGENT</span>
+      <h2 class="h-m in d1" style="margin-top:26px">ארבעה חלקים. זה הכול.</h2>
+    </div>
+    <div class="eq">
+      <div class="term in d2"><div class="ix">01 · BRAIN</div><div class="ico"><img src="assets/logos/claude-color.svg" alt=""><img src="assets/logos/openai.svg" alt=""><img src="assets/logos/gemini-color.svg" alt=""></div><h3>מודל</h3><div class="what">המוח</div></div>
+      <div class="op in d2">+</div>
+      <div class="term in d3"><div class="ix">02 · HANDS</div><div class="ico"><img src="assets/logos/figma-color.svg" alt=""><img src="assets/logos/googlechrome.svg" alt=""><img src="assets/logos/mcp.svg" alt=""></div><h3>כלים</h3><div class="what">הידיים</div></div>
+      <div class="op in d3">+</div>
+      <div class="term in d4"><div class="ix">03 · BOOK</div><div class="ico"><span class="file mono">SKILL.md</span></div><h3>הוראות</h3><div class="what">ספר העבודה</div></div>
+      <div class="op in d4">+</div>
+      <div class="term in d5"><div class="ix">04 · LOOP</div><div class="ico"><svg class="cyc" viewBox="0 0 64 64" fill="none" stroke="#101012" stroke-width="5" stroke-linecap="round"><path d="M52 32a20 20 0 1 1-6-14.1"/><path d="M47 6v12H35"/></svg></div><h3>לולאה</h3><div class="what">עושה ובודק</div></div>
+      <div class="op in d6">=</div>
+      <div class="term res in d6"><img class="btl" src="assets/img/shelf-agents.webp?v=2" alt=""><div class="ix">RESULT</div><h3>סוכן.</h3><p style="color:var(--ink)">עמית שמקבל משימה.</p></div>
+    </div>
+    <p class="foot in d7">את המודל ואת הכלים כבר יש לכם. <b>מה שמבדיל ביניכם הוא ספר ההוראות.</b></p>
+  </div>
+</section>
+
+<section class="slide s-file" data-title="קובץ Skill">
+  <div class="content">
+    <div class="txt">
+      <span class="kicker in">HOW SIMPLE IS IT?</span>
+      <h2 class="h-l in d1" style="margin-top:30px">ככה נראה<br>"לבנות סוכן".</h2>
+      <p class="lead in d2">קובץ טקסט אחד. <b>בלי קוד.</b></p>
+    </div>
+    <div class="win in d3">
+      <div class="bar"><i></i><i></i><i></i><span>.claude/skills/design-qa/SKILL.md</span></div>
+<pre><span class="k">---</span>
+<span class="c">name:</span> <span class="y">design-qa</span>
+<span class="c">description:</span> <span class="he" style="display:inline">בודק כל מסך מול מערכת העיצוב</span>
+<span class="k">---</span>
+<span class="he"><b>1.</b>פותח את המסך בדפדפן, בדסקטופ ובמובייל.</span><span class="he"><b>2.</b>משווה צבעים, ריווחים וטיפוגרפיה ל־tokens שלנו.</span><span class="he"><b>3.</b>מתקן כל מה שלא תואם, בלי לגעת בלוגיקה.</span><span class="he"><b>4.</b>שולח לי שלוש שורות: מה מצא, מה תיקן, מה פתוח.</span></pre>
+    </div>
+  <div class="works in d4"><div class="ct">אותו קובץ עובד ב־</div><div class="row"><span class="lg"><img src="assets/logos/claudecode-color.svg" alt="">Claude Code</span><span class="lg"><img src="assets/logos/codex-color.svg" alt="">Codex</span><span class="lg"><img src="assets/logos/cursor.svg" alt="">Cursor</span><span class="lg"><img src="assets/logos/geminicli-color.svg" alt="">Gemini CLI</span><span class="lg"><img src="assets/logos/githubcopilot.svg" alt="">Copilot</span></div></div>
+  </div>
+</section>
+
+<section class="slide s-types" data-title="סוגי סוכנים">
+  <div class="content">
+    <div class="head">
+      <span class="kicker in">FIVE KINDS OF AGENTS</span>
+      <h2 class="h-m in d1" style="margin-top:26px">חמישה סוגים. <span class="hl">כמה אתם צריכים להיות שם?</span></h2>
+    </div>
+    <div class="crew"><div class="cr"><img src="assets/img/crew/c1.webp" alt=""></div><div class="cr"><img src="assets/img/crew/c2.webp" alt=""></div><div class="cr"><img src="assets/img/crew/c3.webp" alt=""></div><div class="cr"><img src="assets/img/crew/c4.webp" alt=""></div><div class="cr"><img src="assets/img/crew/c5.webp" alt=""></div></div>
+    <div class="rail in d2"></div>
+    <div class="stops"><div class="stop in d3"><div class="pin">1</div><h4>עוזר שיחה</h4><div class="tools"><img src="assets/logos/openai.svg" alt="ChatGPT" title="ChatGPT"><img src="assets/logos/claude-color.svg" alt="Claude" title="Claude"><img src="assets/logos/gemini-color.svg" alt="Gemini" title="Gemini"></div><div class="you">אתם: כותבים כל פרומפט</div></div><div class="stop in d4"><div class="pin">2</div><h4>סוכן קוד</h4><div class="tools"><img src="assets/logos/claudecode-color.svg" alt="Claude Code" title="Claude Code"><img src="assets/logos/codex-color.svg" alt="Codex" title="Codex"><img src="assets/logos/cursor.svg" alt="Cursor" title="Cursor"></div><div class="you">אתם: מאשרים תוכנית</div></div><div class="stop in d5"><div class="pin">3</div><h4>סוכן דפדפן</h4><div class="tools"><img src="assets/logos/claude-color.svg" alt="Claude in Chrome" title="Claude in Chrome"><img src="assets/logos/openai.svg" alt="ChatGPT Agent" title="ChatGPT Agent"><img src="assets/logos/perplexity-color.svg" alt="Comet" title="Comet"></div><div class="you">אתם: מגדירים יעד</div></div><div class="stop in d6"><div class="pin">4</div><h4>סוכן תהליך</h4><div class="tools"><img src="assets/logos/make-color.svg" alt="Make" title="Make"><img src="assets/logos/n8n-color.svg" alt="n8n" title="n8n"><img src="assets/logos/figma-color.svg" alt="Figma Weave" title="Figma Weave"></div><div class="you">אתם: בונים פעם אחת</div></div><div class="stop in d7"><div class="pin">5</div><h4>סוכן אישי</h4><div class="tools"><img src="assets/logos/grokbot.svg" alt="Grok Bot" title="Grok Bot"><img src="assets/logos/openai.svg" alt="dots" title="dots"><img src="assets/logos/claude-color.svg" alt="Duet" title="Duet"><img src="assets/logos/gemini-color.svg" alt="Spark" title="Spark"></div><div class="you">אתם: מחליטים</div></div></div>
+    <p class="note in d8">על סוכן מספר 5 <b>דניאל ייקח אתכם לטיסה</b> עוד כמה דקות.</p>
+  </div>
+</section>
+
+<section class="slide s-fomo" data-title="FOMO">
+  <div class="content">
+    <div class="cloud" id="cloud"></div>
+    <div class="center">
+      <div class="box in d2">
+        <span class="kicker">AI-TOOLS/ · 45 NEW THIS MONTH</span>
+        <h2 class="h-l" style="margin-top:26px">45 כלים חדשים.<br>רק החודש.</h2>
+        <p class="lead">ואף אחד מכם לא צריך את כולם. <b>מותר לנשום.</b></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide s-agenda" data-title="התוכנית · בוקר">
+  <div class="content">
+    <div class="head">
+      <h2 class="h-m in">התוכנית להיום</h2>
+      <span class="part in d1">PART 1 / 2 · MORNING</span>
+    </div>
+    <div class="list">
+      <div class="ag brk in d1"><div class="t">08:00</div><h4>התכנסות, רישום וכיבוד קל</h4></div>
+      <div class="ag me in d2"><div class="t">09:30</div><img src="assets/sp/daniel.webp" alt=""><div><h4>פתיחת הכנס, ואז: שלושה שערים</h4><div class="who"><b>דניאל בוארון</b></div></div></div>
+      <div class="ag in d3"><div class="t">09:55</div><img src="assets/sp/hani.webp" alt=""><div><h4>"זה לא עובד." מה קורה כשממשיכים בכל זאת לעבוד עם סוכנים בתהליך עיצוב</h4><div class="who"><b>חני בוסקילה</b></div></div></div>
+      <div class="ag in d4"><div class="t">10:20</div><img src="assets/sp/tal.webp" alt=""><div><h4>כשהרגש הכי עמוק הופך לסוכן AI</h4><div class="who"><b>טל זגורי</b></div></div></div>
+      <div class="ag in d5"><div class="t">10:45</div><img src="assets/sp/shani.webp" alt=""><div><h4 class="en" style="text-align:right">ATTENTION HAS A PHYSICS · The hidden code behind ideas that move people</h4><div class="who"><b>שני חדד</b></div></div></div>
+      <div class="ag in d6"><div class="t">11:10</div><img src="assets/sp/adam-levi.webp" alt=""><div><h4>אופן ספייס: סטוריטלינג בעידן ה־AI</h4><div class="who"><b>אדם לוי</b></div></div></div>
+      <div class="ag brk in d7"><div class="t">11:35</div><h4>הפסקת קפה ונשנושים</h4></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide s-agenda" data-title="התוכנית · צהריים">
+  <div class="content">
+    <div class="head">
+      <h2 class="h-m in">התוכנית להיום</h2>
+      <span class="part in d1">PART 2 / 2 · AFTERNOON</span>
+    </div>
+    <div class="list">
+      <div class="ag in d1"><div class="t">12:00</div><img src="assets/sp/florentin.webp" alt=""><div><h4 class="en" style="text-align:right">I SEE AI PEOPLE</h4><div class="who"><b>טל פלורנטין</b></div></div></div>
+      <div class="ag in d2"><div class="t">12:25</div><img src="assets/sp/ron.webp" alt=""><div><h4>איך מותגים גדולים יוצרים עם <span class="en">Figma Weave</span></h4><div class="who"><b>רון ברנוב</b></div></div></div>
+      <div class="ag in d3"><div class="t">12:50</div><img src="assets/sp/tom.webp" alt=""><div><h4>בריף ופידבק: איך לנהל עובדים לא אנושיים</h4><div class="who"><b>תום אבן</b></div></div></div>
+      <div class="ag brk in d4"><div class="t">13:15</div><h4>הפסקת צהריים, כולל כיבוד מפנק</h4></div>
+      <div class="ag in d5"><div class="t">14:15</div><img src="assets/sp/elhanan.webp" alt=""><div><h4>הקוד האנושי: איך גורמים ל־AI לדבר בעברית</h4><div class="who"><b>אלחנן פורטן</b></div></div></div>
+      <div class="ag in d6"><div class="t">14:40</div><img src="assets/sp/keren.webp" alt=""><div><h4 class="en" style="text-align:right">Dispelling the AI Builders Role: What Is Really Happening</h4><div class="who"><b>קרן קושמן</b></div></div></div>
+      <div class="ag in d7"><div class="t">15:05</div><img src="assets/sp/zhana.webp" alt=""><div><h4 class="en" style="text-align:right">The End of the Handoff. When the codebase becomes your design tool</h4><div class="who"><b>ז׳אנה פק</b></div></div></div>
+    </div>
+  </div>
+</section>
+
+</template>
+
+</div></div>
+
+<div class="hud"><button id="next" aria-label="הבא">‹</button><button id="fs" aria-label="מסך מלא">⤢</button><button id="prev" aria-label="הקודם">›</button></div>
+<div class="progress"><i id="bar"></i></div>
+
+<script>
+(function(){
+  const stage=document.getElementById('stage');
+  const slides=[...document.querySelectorAll('.slide')];
+  const total=slides.length;
+
+  // chrome on each slide
+  slides.forEach((s,i)=>{
+    const c=document.createElement('div');c.className='chrome';
+    const src=s.querySelector('.chrome-src');
+    c.innerHTML='<img class="logo" src="assets/img/logo.svg" alt="DESIGN AI">'+
+      '<div class="meta"><b>MODEL 8.0</b> · 16.12.26 · HABIMA</div>'+
+      '<div class="num">'+String(i+1).padStart(2,'0')+' / '+String(total).padStart(2,'0')+'</div>'+
+      (src?'<div class="src">מקורות: '+src.innerHTML+'</div>':'');
+    if(src) src.remove();
+    s.appendChild(c);
+  });
+
+  // fomo cloud
+  const tools=[['Midjourney', 'midjourney'], ['Figma AI', 'figma-color'], ['Claude', 'claude-color'], ['Cursor', 'cursor'], ['Runway', 'runway'], ['Perplexity', 'perplexity-color'], ['v0', 'v0'], ['Lovable', 'lovable-color'], ['NotebookLM', 'notebooklm'], ['ComfyUI', 'comfyui-color'], ['Sora', 'sora-color'], ['Nano Banana', 'nanobanana-color'], ['ChatGPT', 'openai'], ['Firefly', 'adobefirefly-color'], ['Krea', 'krea'], ['FLUX', 'flux'], ['Replit', 'replit-color'], ['Framer AI', 'framer'], ['Claude Code', 'claudecode-color'], ['Gemini', 'gemini-color'], ['Suno', 'suno'], ['Codex', 'codex-color'], ['Freepik', 'freepik'], ['Recraft', 'recraft'], ['Copilot', 'copilot-color'], ['Ideogram', 'ideogram'], ['Luma', 'luma-color'], ['Pika', 'pika'], ['Kling', 'kling-color'], ['Notion AI', 'notion'], ['ElevenLabs', 'elevenlabs'], ['MiniMax', 'minimax-color'], ['Grok Bot', 'grokbot'], ['Meta AI', 'metaai-color'], ['Kimi K3', 'kimi-color'], ['Hailuo', 'hailuo-color'], ['DeepSeek', 'deepseek-color'], ['Qwen', 'qwen-color'], ['Mistral', 'mistral-color'], ['Manus', 'manus'], ['Windsurf', 'windsurf'], ['n8n', 'n8n-color'], ['Make', 'make-color'], ['Webflow AI', 'webflow'], ['Gemini CLI', 'geminicli-color']];
+  const cloud=document.getElementById('cloud');
+  let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646};
+  const boxes=[];
+  const hit=(a)=>a.x<380&&a.y>300&&false;
+  if(cloud) tools.forEach(t=>{
+    const el=document.createElement('span');el.innerHTML='<img src="assets/logos/'+t[1]+'.svg" alt="">'+t[0];t=t[0];
+    let x,y,size,w,h,ok,tries=0;
+    do{size=22+Math.round(rnd()*40);w=t.length*size*.56+size*1.25;h=size*1.3;x=rnd()*(1800-w)+60;y=rnd()*840+120;
+      const inCenter=x+w>430&&x<1490&&y+h>290&&y<810;
+      ok=!inCenter&&!boxes.some(b=>x<b.x+b.w+18&&x+w+18>b.x&&y<b.y+b.h+6&&y+h+6>b.y);tries++}
+    while(!ok&&tries<400);
+    if(!ok)return; boxes.push({x,y,w,h});
+    el.style.cssText='left:'+x+'px;top:'+y+'px;font-size:'+size+'px;opacity:'+(.35+rnd()*.5).toFixed(2)+';transform:rotate('+((rnd()-.5)*10).toFixed(1)+'deg)';
+    if(rnd()>.8){el.classList.add('on')}
+    cloud.appendChild(el);
+  });
+
+  // scaling
+  function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform='scale('+s+')'}
+  addEventListener('resize',fit);fit();
+
+  // nav
+  let cur=0;
+  let first=true;
+  function go(n){
+    // one click past the last slide hands over to the flight talk (same server, same clicker)
+    if(n===total&&cur===total-1&&!first){location.href='../index.html#1';return}
+    n=Math.max(0,Math.min(total-1,n));
+    const from=cur,prevEl=slides[cur];
+    if(n===cur&&!first)return;
+    slides[cur].classList.remove('active');cur=n;slides[cur].classList.add('active');
+    {const ns=+(slides[cur].dataset.steps||0);if(ns)setStep(slides[cur],(!first&&n<from)?ns:0,0)}
+    dispatchEvent(new CustomEvent('deck:go',{detail:{from:first?n:from,to:n,el:slides[n],prevEl:first?null:prevEl}}));first=false;
+    history.replaceState(null,'','#'+(cur+1));
+    document.getElementById('bar').style.width=((cur+1)/total*100)+'%';
+    ppost();
+  }
+  // presenter view: the same protocol as the flight deck (presenter.html listens on the 'three-gates' channel)
+  var pres=null, chan=null, lastNav=null;
+  try{chan=new BroadcastChannel('three-gates-2')}catch(e){}   // 6.12: new channel name, older copies cannot hear the presenter view
+  // 6.12: ONE deck leads (same protocol as the flight deck, see the note there). Only the lead deck obeys the presenter view and reports to it,
+  // so a second copy left open in another tab no longer moves along with the show.
+  var LEAD_KEY='three-gates-lead', myId=Math.random().toString(36).slice(2)+Date.now().toString(36), lead=null, pend=0, onStage=window.parent!==window;
+  try{lead=localStorage.getItem(LEAD_KEY)}catch(e){}
+  function isLead(){return lead===myId&&!pend}
+  function claim(){
+    if(lead===myId)return; lead=myId;
+    try{localStorage.setItem(LEAD_KEY,myId)}catch(e){}
+    if(chan)chan.postMessage({type:'deck-lead',id:myId,stage:onStage,hidden:document.hidden});
+    if(onStage){ppost();return}
+    pend=setTimeout(()=>{pend=0;if(lead===myId)ppost()},200);
+  }
+  function onLead(d){
+    if(!d||d.type!=='deck-lead'||d.id===myId)return;
+    if(onStage&&lead===myId&&(!d.stage||(d.hidden&&!document.hidden))){try{localStorage.setItem(LEAD_KEY,myId)}catch(e){} chan.postMessage({type:'deck-lead',id:myId,stage:true,hidden:document.hidden});return}
+    lead=d.id; if(pend){clearTimeout(pend);pend=0}
+  }
+  function pstate(){
+    const sl=slides[cur],nx=slides[cur+1],k=+(sl.dataset.step||0),n=+(sl.dataset.steps||0),t=sl.querySelector('template.spk');
+    let notes='';
+    if(t){const d=document.createElement('div');d.innerHTML=t.innerHTML;d.querySelectorAll('[data-s]').forEach(x=>{if(+x.dataset.s===k)x.classList.add('cur')});notes=d.innerHTML}
+    return {type:'deck-state',deck:'opening',deckLen:629,index:cur,total:total,step:k,steps:n,title:sl.dataset.title,at:sl.dataset.time||'',act:'פתיחה',notes:notes,next:nx?nx.dataset.title:'הרצאת הטיסה · שלושה שערים',nextAt:nx?(nx.dataset.time||''):''};
+  }
+  function ppost(){const st=pstate();if(onStage){try{window.parent.postMessage(st,'*')}catch(e){}} if(!isLead())return;try{if(pres&&!pres.closed)pres.postMessage(st,'*')}catch(e){} if(chan)chan.postMessage(st)}
+  function openPres(){pres=window.open('../presenter.html?stage=1','three-gates-presenter','width=1100,height=760')}   // 14.12: straight in the big stage layout (see the flight deck)
+  function onNav(d,src){
+    if(!d||d.type!=='deck-nav')return;
+    if(d.id&&d.id===lastNav)return;
+    const fromStage=!!src&&src!==window&&src===window.parent;
+    if(!fromStage&&!isLead())return;   // another deck leads the show
+    if(fromStage)claim();
+    lastNav=d.id;
+    if(!pres&&src)pres=src;
+    if(d.dir==='next')fwd();else if(d.dir==='prev')back();else ppost();
+  }
+  addEventListener('message',e=>onNav(e.data,e.source));
+  if(chan)chan.onmessage=e=>{onLead(e.data);onNav(e.data,null)};
+
+  // click-by-click steps inside one slide: <section data-steps="N">; elements with data-at="k" get .on from step k;
+  // the slide also receives a 'deck:step' event {step, dir} (dir 1 = forward click, -1 = back, 0 = entering)
+  function setStep(el,k,dir){el.dataset.step=k;el.querySelectorAll('[data-at]').forEach(x=>x.classList.toggle('on',+x.dataset.at<=k));el.dispatchEvent(new CustomEvent('deck:step',{detail:{step:k,dir}}));if(dir!==0)ppost()}
+  function fwd(){const sl=slides[cur],n=+(sl.dataset.steps||0),k=+(sl.dataset.step||0);if(k<n){setStep(sl,k+1,1);return}go(cur+1)}
+  function back(){const sl=slides[cur],k=+(sl.dataset.step||0);if(k>0){setStep(sl,k-1,-1);return}go(cur-1)}
+  const start=parseInt(location.hash.slice(1),10);
+  go(isNaN(start)?0:start-1);
+  if(onStage||document.hasFocus())claim();
+  addEventListener('focus',claim);addEventListener('pointerdown',claim,true);addEventListener('keydown',claim,true);
+  addEventListener('keydown',e=>{
+    if(e.metaKey||e.ctrlKey||e.altKey)return;
+    if(e.key==='F5'){e.preventDefault();if(!e.repeat&&!document.fullscreenElement)toggleFs();return}
+    if(e.key==='Tab'){e.preventDefault();return}
+    if(['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();if(!e.repeat)fwd()}
+    else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(e.key)){e.preventDefault();if(!e.repeat)back()}
+    else if(e.key==='p'||e.key==='P')openPres();
+    else if(e.key==='Home')go(0);else if(e.key==='End')go(total-1);
+    else if(e.key==='f'||e.key==='F')toggleFs();
+  });
+  document.querySelector('.deck').addEventListener('click',e=>{ e.clientX<innerWidth/2?fwd():back() });
+  document.getElementById('next').onclick=e=>{e.stopPropagation();fwd()};
+  document.getElementById('prev').onclick=e=>{e.stopPropagation();back()};
+  function toggleFs(){if(window.parent!==window){window.parent.postMessage({type:'stage-fs'},'*');return}document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}
+  document.getElementById('fs').onclick=e=>{e.stopPropagation();toggleFs()};
+  addEventListener('hashchange',()=>{const n=parseInt(location.hash.slice(1),10);if(!isNaN(n)&&n-1!==cur)go(n-1)});
+})();
+</script>
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/motion.js"></script>
+<script>
+/* The "seven rules, seven messages" slide: each click types one message into the composer, sends it, and Shobby answers.
+   A camera zooms inside the app window so the room can read it: the composer while typing, the message once sent,
+   then Shobby's reply. After the last message it pulls back to show the whole conversation. */
+(function(){
+  const s=document.querySelector('.s-gbchat'); if(!s) return;
+  const cam=s.querySelector('.gb-cam');
+  const list=s.querySelector('.gb-list'), typed=s.querySelector('.gb-typed'), ph=s.querySelector('.gb-ph'), comp=s.querySelector('.gb-composer');
+  const intro=list.querySelector('.gb-intro'), pills=[...s.querySelectorAll('.rules7 .r')];
+  const AV=s.querySelector('.gb-pill .gb-av').innerHTML;
+  const M=[...s.querySelectorAll('.gb-msgs .m')].map(m=>({me:m.querySelector('.me').innerHTML, meText:m.querySelector('.me').textContent, bot:m.querySelector('.bot').innerHTML}));
+  let token=0;
+  const add=(cls,html)=>{const d=document.createElement('div');d.className=cls;d.innerHTML=html;list.appendChild(d);return d};
+  const me=(html,fresh)=>add('gb-me'+(fresh?' fresh':''),'<div class="gb-tx" dir="rtl">'+html+'</div>');
+  const bot=(html,fresh,cls)=>add('gb-bot'+(fresh?' fresh':'')+(cls?' '+cls:''),'<span class="gb-av">'+AV+'</span><div class="gb-bb"><b>Shobby</b><div class="gb-tx" dir="rtl">'+html+'</div></div>');
+
+  // camera: positions are measured in the window's own (unzoomed) pixels
+  const FW=900;
+  function rectOf(el){const c=cam.getBoundingClientRect(),k=c.width/cam.offsetWidth,r=el.getBoundingClientRect();return {x:(r.left-c.left)/k,y:(r.top-c.top)/k,w:r.width/k,h:r.height/k}}
+  function frame(x,y,w,h){
+    const W=cam.offsetWidth,H=cam.offsetHeight,z=Math.max(1,Math.min(W/w,H/h));
+    let tx=-x*z+(W-w*z)/2, ty=-y*z+(H-h*z)/2;
+    tx=Math.min(0,Math.max(W-W*z,tx)); ty=Math.min(0,Math.max(H-H*z,ty));
+    cam.style.transform='translate('+tx.toFixed(1)+'px,'+ty.toFixed(1)+'px) scale('+z.toFixed(3)+')';
+  }
+  const wide=()=>{cam.style.transform=''};
+  const snapWide=()=>{cam.style.transition='none';wide();void cam.offsetWidth;cam.style.transition=''};
+  const onComposer=()=>{const c=rectOf(comp);frame(c.x+c.w-FW,c.y+c.h-330,FW,345)};
+  const onSent=b=>{const r=rectOf(b),c=rectOf(comp),y=r.y-30;frame(c.x+c.w-FW,y,FW,(c.y+c.h+12)-y)};
+  const onReply=b=>{const r=rectOf(b);frame(r.x-26,r.y-50,FW,r.h+100)};
+
+  function render(k,animate){
+    const my=++token;
+    [...list.children].forEach(c=>{if(c!==intro)c.remove()});
+    intro.style.display=k>0?'none':'';
+    typed.textContent='';ph.style.display='';
+    pills.forEach((p,i)=>{p.classList.toggle('done',i<k);p.classList.toggle('cur',i===k-1)});
+    const full=animate?k-1:k;
+    for(let i=0;i<full;i++){me(M[i].me);bot(M[i].bot)}
+    if(!animate||k<1){snapWide();return}
+    const m=M[k-1], txt=m.meText.replace(/\s+/g,' ').trim(), dur=Math.min(2600,18*txt.length);
+    ph.style.display='none';
+    onComposer();
+    setTimeout(()=>{
+      if(my!==token) return;
+      const t0=performance.now();
+      (function tick(){
+        if(my!==token) return;
+        const n=Math.min(txt.length,Math.ceil((performance.now()-t0)/dur*txt.length));
+        typed.textContent=txt.slice(0,n);
+        if(n<txt.length){requestAnimationFrame(tick);return}
+        setTimeout(()=>{
+          if(my!==token) return;
+          typed.textContent='';ph.style.display='';
+          onSent(me(m.me,true));
+          const dots=bot('<i></i><i></i><i></i>',true,'typing');
+          setTimeout(()=>{
+            if(my!==token) return;
+            dots.remove();
+            onReply(bot(m.bot,true));
+            if(k===M.length) setTimeout(()=>{if(my===token) wide()},2600);
+          },1100);
+        },320);
+      })();
+    },600);
+  }
+  s.addEventListener('deck:step',e=>render(e.detail.step,e.detail.dir===1));
+})();
+</script>
+<script>
+/* The go-deep slide (12.12). Click 1: the tools come in and circle, as in last conference's slide. Click 2: the circle stops,
+   the other tools drift out, and my three line up in one row.
+   Everything is a function of three numbers (intro, focus, rot), so going back, or coming in from the next slide, lands on the right picture. */
+(function(){
+  const s=document.querySelector('.s-deep.orbit'); if(!s) return;
+  const orb=s.querySelector('.orb'), tiles=[...orb.querySelectorAll('.ot')], q=orb.querySelector('.oq'), labs=[...orb.querySelectorAll('.ol')];
+  const CX=1280, CY=664, R=304, N=tiles.length, GAP=368, ROW=622, BIG=2.65, HALF=56, SPIN=.17;
+  const slot={github:-1,grokbot:0,claudecode:1};
+  const still=matchMedia('(prefers-reduced-motion:reduce)').matches||/[?&]motion=off/.test(location.search);
+  const st={intro:0,focus:0,rot:0}; let raf=0,last=0;
+  const clamp=v=>Math.max(0,Math.min(1,v)), ease=v=>1-Math.pow(1-v,3);
+  function draw(){
+    const f=st.focus;
+    tiles.forEach((t,i)=>{
+      const k=t.dataset.k, e=ease(clamp(st.intro*1.6-i/N*.6)), a=st.rot+i/N*Math.PI*2-Math.PI/2, r=R*(.3+.7*e);
+      let x=CX+Math.cos(a)*r, y=CY+Math.sin(a)*r, z=.55+.45*e, o=e;
+      if(k in slot){x+=(CX+slot[k]*GAP-x)*f; y+=(ROW-y)*f; z+=(BIG-z)*f}
+      else{x=CX+Math.cos(a)*r*(1+.6*f); y=CY+Math.sin(a)*r*(1+.6*f); z*=1-.4*f; o=e*(1-f)}
+      t.style.transform='translate3d('+x.toFixed(1)+'px,'+y.toFixed(1)+'px,0)'; t.style.setProperty('--z',z.toFixed(3)); t.style.opacity=o.toFixed(3);
+      if(k==='grokbot') t.classList.toggle('lit',f>.55);
+    });
+    q.style.transform='translate3d('+CX+'px,'+CY+'px,0)'; q.style.opacity=(clamp(st.intro*2-1)*(1-clamp(f*2.5))).toFixed(3);
+    const lo=clamp(f*3-2).toFixed(3);
+    labs.forEach(l=>{l.style.transform='translate3d('+(CX+slot[l.dataset.k]*GAP)+'px,'+(ROW+BIG*HALF+36)+'px,0)'; l.style.opacity=lo});
+  }
+  function tick(now){
+    raf=0;
+    if(!s.classList.contains('active')&&!s.classList.contains('leaving')) return;
+    const dt=Math.min(.05,(now-(last||now))/1000); last=now;
+    if(!still) st.rot+=dt*SPIN*(1-st.focus);
+    draw();
+    if(st.intro>0&&st.focus<1||busy()) raf=requestAnimationFrame(tick);
+  }
+  const busy=()=>!!(window.gsap&&gsap.isTweening(st));
+  const run=()=>{if(!raf){last=0;raf=requestAnimationFrame(tick)}};
+  function to(k,animate){
+    const intro=k>=1?1:0, focus=k>=2?1:0;
+    if(window.gsap) gsap.killTweensOf(st);
+    if(!animate||still||!window.gsap){st.intro=intro;st.focus=focus;draw();run();return}
+    gsap.to(st,{intro:intro,duration:intro?1.5:.7,delay:intro&&st.intro<.05?.35:0,ease:intro?'none':'power2.in',onUpdate:run});   // the title clears the middle first
+    gsap.to(st,{focus:focus,duration:1.25,ease:'power3.inOut',onUpdate:run,onComplete:()=>{draw()}});
+    run();
+  }
+  s.addEventListener('deck:step',e=>to(e.detail.step,e.detail.dir!==0));
+  to(+(s.dataset.step||0),false);
+})();
+</script>
+<script>
+/* "what you get from us": the video holds at the end of each part; a click plays the next part */
+(function(){
+  const s=document.querySelector('.s-after'); if(!s) return;
+  const v=s.querySelector('video');
+  const START=[0,5.5,11.1], END=[5.45,11.05,18.9];
+  const still=matchMedia('(prefers-reduced-motion:reduce)').matches||/[?&]motion=off/.test(location.search);
+  let stopAt=null, raf=0;
+  function check(){ if(stopAt!==null && v.currentTime>=stopAt){ const t=stopAt; stopAt=null; v.pause(); v.currentTime=t; return true } return false }
+  function watch(){ cancelAnimationFrame(raf); (function tick(){ if(stopAt===null||check()) return; raf=requestAnimationFrame(tick) })() }
+  v.addEventListener('timeupdate',check);
+  function hold(k){ cancelAnimationFrame(raf); stopAt=null; v.pause(); try{v.currentTime=END[k]}catch(e){} }
+  function play(k){ try{v.currentTime=START[k]}catch(e){} stopAt=END[k]; const p=v.play(); if(p&&p.catch) p.catch(()=>hold(k)); watch() }
+  s.addEventListener('deck:step',e=>{ const k=e.detail.step, dir=e.detail.dir;
+    if(still){ hold(k); return }
+    if(dir===1) play(k);                 // a click forward plays the next part
+    else if(dir===-1) hold(k);           // a click back shows the end of the part before, held
+    else if(k===0) play(0);              // arriving from the cover plays the first part
+    else hold(k);                        // arriving back from the next slide shows the last frame, held
+  });
+  addEventListener('deck:go',e=>{ if(e.detail.prevEl===s && e.detail.el!==s){ cancelAnimationFrame(raf); stopAt=null; v.pause() } });
+})();
+</script>
+</body>
+</html>

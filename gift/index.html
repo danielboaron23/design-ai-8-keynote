@@ -1,0 +1,1337 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>שלושת השערים · המתנה מההרצאה</title>
+<meta name="description" content="כל מה שהיה על הבמה ב-Design AI 8.0, בקבצים שאפשר להעתיק מחר בבוקר: ה-Gate Card, ה-prompt, ה-Skill, הודעת ההעברה, מדריך לסוכן עיצוב ראשון וספריות UI.">
+<meta property="og:title" content="שלושת השערים של המעצב · המתנה מההרצאה">
+<meta property="og:description" content="ה-Gate Card, ה-prompt, ה-Skill, סוכן עיצוב ראשון וספריות UI. להעתיק ולהתחיל.">
+<meta property="og:image" content="img/gate.jpg">
+<meta name="theme-color" content="#050506">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23050506'/%3E%3Cpath d='M9 25V9h14v16' fill='none' stroke='%23D6F225' stroke-width='2.5'/%3E%3C/svg%3E">
+<link rel="preload" as="image" href="img/gate.jpg">
+<script>document.documentElement.className='js'+(matchMedia('(prefers-reduced-motion: reduce)').matches?' calm':' pin');</script>
+<style>
+@font-face{font-family:'ElmsSans';src:url('fonts/ElmsSans-VariableFont_wght.ttf') format('truetype');font-weight:100 900;font-display:swap}
+@font-face{font-family:'Heebo';src:url('fonts/Heebo-Light.ttf') format('truetype');font-weight:300;font-display:swap}
+@font-face{font-family:'Heebo';src:url('fonts/Heebo-Regular.ttf') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:'Heebo';src:url('fonts/Heebo-Medium.ttf') format('truetype');font-weight:500;font-display:swap}
+@font-face{font-family:'JetBrains Mono';src:url('fonts/JetBrainsMono-Regular.ttf') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:'Ploni';src:url('agent/fonts/ploni-bold-aaa.woff2') format('woff2');font-weight:700 900;font-display:swap}
+:root{
+  --ink:#050506; --surf:#0C0C0F; --surf2:#131317;
+  --paper:#F4F4F1; --dim:rgba(244,244,241,.74); --faint:rgba(244,244,241,.52); --line:rgba(244,244,241,.16);
+  --lime:#D6F225; --amber:#FFB43C; --pink:#FF2E93;
+  --sans:'ElmsSans','Heebo','Helvetica Neue',Arial,sans-serif;
+  --mono:'JetBrains Mono','Heebo',ui-monospace,Menlo,monospace;
+  --pad:20px; --max:1080px; --dock:62px;
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:68px}
+body{background:var(--ink);color:var(--paper);font:400 17px/1.65 var(--sans);overflow-x:hidden;-webkit-font-smoothing:antialiased;padding-bottom:calc(var(--dock) + env(safe-area-inset-bottom))}
+a{color:inherit}
+img{max-width:100%;height:auto;display:block}
+button{font:inherit;color:inherit;touch-action:manipulation}
+.wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+.ltr,.en{direction:ltr;unicode-bidi:isolate}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+:focus-visible{outline:2px solid var(--lime);outline-offset:3px;border-radius:6px}
+main{position:relative;z-index:1}
+
+/* sky: two star layers that drift at different speeds */
+.stars{position:fixed;inset:-30vh 0;z-index:0;pointer-events:none;will-change:transform}
+.stars.a{opacity:.8;background-image:
+  radial-gradient(1px 1px at 8% 12%,#fff 60%,transparent 61%),radial-gradient(1px 1px at 22% 41%,#fff 60%,transparent 61%),
+  radial-gradient(1.5px 1.5px at 37% 8%,#fff 60%,transparent 61%),radial-gradient(1px 1px at 51% 63%,#fff 60%,transparent 61%),
+  radial-gradient(1px 1px at 68% 27%,#fff 60%,transparent 61%),radial-gradient(1.5px 1.5px at 83% 54%,#fff 60%,transparent 61%),
+  radial-gradient(1px 1px at 93% 16%,#fff 60%,transparent 61%),radial-gradient(1px 1px at 14% 78%,#fff 60%,transparent 61%),
+  radial-gradient(1px 1px at 59% 88%,#fff 60%,transparent 61%),radial-gradient(1px 1px at 76% 74%,#fff 60%,transparent 61%)}
+.stars.b{opacity:.45;background-image:
+  radial-gradient(1px 1px at 4% 33%,#fff 60%,transparent 61%),radial-gradient(1px 1px at 17% 58%,#fff 60%,transparent 61%),
+  radial-gradient(1px 1px at 29% 22%,#fff 60%,transparent 61%),radial-gradient(1px 1px at 44% 79%,#fff 60%,transparent 61%),
+  radial-gradient(1px 1px at 62% 46%,#fff 60%,transparent 61%),radial-gradient(1px 1px at 71% 9%,#fff 60%,transparent 61%),
+  radial-gradient(1px 1px at 88% 36%,#fff 60%,transparent 61%),radial-gradient(1px 1px at 96% 69%,#fff 60%,transparent 61%),
+  radial-gradient(1px 1px at 33% 94%,#fff 60%,transparent 61%),radial-gradient(1px 1px at 81% 91%,#fff 60%,transparent 61%)}
+
+/* flight progress */
+.prog{position:fixed;top:0;inset-inline:0;height:2px;z-index:31;pointer-events:none}
+.prog i{position:absolute;inset:0;background:var(--lime);transform:scaleX(0);transform-origin:100% 50%}
+.prog svg{position:absolute;top:-6px;right:-2px;width:15px;height:15px;color:var(--lime);will-change:transform}
+
+/* top bar */
+.top{position:fixed;top:0;inset-inline:0;z-index:30;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+.top.solid{background:rgba(5,5,6,.84);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom-color:var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;height:56px}
+.top .mark{display:inline-flex;align-items:center;gap:.6em;min-height:44px;font:400 12.5px/1 var(--mono);letter-spacing:.14em;color:var(--dim);direction:ltr;white-space:nowrap;text-decoration:none}
+.top .mark b{color:var(--amber);font-weight:400}
+.top nav{display:none;gap:4px}
+.top nav a{text-decoration:none;font:400 14px/1 var(--sans);color:var(--dim);padding:10px 12px;border-radius:999px;border:1px solid transparent;transition:color .2s,border-color .2s}
+.top nav a:hover,.top nav a.on{color:var(--paper);border-color:var(--line)}
+.top nav a.on{color:var(--lime)}
+.top .pill{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:999px;background:var(--lime);color:var(--ink);font:500 14px/1 var(--sans);text-decoration:none}
+.top .pill b{font:400 12px/1 var(--mono)}
+
+/* hero */
+.hero{position:relative;height:100svh;min-height:580px;max-height:1000px;display:flex;align-items:flex-end;overflow:hidden;isolation:isolate}
+.hero-sky{position:absolute;inset:-4% 0 -4% 0;z-index:-2;background:url('img/gate.jpg') 74% 100%/auto 118% no-repeat;transform-origin:72% 78%;will-change:transform}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(5,5,6,.25) 0%,rgba(5,5,6,.05) 26%,rgba(5,5,6,.82) 66%,var(--ink) 100%)}
+.hero .wrap{padding-bottom:34px;will-change:transform,opacity}
+.kick{font:400 13px/1 var(--mono);letter-spacing:.12em;color:var(--lime);margin-bottom:16px;display:flex;align-items:center;gap:10px}
+.kick::before{content:"";width:26px;height:1px;background:var(--lime)}
+h1{font:300 clamp(46px,13vw,112px)/1 var(--sans);font-variation-settings:'wght' 230;letter-spacing:0}
+h1 em{font-style:normal;color:var(--lime);display:block}
+.lead{font:300 clamp(18px,4.5vw,25px)/1.45 var(--sans);color:var(--dim);margin-top:18px;max-width:28em}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 22px;border-radius:14px;border:1px solid var(--line);background:rgba(244,244,241,.05);color:var(--paper);font:500 17px/1 var(--sans);text-decoration:none;cursor:pointer;transition:border-color .2s,background .2s,transform .2s var(--ease)}
+.btn:hover{border-color:rgba(244,244,241,.5)}
+.btn:active{transform:scale(.97)}
+.btn.pri{background:var(--lime);border-color:var(--lime);color:var(--ink)}
+.btn.pri:hover{background:#E2FA4A}
+.btn b{font:400 13px/1 var(--mono);opacity:.7}
+.scrolly{display:flex;align-items:center;gap:10px;margin-top:30px;font:400 11.5px/1 var(--mono);letter-spacing:.16em;color:var(--faint);direction:ltr;justify-content:flex-end}
+.scrolly i{position:relative;width:1px;height:34px;background:var(--line);overflow:hidden}
+.scrolly i::after{content:"";position:absolute;inset:0;background:var(--lime);animation:drop 1.8s var(--ease) infinite}
+@keyframes drop{0%{transform:translateY(-100%)}60%,100%{transform:translateY(100%)}}
+
+/* numbers */
+.nums{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-top:6px}
+.nums div{background:var(--surf);padding:18px 16px}
+.nums b{display:block;font:300 clamp(34px,9vw,56px)/1 var(--sans);font-variation-settings:'wght' 230;font-variant-numeric:tabular-nums}
+.nums div:nth-child(4) b{color:var(--pink)}
+.nums div > span{display:block;margin-top:8px;font:400 14px/1.35 var(--sans);color:var(--dim)}
+.fine{font:400 13px/1.5 var(--sans);color:var(--faint);margin-top:12px}
+
+/* sections */
+section{padding:84px 0 0;scroll-margin-top:60px}
+.sec-k{font:400 12.5px/1 var(--mono);letter-spacing:.14em;color:var(--amber);direction:ltr;text-align:right}
+h2{font:300 clamp(36px,9vw,64px)/1.05 var(--sans);font-variation-settings:'wght' 230;margin-top:14px}
+h2 em{font-style:normal;color:var(--lime)}
+.sec-l{font:300 clamp(17px,4.2vw,21px)/1.5 var(--sans);color:var(--dim);margin-top:12px;max-width:32em}
+h3{font:500 20px/1.3 var(--sans)}
+
+/* reveal on scroll */
+.js .rv{opacity:0;transform:translate3d(0,26px,0);transition:opacity .7s var(--ease),transform .7s var(--ease);transition-delay:var(--d,0ms)}
+.js .rv.in{opacity:1;transform:none}
+
+/* ── the three gates: one pinned stage, three scenes ── */
+.gates{padding:0;margin-top:72px;position:relative}
+.gates-stage{position:relative}
+.g-img{display:none}
+.g-head{padding-top:12px}
+.g-dots{list-style:none;display:none}
+.g-panel{position:relative;margin-top:14px;border:1px solid var(--line);border-radius:16px;background:var(--surf);padding:18px}
+.g-num{font:300 64px/1.15 var(--sans);font-variation-settings:'wght' 230;color:var(--lime);direction:ltr;text-align:right}
+.g-tag{font:400 12.5px/1 var(--mono);letter-spacing:.1em;color:var(--amber);margin-top:10px}
+.g-q{font:300 clamp(34px,9.4vw,68px)/1.04 var(--sans);font-variation-settings:'wght' 230;margin-top:8px}
+.g-dl{margin-top:16px;display:grid;gap:0;border-top:1px solid var(--line)}
+.g-dl div{display:grid;grid-template-columns:92px 1fr;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.g-dl dt{font:400 12px/1.4 var(--mono);color:var(--amber)}
+.g-dl dd{font:500 16.5px/1.4 var(--sans)}
+.g-yes{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin-top:16px;padding:0 18px 0 16px;border-radius:999px;border:1px solid var(--line);color:var(--dim);font:500 15.5px/1 var(--sans);transition:background .35s var(--ease),color .35s,border-color .35s,transform .35s var(--ease)}
+.g-yes b{font:500 17px/1 var(--sans)}
+.g-yes i{width:9px;height:9px;border-radius:50%;background:var(--faint);transition:background .35s}
+.g-after{padding-top:26px}
+.g-after p{font:300 clamp(18px,4.4vw,22px)/1.5 var(--sans);color:var(--dim);max-width:30em}
+.g-after p b{color:var(--paper);font-weight:500}
+
+.pin .gates{height:380svh}
+.pin .gates-stage{position:sticky;top:0;height:100svh;overflow:hidden;isolation:isolate}
+.pin .g-img{display:block;position:absolute;inset:8% 0 auto 0;z-index:-2;width:100%;height:56%;object-fit:cover;object-position:50% 60%;opacity:0;will-change:transform,opacity;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 24%,#000 68%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 24%,#000 68%,transparent 100%)}
+.pin .gates-stage::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(5,5,6,0) 50%,rgba(5,5,6,.9) 66%,var(--ink) 100%)}
+.pin .gates-stage .wrap{position:relative;height:100%}
+.pin .g-head{position:absolute;top:72px;inset-inline:var(--pad);padding:0;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.pin .g-head .sec-k{color:var(--dim)}
+.pin .g-dots{display:flex;gap:6px;direction:ltr}
+.pin .g-dots li{font:400 12px/1 var(--mono);letter-spacing:.06em;color:var(--faint);padding:8px 10px;border-radius:999px;border:1px solid var(--line);transition:background .3s,color .3s,border-color .3s}
+.pin .g-dots li.on{background:var(--lime);border-color:var(--lime);color:var(--ink)}
+.pin .g-panel{position:absolute;inset:0 var(--pad) calc(var(--dock) + 26px + env(safe-area-inset-bottom)) var(--pad);display:flex;flex-direction:column;justify-content:flex-end;margin:0;border:0;background:none;padding:0;opacity:0;pointer-events:none;will-change:transform,opacity}
+.pin .g-panel.cur{pointer-events:auto}
+.pin .g-num{position:absolute;top:136px;left:0;font-size:clamp(84px,25vw,180px);line-height:.8;color:transparent;-webkit-text-stroke:1.5px var(--lime);opacity:.9;will-change:transform}
+.pin .g-panel.yes .g-yes{background:var(--lime);border-color:var(--lime);color:var(--ink);transform:scale(1.04)}
+.pin .g-panel.yes .g-yes i{background:var(--ink)}
+
+/* ── gifts ── */
+.gifts{display:grid;gap:12px;margin-top:28px}
+.gift{position:relative;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:18px;background:linear-gradient(180deg,var(--surf2),var(--surf));overflow:hidden;transition:border-color .25s,transform .35s var(--ease)}
+.gift:hover{border-color:rgba(244,244,241,.42)}
+.gift-bar{display:flex;align-items:center;gap:10px;min-height:42px;padding:0 14px;border-bottom:1px solid var(--line);direction:ltr}
+.gift-bar i{width:8px;height:8px;border-radius:50%;background:var(--faint);flex:none}
+.gift-bar i:first-child{background:var(--amber)}
+.gift-bar span{flex:1;min-width:0;font:400 12.5px/1 var(--mono);color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gift-bar em{font:400 12px/1 var(--mono);font-style:normal;color:var(--faint)}
+.gift-in{padding:16px 16px 0;flex:1}
+.gift h3{font:500 21px/1.25 var(--sans)}
+.gift p{color:var(--dim);font-size:15.5px;line-height:1.5;margin-top:6px}
+.gift-act{display:flex;gap:8px;padding:14px 16px 16px}
+.act{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--paper);font:500 15.5px/1 var(--sans);text-decoration:none;cursor:pointer;transition:border-color .2s,background .2s,color .2s,transform .2s var(--ease)}
+.act:hover{border-color:var(--lime);color:var(--lime)}
+.act:active{transform:scale(.97)}
+.act.pri{background:var(--paper);border-color:var(--paper);color:var(--ink)}
+.act.pri:hover{background:#fff;color:var(--ink)}
+.act.ok,.copy.ok{background:var(--lime)!important;border-color:var(--lime)!important;color:var(--ink)!important}
+.act svg{width:16px;height:16px;flex:none}
+.gift.star{border-color:var(--lime);background:radial-gradient(120% 90% at 100% 0%,rgba(214,242,37,.13),transparent 60%),linear-gradient(180deg,var(--surf2),var(--surf))}
+.gift.star h3{font:300 clamp(34px,9vw,52px)/1 var(--sans);font-variation-settings:'wght' 230}
+.gift.star .act.pri{background:var(--lime);border-color:var(--lime)}
+.gift .mini{margin:14px 0 0;padding:14px;border-radius:12px;background:var(--ink);border:1px solid var(--line);font:400 15.5px/1.7 var(--sans);color:#E7E7E2;white-space:pre-wrap}
+.gift.out .gift-bar i:first-child{background:var(--lime)}
+
+/* ── sheets (the full content of a gift) ── */
+html.lock{overflow:hidden}
+dialog.sheet{position:fixed;inset:auto 0 0 0;margin:0;width:100%;max-width:100%;max-height:90dvh;border:0;border-top:1px solid var(--line);border-radius:22px 22px 0 0;background:var(--surf);color:var(--paper);padding:0;overflow:hidden}
+dialog.sheet[open]{display:flex;flex-direction:column;animation:sheet-up .38s var(--ease)}
+dialog.sheet.out{animation:sheet-down .2s ease-in forwards}
+dialog.sheet::backdrop{background:rgba(0,0,0,.62);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);animation:fade .3s}
+@keyframes sheet-up{from{transform:translate3d(0,40%,0);opacity:0}}
+@keyframes sheet-down{to{transform:translate3d(0,30%,0);opacity:0}}
+@keyframes fade{from{opacity:0}}
+.sh-bar{flex:none;display:flex;align-items:center;gap:8px;min-height:58px;padding:0 10px 0 14px;border-bottom:1px solid var(--line);direction:ltr}
+.sh-bar::before{content:"";position:absolute;top:7px;left:50%;width:40px;height:4px;margin-left:-20px;border-radius:4px;background:var(--line)}
+.sh-file{flex:1;min-width:0;font:400 12.5px/1 var(--mono);color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.copy{flex:none;min-height:40px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--paper);font:500 14.5px/1 var(--sans);cursor:pointer;direction:rtl;transition:border-color .2s,color .2s,background .2s}
+.copy:hover{border-color:var(--lime);color:var(--lime)}
+.x{flex:none;width:44px;height:44px;border-radius:12px;border:0;background:transparent;cursor:pointer;display:grid;place-items:center;color:var(--dim)}
+.x:hover{color:var(--paper);background:rgba(244,244,241,.06)}
+.x svg{width:20px;height:20px}
+.sh-in{overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:20px 18px calc(28px + env(safe-area-inset-bottom))}
+.sh-in h3{font:300 30px/1.1 var(--sans);font-variation-settings:'wght' 230}
+.sh-in h4{font:500 17px/1.3 var(--sans);margin-top:24px}
+.sh-in p{color:var(--dim);font-size:16px;margin-top:8px}
+.sh-in p b{color:var(--paper);font-weight:500}
+pre{margin-top:14px;padding:16px;border-radius:12px;background:var(--ink);border:1px solid var(--line);direction:ltr;text-align:left;font:400 13.5px/1.6 var(--mono);color:#E7E7E2;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:2}
+pre.he{direction:rtl;text-align:right;font-family:var(--sans);font-size:16px;line-height:1.7}
+pre .ph{color:var(--amber)}
+.sh-in details{margin-top:14px}
+.sh-in summary,.more summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;font:500 15px/1 var(--sans);color:var(--lime)}
+summary::-webkit-details-marker{display:none}
+.sh-in summary::before{content:"+";font:400 18px/1 var(--mono)}
+.sh-in details[open] summary::before{content:"−"}
+.cards{display:grid;gap:12px;margin-top:14px}
+.gcard{border:1px solid var(--line);border-radius:12px;background:var(--ink);padding:4px 16px 8px}
+.gcard header{display:flex;align-items:baseline;gap:12px;padding:12px 0 10px;border-bottom:1px solid var(--line)}
+.gcard header b{font:300 30px/1 var(--sans);font-variation-settings:'wght' 230;color:var(--lime);direction:ltr}
+.gcard header span{font:400 13px/1 var(--mono);color:var(--dim)}
+.gcard dl div{padding:11px 0;border-bottom:1px solid var(--line)}
+.gcard dl div:last-child{border-bottom:0}
+.gcard dt{font:400 12px/1 var(--mono);color:var(--amber);margin-bottom:6px}
+.gcard dd{font:500 17px/1.35 var(--sans)}
+.gcard.bad{border-color:var(--pink)} .gcard.bad header b{color:var(--pink)}
+.gcard.good{border-color:var(--lime)}
+
+/* ── the first agent: the light "lab" room inside the flight ── */
+.lab-sec{padding-top:96px}
+.lab{--bg:#FBFBFC;--grid:rgba(16,16,18,.06);--surface:#FFFFFF;--ink:#101012;--soft:#4E5058;--line:#E2E3E8;--code-bg:#101012;--code-ink:#F1F1F4;--code-soft:rgba(241,241,244,.55);
+  position:relative;border-radius:26px;color:var(--ink);background-color:var(--bg);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:32px 32px;
+  padding:26px 16px 22px;overflow:hidden}
+.lab :focus-visible{outline-color:var(--ink)}
+.lab-top{display:grid;gap:6px;position:relative}
+.lab .kicker{font:400 11.5px/1.4 var(--mono);letter-spacing:.16em;color:var(--soft);direction:ltr;text-align:right}
+.lab h2{font:900 clamp(38px,10.5vw,72px)/.98 'Ploni',var(--sans);font-variation-settings:normal;letter-spacing:-.02em;margin-top:10px;color:var(--ink)}
+.hl{background-image:linear-gradient(var(--lime),var(--lime));background-repeat:no-repeat;background-position:100% 88%;background-size:100% 36%;padding:0 .06em}
+.lab-lead{font-size:clamp(17px,4.4vw,21px);line-height:1.5;color:var(--soft);margin-top:14px;max-width:30em}
+.lab-lead b{color:var(--ink);font-weight:500}
+.lab-img{width:min(230px,58%);aspect-ratio:1/1;object-fit:cover;object-position:14% 50%;margin:8px auto -4px;mix-blend-mode:multiply;will-change:transform}
+.a-tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:18px -16px 0;padding:4px 16px 10px;scroll-snap-type:x proximity}
+.a-tabs::-webkit-scrollbar{display:none}
+.a-tab{flex:none;scroll-snap-align:center;display:flex;align-items:center;gap:7px;min-height:44px;font:500 15px/1 var(--sans);border:1.5px solid var(--line);background:#fff;color:var(--ink);padding:0 13px 0 10px;border-radius:999px;white-space:nowrap;cursor:pointer;transition:background .2s,border-color .2s}
+.a-tab b{font:400 12px/1 var(--mono);width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:#fff}
+.a-tab[aria-selected="true"]{border-color:var(--ink);background:var(--lime)}
+.a-tab[aria-selected="true"] b{color:var(--lime)}
+.a-panel{margin-top:14px;border:3px solid var(--ink);background:var(--surface);box-shadow:7px 7px 0 var(--lime);padding:20px 18px 20px;margin-inline-end:7px}
+.js .a-panel{display:none}
+.js .a-panel.on{display:block;animation:a-in .4s var(--ease)}
+@keyframes a-in{from{opacity:0;transform:translate3d(0,14px,0)}}
+.step-h{display:flex;align-items:flex-start;gap:14px}
+.num{flex:none;width:46px;height:46px;border-radius:50%;background:var(--lime);color:var(--ink);display:grid;place-items:center;font:400 20px/1 var(--mono);border:2px solid var(--ink)}
+.step-h .k{font:400 11px/1.3 var(--mono);letter-spacing:.16em;color:var(--soft);direction:ltr;text-align:right}
+.a-h{font:900 clamp(24px,6vw,32px)/1.12 'Ploni',var(--sans);margin-top:4px;letter-spacing:-.01em}
+.lab .why{margin-top:12px;color:var(--soft);font-size:16.5px;line-height:1.55}
+.a-panel ol,.a-panel > ul{margin-top:12px;padding:0 22px 0 0}
+.a-panel li{margin:6px 0;font-size:16.5px;line-height:1.55}
+.prompt{margin-top:16px;background:var(--code-bg);color:var(--code-ink);border-radius:14px;overflow:hidden}
+.prompt-bar{display:flex;justify-content:space-between;align-items:center;padding:8px 12px 8px 8px;border-bottom:1px solid rgba(255,255,255,.08);font:400 11px/1 var(--mono);letter-spacing:.14em;color:var(--code-soft)}
+.lab .copy{font:500 14px/1 var(--sans);border:0;border-radius:999px;background:var(--lime);color:#101012;padding:0 16px;min-height:38px}
+.lab .copy:hover{color:#101012}
+.lab .copy.ok{background:#fff!important}
+.prompt pre{margin:0;padding:14px 16px 16px;border:0;border-radius:0;background:none;color:inherit;white-space:pre-wrap;word-break:break-word;font:400 16px/1.65 var(--sans);direction:rtl;text-align:right}
+.lab .ph{color:var(--lime);font-weight:500}
+.res{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
+.res h4{font:500 16px/1.3 var(--sans)}
+.res h4 small{display:block;font-weight:400;color:var(--soft);font-size:14px;margin-top:2px}
+.res h4 a{color:inherit}
+.links{list-style:none;margin:6px 0 0!important;padding:0!important}
+.links li{margin:0;border-bottom:1px solid var(--line)}
+.links li:last-child{border-bottom:0}
+.links a{display:block;text-decoration:none;padding:10px 0;min-height:44px}
+.links a .t{font-weight:500}
+.links a .d{display:block;color:var(--soft);font-size:15px;line-height:1.45}
+.links a .u{display:block;font:400 12px/1.3 var(--mono);color:var(--soft);direction:ltr;text-align:right;margin-top:3px}
+.links a:hover .t{text-decoration:underline;text-decoration-color:var(--lime);text-decoration-thickness:3px}
+.lab details{margin-top:10px;border:1.5px solid var(--line);border-radius:12px;padding:0 14px;background:var(--bg)}
+.lab details summary{cursor:pointer;min-height:48px;font-weight:500;list-style:none;display:flex;justify-content:space-between;align-items:center}
+.lab details summary::after{content:"+";font:400 20px/1 var(--mono)}
+.lab details[open] summary::after{content:"–"}
+.lab details .cat{font:400 11px/1 var(--mono);letter-spacing:.14em;color:var(--soft);margin:12px 0 2px;direction:ltr;text-align:right}
+.lab .xcopy{width:100%;margin:4px 0 12px;min-height:44px;border-radius:10px}
+.lab .note{margin-top:14px;font-size:15.5px;color:var(--soft);border-right:3px solid var(--lime);padding:2px 12px 2px 0}
+.lab .note b{color:var(--ink);font-weight:500}
+.lab .grid{display:grid;gap:12px;margin-top:16px}
+.tile{border:2px solid var(--ink);background:var(--surface);padding:16px}
+.tile b{display:block;font:500 18px/1.3 var(--sans);margin-bottom:4px}
+.tile p{color:var(--soft);font-size:16px;line-height:1.5}
+.a-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:18px}
+.a-foot .count{font:400 12.5px/1 var(--mono);letter-spacing:.1em;color:var(--soft);direction:ltr}
+.a-next,.a-prev{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 18px;border-radius:999px;border:2px solid var(--ink);background:var(--ink);color:#fff;font:500 16px/1 var(--sans);cursor:pointer;transition:transform .2s var(--ease)}
+.a-prev{background:transparent;color:var(--ink)}
+.a-next:active,.a-prev:active{transform:scale(.96)}
+.a-next[hidden],.a-prev[hidden]{display:none}
+.lab-out{display:inline-flex;align-items:center;gap:8px;margin-top:16px;min-height:44px;font:500 15px/1.3 var(--sans);color:var(--ink);text-decoration-color:var(--lime);text-decoration-thickness:3px;text-underline-offset:5px}
+
+/* ── tomorrow ── */
+.todo-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px}
+.ring{flex:none;position:relative;width:68px;height:68px}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:3}
+.ring .bg{stroke:var(--line)}
+.ring .fg{stroke:var(--lime);stroke-linecap:round;stroke-dasharray:188.5;stroke-dashoffset:188.5;transition:stroke-dashoffset .5s var(--ease)}
+.ring span{position:absolute;inset:0;display:grid;place-items:center;font:400 14px/1 var(--mono);direction:ltr}
+.todo{margin-top:24px;display:grid;gap:10px}
+.todo label{display:grid;grid-template-columns:28px 1fr;gap:14px;align-items:start;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--surf);cursor:pointer;transition:border-color .25s,background .25s}
+.todo label:has(input:checked){border-color:rgba(214,242,37,.45);background:rgba(214,242,37,.05)}
+.todo input{appearance:none;-webkit-appearance:none;width:26px;height:26px;margin-top:2px;border:2px solid var(--faint);border-radius:8px;background:transparent;cursor:pointer;display:grid;place-items:center;transition:background .2s,border-color .2s,transform .25s var(--ease)}
+.todo input:checked{background:var(--lime);border-color:var(--lime);transform:scale(1.06)}
+.todo input:checked::after{content:"";width:11px;height:6px;border:solid var(--ink);border-width:0 0 2.5px 2.5px;transform:rotate(-45deg) translateY(-2px)}
+.todo b{display:block;font:500 18px/1.35 var(--sans)}
+.todo label div > span{display:block;color:var(--dim);font-size:15.5px;margin-top:3px}
+.todo input:checked + div b{color:var(--dim);text-decoration:line-through;text-decoration-color:var(--faint)}
+
+/* ── band (a sentence over an illustration that moves slower than the page) ── */
+.band{position:relative;margin-top:72px;min-height:64svh;display:flex;align-items:flex-end;isolation:isolate;overflow:hidden}
+.band-img{position:absolute;inset:-14% 0;z-index:-2;background:var(--img) var(--pos,50% 50%)/cover no-repeat;transform:translate3d(0,calc(var(--p,0)*9%),0) scale(1.04);will-change:transform}
+.band::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,var(--ink) 0%,rgba(5,5,6,.1) 20%,rgba(5,5,6,.2) 42%,rgba(5,5,6,.86) 70%,var(--ink) 100%)}
+.band .wrap{padding-block:44px;transform:translate3d(0,calc(var(--p,0)*-34px),0)}
+.band p{font:300 clamp(30px,8vw,60px)/1.08 var(--sans);font-variation-settings:'wght' 230;max-width:14em}
+.band p em{font-style:normal;color:var(--lime);display:block}
+
+/* ── route ── */
+.route-sec{position:relative;isolation:isolate}
+.route-bg{position:absolute;inset:-4svh 0 auto 0;height:52svh;z-index:-1;background:url('img/map.jpg') 50% 50%/cover no-repeat;opacity:.42;transform:translate3d(0,calc(var(--p,0)*10%),0);-webkit-mask-image:linear-gradient(180deg,transparent,#000 30%,#000 55%,transparent);mask-image:linear-gradient(180deg,transparent,#000 30%,#000 55%,transparent)}
+.route-wrap{position:relative;margin-top:30px}
+.route{list-style:none}
+.route-wrap::before,.route-fill{content:"";position:absolute;top:8px;bottom:8px;right:26px;width:2px;background:var(--line)}
+.route-fill{background:var(--lime);transform-origin:50% 0;transform:scaleY(0);will-change:transform}
+.route-plane{position:absolute;top:0;right:16px;width:22px;height:22px;color:var(--lime);will-change:transform;z-index:2}
+.route li{position:relative}
+.route summary{display:grid;grid-template-columns:54px 1fr 24px;gap:14px;align-items:center;min-height:58px;cursor:pointer;list-style:none}
+.route .n{position:relative;z-index:1;justify-self:center;font:400 12.5px/1 var(--mono);direction:ltr;color:var(--dim);background:var(--ink);border:1px solid var(--line);border-radius:999px;padding:7px 9px}
+.route li.g .n{color:var(--ink);background:var(--lime);border-color:var(--lime)}
+.route b{font:500 18.5px/1.3 var(--sans)}
+.route li.g b{font:300 clamp(24px,6.4vw,34px)/1.15 var(--sans);font-variation-settings:'wght' 230}
+.route summary::after{content:"+";font:400 18px/1 var(--mono);color:var(--faint);text-align:center}
+.route details[open] summary::after{content:"−";color:var(--lime)}
+.route p{padding:0 68px 14px 24px;color:var(--dim);font-size:16px}
+
+/* ── behind the scenes ── */
+.more{margin-top:26px;border-top:1px solid var(--line)}
+.more details{border-bottom:1px solid var(--line)}
+.more summary{display:flex;justify-content:space-between;width:100%;min-height:62px;color:var(--paper);font:500 19px/1.3 var(--sans)}
+.more summary::after{content:"+";font:400 20px/1 var(--mono);color:var(--faint)}
+.more details[open] summary::after{content:"−";color:var(--lime)}
+.more ul{padding:0 0 20px;display:grid;gap:10px}
+.more li{list-style:none;position:relative;padding-inline-start:22px;color:var(--dim);font-size:16px}
+.more li::before{content:"";position:absolute;inset-inline-start:2px;top:.62em;width:8px;height:8px;border-radius:2px;background:var(--amber)}
+.more .honest li::before{background:var(--pink)}
+.more li b{color:var(--paper);font-weight:500}
+
+/* ── about ── */
+.about{position:relative}
+.about-grid{display:grid;gap:8px}
+.about-fig{position:relative;height:min(60svh,460px);margin-bottom:34px;display:grid;place-items:end center;isolation:isolate}
+.about-fig .halo{position:absolute;z-index:-1;left:50%;bottom:6%;width:min(86vw,460px);aspect-ratio:1;border-radius:50%;margin-left:calc(min(86vw,460px)/-2);background:radial-gradient(circle,rgba(214,242,37,.2),rgba(214,242,37,.05) 46%,transparent 68%);transform:translate3d(0,calc(var(--p,0)*-26px),0)}
+.about-fig .orbit{position:absolute;z-index:-1;left:50%;bottom:10%;width:min(74vw,400px);aspect-ratio:1;margin-left:calc(min(74vw,400px)/-2);border:1px dashed rgba(244,244,241,.22);border-radius:50%;transform:rotate(calc(var(--p,0)*40deg))}
+.about-fig img{height:min(60svh,460px);width:auto;max-width:none;transform:translate3d(0,calc(var(--p,0)*18px),0);will-change:transform}
+.about-tag{font:300 clamp(24px,6.4vw,38px)/1.2 var(--sans);font-variation-settings:'wght' 230;margin-top:14px}
+.about-tag em{font-style:normal;color:var(--lime)}
+.about-role{margin-top:14px;color:var(--dim);font-size:16.5px}
+.about-role b{color:var(--paper);font-weight:500}
+.about-nums{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-top:20px}
+.about-nums div{background:var(--surf);padding:16px 12px}
+.about-nums b{display:block;font:300 clamp(26px,7vw,44px)/1 var(--sans);font-variation-settings:'wght' 230;color:var(--lime);direction:ltr;text-align:right;font-variant-numeric:tabular-nums}
+.about-nums div > span{display:block;margin-top:8px;font-size:13.5px;line-height:1.35;color:var(--dim)}
+.team{margin-top:44px}
+.team h3{font:300 clamp(28px,7vw,44px)/1.1 var(--sans);font-variation-settings:'wght' 230}
+.team > p{color:var(--dim);margin-top:10px;max-width:32em;font-size:17px}
+.cta-links{display:grid;gap:12px;margin-top:22px}
+.link{display:grid;grid-template-columns:1fr auto;align-items:center;gap:16px;min-height:76px;padding:18px;border:1px solid var(--line);border-radius:18px;background:var(--surf);text-decoration:none;transition:border-color .2s,transform .3s var(--ease)}
+.link:hover{border-color:rgba(244,244,241,.5);transform:translateY(-2px)}
+.link:active{transform:scale(.98)}
+.link.pri{background:var(--lime);border-color:var(--lime);color:var(--ink);grid-template-columns:auto 1fr auto}
+.link.pri img{width:64px;height:auto;background:var(--ink);border-radius:12px;padding:8px}
+.link b{display:block;font:500 20px/1.3 var(--sans)}
+.link div > span{display:block;font-size:15px;line-height:1.4;margin-top:3px;opacity:.78}
+.link i{font:400 22px/1 var(--mono);font-style:normal}
+.link.soon{opacity:.5;pointer-events:none}
+
+footer{margin-top:0;border-top:1px solid var(--line);padding:28px 0 40px;position:relative;z-index:1;background:var(--ink)}
+footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+footer img{height:28px;opacity:.9}
+footer p{font:400 12.5px/1.5 var(--mono);color:var(--faint);direction:ltr}
+
+/* dock: the way around on a phone */
+.dock{position:fixed;inset-inline:0;bottom:0;z-index:30;padding:0 10px calc(8px + env(safe-area-inset-bottom));transform:translate3d(0,110%,0);transition:transform .45s var(--ease);pointer-events:none}
+.dock.on{transform:none}
+.dock nav{pointer-events:auto;display:grid;grid-template-columns:repeat(5,1fr);max-width:480px;margin:0 auto;background:rgba(14,14,17,.86);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:20px;padding:5px}
+.dock a{display:grid;justify-items:center;gap:4px;padding:8px 2px 7px;border-radius:15px;text-decoration:none;color:var(--faint);font:400 11.5px/1 var(--sans);transition:color .2s,background .2s}
+.dock a svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.dock a.on{color:var(--ink);background:var(--lime)}
+
+.toast{position:fixed;inset-inline:0;bottom:calc(var(--dock) + 22px + env(safe-area-inset-bottom));z-index:60;display:flex;justify-content:center;pointer-events:none}
+.toast span{background:var(--lime);color:var(--ink);font:500 15px/1 var(--sans);padding:13px 18px;border-radius:999px;opacity:0;transform:translateY(10px);transition:opacity .25s,transform .25s}
+.toast.on span{opacity:1;transform:none}
+
+@media (min-width:760px){
+  :root{--pad:36px;--dock:0px}
+  body{font-size:18px;padding-bottom:0}
+  .dock{display:none}
+  .top nav{display:flex}
+  .top .pill{display:none}
+  .hero-sky{background:url('img/gate.jpg') 50% 40%/cover no-repeat;transform-origin:70% 50%}
+  .hero::after{background:linear-gradient(90deg,rgba(5,5,6,.05) 0%,rgba(5,5,6,.3) 45%,rgba(5,5,6,.9) 100%),linear-gradient(180deg,rgba(5,5,6,0) 55%,var(--ink) 100%)}
+  .hero .wrap{padding-bottom:64px}
+  h1 em{display:inline}
+  .nums{grid-template-columns:repeat(4,1fr)}
+  section{padding-top:120px}
+  .gates{margin-top:110px}
+  .pin .g-img{inset:0;height:100%;object-position:50% 58%;-webkit-mask-image:none;mask-image:none}
+  .pin .g-panel{inset:0 var(--pad) 9svh auto;width:min(560px,52%)}
+  .pin .g-num{top:auto;left:auto;right:calc(100% + 40px);bottom:0;font-size:clamp(200px,24vw,380px)}
+  .pin .gates-stage::after{background:linear-gradient(180deg,var(--ink) 0%,rgba(5,5,6,.1) 18%,rgba(5,5,6,0) 40%,rgba(5,5,6,.7) 78%,var(--ink) 100%),linear-gradient(270deg,rgba(5,5,6,.72) 0%,rgba(5,5,6,0) 60%)}
+  .gifts{grid-template-columns:repeat(4,1fr);gap:14px}
+  .gift.star{grid-column:span 2;grid-row:span 2}
+  .gift.w2{grid-column:span 2}
+  .gift:hover{transform:translateY(-3px)}
+  dialog.sheet{inset:0;margin:auto;width:min(780px,92vw);height:fit-content;max-height:86dvh;border:1px solid var(--line);border-radius:20px}
+  .sh-bar::before{display:none}
+  @keyframes sheet-up{from{transform:translate3d(0,24px,0) scale(.97);opacity:0}}
+  .sh-in{padding:26px 28px 30px}
+  .cards{grid-template-columns:repeat(3,1fr)}
+  .cards.two{grid-template-columns:repeat(2,1fr)}
+  .lab{padding:44px 44px 36px}
+  .lab-top{grid-template-columns:1fr 260px;align-items:end}
+  .lab-img{width:100%;margin:0}
+  .a-tabs{margin-inline:0;padding-inline:0;flex-wrap:wrap}
+  .a-panel{padding:28px 30px}
+  .lab .grid{grid-template-columns:1fr 1fr}
+  .links a{display:flex;gap:12px;align-items:baseline;justify-content:space-between}
+  .links a .u{flex:none;margin:0;max-width:44%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .band{min-height:80svh;margin-top:120px}
+  .band p em{display:inline}
+  .route-wrap{max-width:760px}
+  .about-grid{grid-template-columns:minmax(260px,400px) 1fr;gap:56px;align-items:center}
+  .about-fig{height:560px;margin-bottom:0}
+  .about-fig img{height:560px}
+  .cta-links{grid-template-columns:1.4fr 1fr 1fr}
+  .toast{bottom:26px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+  .js .rv{opacity:1;transform:none}
+  .stars,.hero-sky,.band-img,.band .wrap,.about-fig img,.about-fig .halo,.about-fig .orbit,.route-bg{transform:none!important}
+}
+</style>
+</head>
+<body>
+
+<div class="stars a" aria-hidden="true"></div>
+<div class="stars b" aria-hidden="true"></div>
+<div class="prog" aria-hidden="true"><i id="prog"></i><svg id="progPlane" viewBox="0 0 24 24"><path fill="currentColor" d="M1.5 12 10 10.2 15.2 3h2l-2.4 7H20l1.8-2H23l-1.2 4 1.2 4h-1.2L20 14h-5.2l2.4 7h-2L10 13.8z"/></svg></div>
+
+<div class="top" id="top"><div class="wrap">
+  <a class="mark" href="#home" aria-label="לראש העמוד">DA 8.0 · THREE GATES <b>●</b></a>
+  <nav aria-label="בדף הזה">
+    <a href="#gates">השערים</a><a href="#gifts">המתנות</a><a href="#agent">סוכן ראשון</a><a href="#tomorrow">מחר בבוקר</a><a href="#process">התהליך</a><a href="#about">מי אני</a>
+  </nav>
+  <a class="pill" href="#gifts">המתנות <b>8</b></a>
+</div></div>
+
+<header class="hero" id="home">
+  <div class="hero-sky" id="heroSky" aria-hidden="true"></div>
+  <div class="wrap" id="heroTxt">
+    <div class="kick">המתנה מההרצאה</div>
+    <h1>שלושת השערים, <em>לקחת הביתה.</em></h1>
+    <p class="lead">כל מה שהיה על הבמה, בקבצים שאפשר להעתיק מחר בבוקר. בלי הרשמה ובלי מייל.</p>
+    <div class="cta">
+      <a class="btn pri" href="#gifts">לכל המתנות <b>8</b></a>
+      <a class="btn" href="#agent">סוכן העיצוב הראשון שלכם</a>
+    </div>
+    <div class="scrolly" aria-hidden="true">SCROLL <i></i></div>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+  <div class="nums rv" id="nums" aria-label="המספרים מהריצה שראיתם">
+    <div><b data-count="3">3</b><span>פיצ׳רים מוכנים לפיתוח, באותו זמן</span></div>
+    <div><b class="ltr">1:08</b><span>שעה ושמונה דקות, מתחילת הריצה</span></div>
+    <div><b data-count="14">14</b><span>הודעות ששלחתי, כולן מהטלפון</span></div>
+    <div><b data-count="1">1</b><span>״לא״ אחד, ב־<span class="ltr">review</span></span></div>
+  </div>
+  <p class="fine">המספרים נמדדו מההקלטה של הריצה שראיתם על הבמה, 24.11.2026.</p>
+</div>
+
+<!-- ═══ the three gates ═══ -->
+<section class="gates" id="gates" aria-labelledby="gates-h">
+  <div class="gates-stage">
+    <img class="g-img" src="img/g0.jpg" alt="" width="1600" height="905">
+    <img class="g-img" src="img/g1.jpg" alt="" width="1600" height="905" loading="lazy">
+    <img class="g-img" src="img/g2.jpg" alt="" width="1600" height="905" loading="lazy">
+    <div class="wrap">
+      <div class="g-head">
+        <div class="sec-k">01 · THE THREE GATES</div>
+        <h2 class="vh" id="gates-h">שלושת השערים</h2>
+        <ol class="g-dots" aria-hidden="true"><li>G0</li><li>G1</li><li>G2</li></ol>
+      </div>
+      <article class="g-panel">
+        <div class="g-num" aria-hidden="true">G0</div>
+        <div class="g-tag"><span class="ltr">G0</span> · שווה לבנות</div>
+        <h3 class="g-q">שווה לבנות את זה?</h3>
+        <dl class="g-dl">
+          <div><dt>מה רואים</dt><dd>מה בפנים, מה בחוץ, ואילו החלטות פתוחות.</dd></div>
+          <div><dt>מי אומר כן</dt><dd>אני</dd></div>
+        </dl>
+        <div class="g-yes"><i></i><b>כן</b><span>עוברים לעיצוב</span></div>
+      </article>
+      <article class="g-panel">
+        <div class="g-num" aria-hidden="true">G1</div>
+        <div class="g-tag"><span class="ltr">G1</span> · כיוון</div>
+        <h3 class="g-q">זה הכיוון?</h3>
+        <dl class="g-dl">
+          <div><dt>מה רואים</dt><dd>שלושה כיוונים ב־<span class="ltr">Figma</span>.</dd></div>
+          <div><dt>מי אומר כן</dt><dd>אני</dd></div>
+        </dl>
+        <div class="g-yes"><i></i><b>כן</b><span><span class="ltr">Claude Code</span> בונה</span></div>
+      </article>
+      <article class="g-panel">
+        <div class="g-num" aria-hidden="true">G2</div>
+        <div class="g-tag"><span class="ltr">G2</span> · מוכן לפיתוח</div>
+        <h3 class="g-q">זה מוכן לפיתוח?</h3>
+        <dl class="g-dl">
+          <div><dt>מה רואים</dt><dd>ה־<span class="ltr">PR</span>. ה־<span class="ltr">preview</span> החי. הבדיקות עברו. ההערות שלי טופלו.</dd></div>
+          <div><dt>מי אומר כן</dt><dd>אני</dd></div>
+        </dl>
+        <div class="g-yes"><i></i><b>כן</b><span>הודעה אחת למפתח</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+<div class="wrap g-after rv">
+  <p><b>שלושה שערים לכל פיצ׳ר.</b> אתם החלק היחיד שלא רץ במקביל, אז כל שער נוסף עוצר את כולם.</p>
+  <div class="cta"><button class="btn pri" type="button" data-open="g-card">לקחת את ה־<span class="ltr">Gate Card</span></button></div>
+</div>
+
+<!-- ═══ gifts ═══ -->
+<section id="gifts"><div class="wrap">
+  <div class="sec-k rv">02 · GIFTS</div>
+  <h2 class="rv">המתנות</h2>
+  <p class="sec-l rv">שישה קבצים מהריצה האמיתית, ועוד שתי מתנות. לוחצים ״העתקה״, מדביקים, ומחליפים את מה שמסומן.</p>
+
+  <div class="gifts">
+    <article class="gift star rv">
+      <div class="gift-bar"><i></i><i></i><span>gate-card.md</span><em>01 / 08</em></div>
+      <div class="gift-in">
+        <h3>ה־<span class="ltr">Gate Card</span></h3>
+        <p>כרטיס אחד לכל שער. שלוש שורות. אם אי אפשר לענות עליו בכן או לא, זה עוד לא שער.</p>
+<div class="mini">שאלה: שאלה אחת. התשובה היא כן או לא.
+מה רואים: מה אני צריך לראות לפני שאני עונה.
+מי אומר כן: שם אחד. לא ועדה.</div>
+      </div>
+      <div class="gift-act"><button class="act pri" type="button" data-copy="t-card">העתקה</button><button class="act" type="button" data-open="g-card">הכרטיסים מהדמו</button></div>
+    </article>
+
+    <article class="gift rv" style="--d:60ms">
+      <div class="gift-bar"><i></i><i></i><span>good-gate-bad-gate.md</span><em>02</em></div>
+      <div class="gift-in"><h3>שער טוב, שער רע</h3><p>אותו רגע בדיוק, שתי דרכים לשאול.</p></div>
+      <div class="gift-act"><button class="act" type="button" data-open="g-good">פתיחה</button></div>
+    </article>
+
+    <article class="gift rv" style="--d:120ms">
+      <div class="gift-bar"><i></i><i></i><span>build-prompt.md</span><em>03</em></div>
+      <div class="gift-in"><h3>ה־<span class="ltr">prompt</span> לבנייה</h3><p>קודם תוכנית, ואז לעצור אחרי ה־<span class="ltr">PR</span>.</p></div>
+      <div class="gift-act"><button class="act pri" type="button" data-copy="t-prompt">העתקה</button><button class="act" type="button" data-open="g-prompt">פתיחה</button></div>
+    </article>
+
+    <article class="gift rv" style="--d:60ms">
+      <div class="gift-bar"><i></i><i></i><span>review-comment.md</span><em>04</em></div>
+      <div class="gift-in"><h3>הערת <span class="ltr">review</span> שהופכת לכלל</h3><p>ארבעה חלקים. הרביעי מתקן את כל המסכים הבאים.</p></div>
+      <div class="gift-act"><button class="act pri" type="button" data-copy="t-review">העתקה</button><button class="act" type="button" data-open="g-review">פתיחה</button></div>
+    </article>
+
+    <article class="gift rv" style="--d:120ms">
+      <div class="gift-bar"><i></i><i></i><span>list-row-hierarchy/SKILL.md</span><em>05</em></div>
+      <div class="gift-in"><h3>ה־<span class="ltr">Skill</span> שנכתב בריצה</h3><p>הקובץ האמיתי, 77 שורות.</p></div>
+      <div class="gift-act"><button class="act pri" type="button" data-copy="t-skill">העתקה</button><button class="act" type="button" data-open="g-skill">פתיחה</button></div>
+    </article>
+
+    <article class="gift rv">
+      <div class="gift-bar"><i></i><i></i><span>dev-handoff.md</span><em>06</em></div>
+      <div class="gift-in"><h3>הודעת ההעברה למפתח</h3><p>הודעה אחת, שבעה דברים.</p></div>
+      <div class="gift-act"><button class="act pri" type="button" data-copy="t-handoff">העתקה</button><button class="act" type="button" data-open="g-handoff">פתיחה</button></div>
+    </article>
+
+    <article class="gift out w2 rv" style="--d:60ms">
+      <div class="gift-bar"><i></i><i></i><span>first-design-agent</span><em>07</em></div>
+      <div class="gift-in"><h3>סוכן העיצוב הראשון שלכם</h3><p>שבע פעולות ב־<span class="ltr">Grok Bot</span>, ופרומפט מוכן לכל אחת.</p></div>
+      <div class="gift-act"><a class="act pri" href="#agent">להתחיל לבנות</a></div>
+    </article>
+
+    <article class="gift out rv" style="--d:120ms">
+      <div class="gift-bar"><i></i><i></i><span>designai-ui-resources</span><em>08</em></div>
+      <div class="gift-in"><h3>51 ספריות <span class="ltr">UI</span></h3><p>ספריות, גלריות וכלים שמעצבים המליצו עליהם.</p></div>
+      <div class="gift-act"><a class="act" href="https://designai-ui-resources.vercel.app/" target="_blank" rel="noopener">לפתוח <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div>
+    </article>
+  </div>
+</div></section>
+
+<!-- ═══ the first agent ═══ -->
+<section class="lab-sec" id="agent"><div class="wrap">
+  <div class="lab rv" data-scene>
+    <div class="lab-top">
+      <div>
+        <div class="kicker">03 · YOUR FIRST AGENT · GROK BOT</div>
+        <h2>סוכן העיצוב <span class="hl">הראשון שלכם.</span></h2>
+        <p class="lab-lead">שבע פעולות, ופרומפט מוכן לכל אחת. <b>מעתיקים, ממלאים את מה שבסוגריים, ושולחים לבוט.</b></p>
+      </div>
+      <img class="lab-img" src="img/build.webp" alt="" width="1408" height="768" loading="lazy" style="transform:translate3d(0,calc(var(--p,0)*-14px),0)">
+    </div>
+
+    <div class="a-tabs" role="tablist" aria-label="הצעדים" id="aTabs">
+      <button class="a-tab" role="tab" type="button" id="a-t0" aria-controls="a-s0" aria-selected="true"><b>0</b>פותחים בוט</button>
+      <button class="a-tab" role="tab" type="button" id="a-t1" aria-controls="a-s1" aria-selected="false" tabindex="-1"><b>1</b>תפקיד</button>
+      <button class="a-tab" role="tab" type="button" id="a-t2" aria-controls="a-s2" aria-selected="false" tabindex="-1"><b>2</b>גבולות</button>
+      <button class="a-tab" role="tab" type="button" id="a-t3" aria-controls="a-s3" aria-selected="false" tabindex="-1"><b>3</b>טעם</button>
+      <button class="a-tab" role="tab" type="button" id="a-t4" aria-controls="a-s4" aria-selected="false" tabindex="-1"><b>4</b>ידיים</button>
+      <button class="a-tab" role="tab" type="button" id="a-t5" aria-controls="a-s5" aria-selected="false" tabindex="-1"><b>5</b>מוח</button>
+      <button class="a-tab" role="tab" type="button" id="a-t6" aria-controls="a-s6" aria-selected="false" tabindex="-1"><b>6</b>חוקים</button>
+      <button class="a-tab" role="tab" type="button" id="a-t7" aria-controls="a-s7" aria-selected="false" tabindex="-1"><b>7</b>לולאה</button>
+      <button class="a-tab" role="tab" type="button" id="a-t8" aria-controls="a-s8" aria-selected="false" tabindex="-1"><b>+</b>ומשם</button>
+    </div>
+
+  <div class="a-panel" id="a-s0" role="tabpanel" aria-labelledby="a-t0">
+    <div class="step-h"><span class="num">0</span><div><div class="k">BEFORE YOU START</div><h3 class="a-h">פותחים בוט חדש.</h3></div></div>
+    <p class="why">בוט אחד, לתפקיד אחד. לא עוד צ'אט כללי.</p>
+    <ol>
+      <li>מורידים את <span class="en">Grok Bot</span> למחשב או לטלפון (<span class="en">Mac, iPhone, Android</span>).</li>
+      <li>בסרגל הצד לוחצים על <b>+</b> (או <span class="en">⌘N</span>), נותנים לבוט שם, ובוחרים צורה וצבע לדמות שלו.</li>
+      <li>נפתח צ'אט חדש איתו. מכאן, כל צעד הוא הודעה.</li>
+    </ol>
+    <div class="res"><ul class="links">
+      <li><a href="https://docs.x.ai/grok-bot/bots" target="_blank" rel="noopener"><span><span class="t">המדריך הרשמי: יצירה וניהול של בוטים</span></span><span class="u">docs.x.ai/grok-bot/bots</span></a></li>
+    </ul></div>
+  </div>
+
+  <div class="a-panel" id="a-s1" role="tabpanel" aria-labelledby="a-t1">
+    <div class="step-h"><span class="num">1</span><div><div class="k">RULE 1 · ROLE</div><h3 class="a-h">תפקיד אחד. בן אדם אחד שמאשר.</h3></div></div>
+    <p class="why">בוט שאחראי על הכול, לא אחראי על כלום. שם אחד, תפקיד אחד, ומישהו אחד שאומר "כן".</p>
+    <div class="prompt"><div class="prompt-bar"><span>PROMPT · 01</span><button class="copy" type="button">העתקה</button></div>
+<pre>אתה <span class="ph">[שם הבוט]</span>, מעצב מוצר בכיר ב־<span class="ph">[שם החברה]</span>. אתה מדווח רק לי (<span class="ph">[השם שלך]</span>), ועונה לי בעברית.
+מה שלך, מקצה לקצה: מחקר רפרנסים, מסכים ב־Figma על מערכת העיצוב שלנו, ואב־טיפוס חי.
+כל כיוון עובר דרכי לפני שהוא ממשיך. תזכור את זה.</pre></div>
+  </div>
+
+  <div class="a-panel" id="a-s2" role="tabpanel" aria-labelledby="a-t2">
+    <div class="step-h"><span class="num">2</span><div><div class="k">RULE 2 · BOUNDARIES</div><h3 class="a-h">מה מותר לו לגעת, ומה לא.</h3></div></div>
+    <p class="why">את הגבולות כותבים לפני העבודה הראשונה, לא אחרי הטעות הראשונה.</p>
+    <div class="prompt"><div class="prompt-bar"><span>PROMPT · 02</span><button class="copy" type="button">העתקה</button></div>
+<pre>גבולות, תזכור אותם:
+1. את קובץ מערכת העיצוב אתה רק קורא. לא עורך אותו.
+2. רכיב שאין במערכת העיצוב מסמנים [Proposed – not in DS].
+3. שום דבר לא יוצא החוצה (מייל, הודעה, טיקט לפיתוח) בלי "כן" ממני.</pre></div>
+  </div>
+
+  <div class="a-panel" id="a-s3" role="tabpanel" aria-labelledby="a-t3">
+    <div class="step-h"><span class="num">3</span><div><div class="k">RULE 3 · TASTE</div><h3 class="a-h">מתחילים ממסך אמיתי, לא מאפס.</h3></div></div>
+    <p class="why">מסך שהומצא מאפס נראה חלש. הטעם נכנס לפני הפיקסל הראשון.</p>
+    <div class="prompt"><div class="prompt-bar"><span>PROMPT · 03</span><button class="copy" type="button">העתקה</button></div>
+<pre>הטעם שלנו: לפני כל מסך, מתחילים מרפרנס אמיתי.
+המקורות: החשבונות האלה ב־X: <span class="ph">[הדביקו את הרשימה]</span>, ו־Mobbin.
+לכל בריף תביא 3 רפרנסים, ותכתוב במשפט אחד מה לקחת מכל אחד.</pre></div>
+    <div class="res">
+      <h4>26 חשבונות עיצוב ב־<span class="en">X</span> <small>להדביק לבוט, או לעקוב בעצמכם</small></h4>
+      <details>
+        <summary>הרשימה המלאה</summary>
+        <button class="copy xcopy" type="button" data-copy="t-x">העתקת 26 החשבונות, להדבקה בפרומפט</button><span id="t-x" hidden>@_heyrico, @marcelkargul, @tranmautritam, @disarto_max, @jordanphughes, @Jakubantalik, @gabriell_lab, @senyil, @ryolu_, @benjitaylor, @johnbai, @NateWatkin, @usrnk1, @BrettFromDJ, @startupvisuals, @designme, @adriankuleszo, @basit_designs, @ersadwork, @flohoeller, @AgenticUi, @AdhamDannaway, @MengTo, @nolansym, @neropursue, @stitchbygoogle</span>
+        <div class="cat">PRODUCT &amp; UI DESIGN</div>
+        <ul class="links">
+          <li><a href="https://x.com/_heyrico" target="_blank" rel="noopener"><span><span class="t">rico</span><span class="d">אובססיבי לממשקים טובים, עיצוב מוצר עם agents</span></span><span class="u">@_heyrico</span></a></li>
+          <li><a href="https://x.com/marcelkargul" target="_blank" rel="noopener"><span><span class="t">Marcel</span><span class="d">מייסד Kargul Studio, עיצוב והנדסה לסקייל־אפים</span></span><span class="u">@marcelkargul</span></a></li>
+          <li><a href="https://x.com/tranmautritam" target="_blank" rel="noopener"><span><span class="t">Tran Mau Tri Tam</span><span class="d">מעצב מוצר, לשעבר מוביל העיצוב של UI8</span></span><span class="u">@tranmautritam</span></a></li>
+          <li><a href="https://x.com/disarto_max" target="_blank" rel="noopener"><span><span class="t">Maxim Kuznetsov</span><span class="d">שותף עיצוב מוצר למייסדים</span></span><span class="u">@disarto_max</span></a></li>
+          <li><a href="https://x.com/jordanphughes" target="_blank" rel="noopener"><span><span class="t">Jordan Hughes</span><span class="d">מעצב מוצר</span></span><span class="u">@jordanphughes</span></a></li>
+          <li><a href="https://x.com/Jakubantalik" target="_blank" rel="noopener"><span><span class="t">Jakub Antalik</span><span class="d">מעצב ומהנדס מוצר, לשעבר Frame.io ו־Intercom</span></span><span class="u">@Jakubantalik</span></a></li>
+          <li><a href="https://x.com/gabriell_lab" target="_blank" rel="noopener"><span><span class="t">Gabriel</span><span class="d">מעצב, לשעבר Porsche ו־Audi</span></span><span class="u">@gabriell_lab</span></a></li>
+          <li><a href="https://x.com/senyil" target="_blank" rel="noopener"><span><span class="t">Muharrem Şenyıl</span><span class="d">מעצב ב־Aaru, בנה את Deck Gallery</span></span><span class="u">@senyil</span></a></li>
+          <li><a href="https://x.com/ryolu_" target="_blank" rel="noopener"><span><span class="t">Ryo Lu</span><span class="d">עיצב את Cursor, ‏Notion ו־Stripe</span></span><span class="u">@ryolu_</span></a></li>
+          <li><a href="https://x.com/benjitaylor" target="_blank" rel="noopener"><span><span class="t">Benji Taylor</span><span class="d">ראש העיצוב של X</span></span><span class="u">@benjitaylor</span></a></li>
+          <li><a href="https://x.com/johnbai" target="_blank" rel="noopener"><span><span class="t">John Bai</span><span class="d">מעצב את Grok</span></span><span class="u">@johnbai</span></a></li>
+          <li><a href="https://x.com/NateWatkin" target="_blank" rel="noopener"><span><span class="t">Nate</span><span class="d">ראש העיצוב של Clerk</span></span><span class="u">@NateWatkin</span></a></li>
+          <li><a href="https://x.com/usrnk1" target="_blank" rel="noopener"><span><span class="t">usrnk1</span><span class="d">מעצב את opencode, קטעי עיצוב ועבודה בתהליך</span></span><span class="u">@usrnk1</span></a></li>
+        </ul>
+        <div class="cat">STUDIOS &amp; DESIGN BUSINESS</div>
+        <ul class="links">
+          <li><a href="https://x.com/BrettFromDJ" target="_blank" rel="noopener"><span><span class="t">Brett</span><span class="d">סטודיו של איש אחד בהיקף של מיליון דולר (DesignJoy)</span></span><span class="u">@BrettFromDJ</span></a></li>
+          <li><a href="https://x.com/startupvisuals" target="_blank" rel="noopener"><span><span class="t">Startup Visuals</span><span class="d">סטודיו עיצוב מוצר של אדם אחד לסטארטאפים של YC ו־a16z</span></span><span class="u">@startupvisuals</span></a></li>
+          <li><a href="https://x.com/designme" target="_blank" rel="noopener"><span><span class="t">DesignMe</span><span class="d">שותף עיצוב ופיתוח לסטארטאפים</span></span><span class="u">@designme</span></a></li>
+          <li><a href="https://x.com/adriankuleszo" target="_blank" rel="noopener"><span><span class="t">Adrian</span><span class="d">מנהל את DesignMe</span></span><span class="u">@adriankuleszo</span></a></li>
+          <li><a href="https://x.com/basit_designs" target="_blank" rel="noopener"><span><span class="t">Basit A. Khan</span><span class="d">שותף עיצוב והנדסה למייסדי AI</span></span><span class="u">@basit_designs</span></a></li>
+        </ul>
+        <div class="cat">DESIGN SYSTEMS &amp; UI LIBRARIES</div>
+        <ul class="links">
+          <li><a href="https://x.com/ersadwork" target="_blank" rel="noopener"><span><span class="t">Erşad</span><span class="d">בונה את AlignUI, מעצב ב־Kargul</span></span><span class="u">@ersadwork</span></a></li>
+          <li><a href="https://x.com/flohoeller" target="_blank" rel="noopener"><span><span class="t">Flo</span><span class="d">בונה ספריית UI מוכנה ל־agents (Affect UI)</span></span><span class="u">@flohoeller</span></a></li>
+          <li><a href="https://x.com/AgenticUi" target="_blank" rel="noopener"><span><span class="t">Agentic Design System</span><span class="d">מערכת עיצוב לחוויות של מוצרי AI</span></span><span class="u">@AgenticUi</span></a></li>
+          <li><a href="https://x.com/AdhamDannaway" target="_blank" rel="noopener"><span><span class="t">Adham Dannaway</span><span class="d">כתב את Practical UI, טיפים ל־UI ולמערכות עיצוב</span></span><span class="u">@AdhamDannaway</span></a></li>
+        </ul>
+        <div class="cat">DESIGN ENGINEERING, AI &amp; TOOLS</div>
+        <ul class="links">
+          <li><a href="https://x.com/MengTo" target="_blank" rel="noopener"><span><span class="t">Meng To</span><span class="d">מייסד Design+Code, מלמד מעצבים קוד</span></span><span class="u">@MengTo</span></a></li>
+          <li><a href="https://x.com/nolansym" target="_blank" rel="noopener"><span><span class="t">Jordan (nolansym)</span><span class="d">אוצרות של הנדסת עיצוב</span></span><span class="u">@nolansym</span></a></li>
+          <li><a href="https://x.com/neropursue" target="_blank" rel="noopener"><span><span class="t">Nero</span><span class="d">כלי AI ומדריכים, בונה את Inspora</span></span><span class="u">@neropursue</span></a></li>
+          <li><a href="https://x.com/stitchbygoogle" target="_blank" rel="noopener"><span><span class="t">Stitch by Google</span><span class="d">ה־AI של Google Labs לעיצוב UI</span></span><span class="u">@stitchbygoogle</span></a></li>
+        </ul>
+      </details>
+      <h4 style="margin-top:16px">גלריות של מסכים אמיתיים</h4>
+      <ul class="links">
+        <li><a href="https://mobbin.com" target="_blank" rel="noopener"><span><span class="t">Mobbin</span><span class="d">מסכים של אפליקציות ואתרים אמיתיים, עם חיפוש</span></span><span class="u">mobbin.com</span></a></li>
+        <li><a href="https://refero.design" target="_blank" rel="noopener"><span><span class="t">Refero</span><span class="d">ספריית רפרנס גדולה ל־UI ו־UX</span></span><span class="u">refero.design</span></a></li>
+        <li><a href="https://component.gallery" target="_blank" rel="noopener"><span><span class="t">Component Gallery</span><span class="d">איך מערכות עיצוב שונות פתרו את אותו רכיב</span></span><span class="u">component.gallery</span></a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="a-panel" id="a-s4" role="tabpanel" aria-labelledby="a-t4">
+    <div class="step-h"><span class="num">4</span><div><div class="k">RULE 4 · HANDS</div><h3 class="a-h">מחברים רק את הכלים שהתפקיד צריך.</h3></div></div>
+    <p class="why">כל כלי מיותר הוא עוד מקום לטעות בו.</p>
+    <ul>
+      <li>בסרגל הצד: <b><span class="en">Connect apps</span></b>. מחפשים, מוסיפים ומתחברים: <span class="en">Figma</span>, <span class="en">Linear</span> או <span class="en">Jira</span>, <span class="en">Slack</span>, <span class="en">GitHub</span>.</li>
+      <li>אין אפליקציה לכלי שלכם? אפשר לבקש מהבוט להוסיף שרת <span class="en">MCP</span> לפי כתובת.</li>
+    </ul>
+    <p class="why" style="margin-top:16px"><b style="color:var(--ink)">ומערכת העיצוב שלכם.</b> זה הדבר הכי חשוב שהוא קורא:</p>
+    <div class="prompt"><div class="prompt-bar"><span>PROMPT · 04</span><button class="copy" type="button">העתקה</button></div>
+<pre>זה קובץ מערכת העיצוב שלנו ב־Figma: <span class="ph">[קישור לקובץ]</span>
+תעבור עליו ותכתוב לי בקצרה: צבעים, טיפוגרפיה, ריווחים, ו־10 הרכיבים שהכי בשימוש.
+מעכשיו כל מסך נבנה רק מהם. תזכור את זה.</pre></div>
+    <div class="res"><ul class="links">
+      <li><a href="https://docs.x.ai/grok-bot/computer-and-apps" target="_blank" rel="noopener"><span><span class="t">המדריך הרשמי: המחשב והאפליקציות של הבוט</span></span><span class="u">docs.x.ai/grok-bot</span></a></li>
+    </ul></div>
+  </div>
+
+  <div class="a-panel" id="a-s5" role="tabpanel" aria-labelledby="a-t5">
+    <div class="step-h"><span class="num">5</span><div><div class="k">RULE 5 · BRAIN</div><h3 class="a-h">את הדרך שלכם כותבים ב־<span class="en">skills</span>.</h3></div></div>
+    <p class="why"><span class="en">skill</span> הוא הוראות קבועות למשימה. הוא נשמר בספרייה, וכל הבוטים שלכם יכולים להשתמש בו.</p>
+    <div class="prompt"><div class="prompt-bar"><span>PROMPT · 05</span><button class="copy" type="button">העתקה</button></div>
+<pre>תקרא את ה־skill הזה: <span class="ph">[קישור]</span>
+תשמור אותו אצלך כ־skill בשם <span class="ph">[שם]</span>, ותגיד לי במשפט אחד מתי תשתמש בו.</pre></div>
+    <div class="res">
+      <h4><span class="en">7 skills</span> לעיצוב <small>הרשימה של <a href="https://www.instagram.com/ux.robin/" target="_blank" rel="noopener" class="en">@ux.robin</a></small></h4>
+      <ul class="links">
+        <li><a href="https://github.com/Leonxlnx/taste-skill" target="_blank" rel="noopener"><span><span class="t">Taste Skill</span><span class="d">מכוונן גיוון בפריסה, בתנועה ובצפיפות, כדי שהתוצאה לא תיראה גנרית</span></span><span class="u">github.com/Leonxlnx</span></a></li>
+        <li><a href="https://aiforui.dev/skills/emil-design-eng" target="_blank" rel="noopener"><span><span class="t">Emil Kowalski</span><span class="d">החוקים של אנימציית UI טובה</span></span><span class="u">aiforui.dev</span></a></li>
+        <li><a href="https://github.com/oil-oil/oil-ui" target="_blank" rel="noopener"><span><span class="t">Oil UI</span><span class="d">בונה כמה כיוונים זה לצד זה, כדי שתבחרו את הטוב</span></span><span class="u">github.com/oil-oil</span></a></li>
+        <li><a href="https://github.com/fatihaydost/brand-identity-skill" target="_blank" rel="noopener"><span><span class="t">Brand Identity</span><span class="d">לוגו, טיפוגרפיה וצבעים, כמערכת אחת</span></span><span class="u">github.com/fatihaydost</span></a></li>
+        <li><a href="https://benji.org/stageshow" target="_blank" rel="noopener"><span><span class="t">Stageshow</span><span class="d">דמו מונפש של מוצר ובנטו לדף נחיתה. של Benji Taylor</span></span><span class="u">benji.org/stageshow</span></a></li>
+        <li><a href="https://github.com/enesozturk/dimensional-drawing" target="_blank" rel="noopener"><span><span class="t">Dimensional Drawing</span><span class="d">מצייר רכיבים כגיליון מפרט טכני</span></span><span class="u">github.com/enesozturk</span></a></li>
+        <li><a href="https://awwwards-mcp.vercel.app" target="_blank" rel="noopener"><span><span class="t">Awwwards MCP</span><span class="d">לא skill אלא שרת MCP: רפרנסים מאתרים עטורי פרסים לפני שבונים</span></span><span class="u">awwwards-mcp.vercel.app</span></a></li>
+      </ul>
+      <p class="note">הם נכתבו בשביל <span class="en">Claude Code</span>. ב־<span class="en">Grok Bot</span> שולחים לבוט את הקישור עם פרומפט 05. את <span class="en">Awwwards MCP</span> מוסיפים כשרת <span class="en">MCP</span>, כמו בצעד 4.</p>
+      <h4 style="margin-top:16px">התנהגויות וחוויה</h4>
+      <ul class="links">
+        <li><a href="https://designai-ui-resources.vercel.app/" target="_blank" rel="noopener"><span><span class="t">51 ספריות UI, גלריות וכלים</span><span class="d">קומפוננטות, תנועה ורפרנסים שהמעצבים מהרשימה המליצו עליהם</span></span><span class="u">designai-ui-resources</span></a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="a-panel" id="a-s6" role="tabpanel" aria-labelledby="a-t6">
+    <div class="step-h"><span class="num">6</span><div><div class="k">RULE 6 · RULES</div><h3 class="a-h">כל תיקון הופך לחוק.</h3></div></div>
+    <p class="why"><b style="color:var(--ink)">לא לשכוח: אחרי כל הערה, חוק.</b> ככה הבריף הבא מתחיל חכם יותר.</p>
+    <div class="prompt"><div class="prompt-bar"><span>PROMPT · 06 · אחרי כל הערה</span><button class="copy" type="button">העתקה</button></div>
+<pre>מעכשיו: <span class="ph">[החוק]</span>. למשל: בלי צלליות, רק גבולות.
+תוסיף את זה לחוקים שלך.</pre></div>
+    <div class="prompt"><div class="prompt-bar"><span>PROMPT · 06B · פעם בשבוע</span><button class="copy" type="button">העתקה</button></div>
+<pre>מה אתה זוכר על איך אני עובד? תכתוב לי את כל החוקים שלך ברשימה אחת.</pre></div>
+    <p class="note">אין לבוט מסך זיכרון. <b>כדי לראות מה הוא זוכר, שואלים אותו. כדי לתקן, אומרים לו.</b></p>
+  </div>
+
+  <div class="a-panel" id="a-s7" role="tabpanel" aria-labelledby="a-t7">
+    <div class="step-h"><span class="num">7</span><div><div class="k">RULE 7 · THE LOOP</div><h3 class="a-h">בן אדם בוחר. הסוכן לומד.</h3></div></div>
+    <p class="why">הסוכן עושה את העבודה השוחקת. ההחלטה נשארת אצלכם.</p>
+    <div class="prompt"><div class="prompt-bar"><span>PROMPT · 07</span><button class="copy" type="button">העתקה</button></div>
+<pre>ככה עובדים. תשמור את זה כ־skill בשם "הלולאה":
+1. אני שולח בריף, לרוב צילום מסך.
+2. אתה מביא רפרנסים ובונה שלושה כיוונים. אחד מסומן כהמלצה, עם הסבר.
+3. אתה שולח לי השוואה אחת, ואני בוחר.
+4. ההערות שלי נכנסות לחוקים.
+5. שום דבר לא עובר לפיתוח בלי "כן" ממני.</pre></div>
+  </div>
+
+<div class="a-panel" id="a-s8" role="tabpanel" aria-labelledby="a-t8">
+    <div class="step-h"><span class="num">+</span><div><div class="k">AND FROM HERE</div><h3 class="a-h">ומשם: משפרים אותו כל שבוע.</h3></div></div>
+    <div class="grid">
+      <div class="tile"><b>משימה אמיתית אחת בשבוע.</b><p>נותנים לו עבודה אמיתית, מתקנים, ושומרים את התיקון כחוק או כ־skill.</p></div>
+      <div class="tile"><b>מה שעובד פעמיים, הופך לשגרה.</b><p>מבקשים בשפה רגילה, והוא רץ לפי לוח זמנים גם כשהמחשב סגור.</p>
+        <div class="prompt"><div class="prompt-bar"><span>PROMPT · ROUTINE</span><button class="copy" type="button">העתקה</button></div>
+<pre>כל יום ראשון ב־9:00: <span class="ph">[המשימה]</span>.
+תשלח לי את התוצאה כאן, ואל תשלח שום דבר החוצה בלי אישור.</pre></div></div>
+      <div class="tile"><b>רוצים לשתף עם הצוות?</b><p>בפרטי הבוט: <span class="en">Share</span>, ואז <span class="en">Create a copy</span>, ומקבלים קישור לתבנית. לפני ששולחים, מורידים ממנה כתובות פנימיות ומידע של לקוחות.</p></div>
+      <div class="tile"><b>ומה לגבי השערים?</b><p>כשהבוט עובד, השאלה היא איפה אתם עוצרים אותו. שווה לבנות? זה הכיוון? זה מוכן? בשביל זה יש את ה־<span class="en">Gate Card</span>.</p></div>
+    </div>
+  </div>
+
+    <div class="a-foot">
+      <button class="a-prev" type="button" id="aPrev" hidden>הקודם</button>
+      <span class="count" id="aCount">0 / 7</span>
+      <button class="a-next" type="button" id="aNext">הצעד הבא ←</button>
+    </div>
+    <a class="lab-out" href="agent/">לפתוח את המדריך בעמוד משלו ←</a>
+  </div>
+</div></section>
+
+<!-- ═══ tomorrow ═══ -->
+<section id="tomorrow"><div class="wrap">
+  <div class="todo-head">
+    <div>
+      <div class="sec-k rv">04 · TOMORROW</div>
+      <h2 class="rv">מחר בבוקר</h2>
+    </div>
+    <div class="ring rv" aria-hidden="true"><svg viewBox="0 0 68 68"><circle class="bg" cx="34" cy="34" r="30"/><circle class="fg" id="ringFg" cx="34" cy="34" r="30"/></svg><span id="ringTxt">0/5</span></div>
+  </div>
+  <p class="sec-l rv">חמישה צעדים, מהקטן לגדול. הסימונים נשמרים בטלפון שלכם.</p>
+  <div class="todo" id="todo">
+    <label class="rv"><input type="checkbox" data-k="1"><div><b>בחרו תהליך אחד שאתם עושים כל שבוע.</b><span>לא הכי חשוב. הכי חוזר.</span></div></label>
+    <label class="rv"><input type="checkbox" data-k="2"><div><b>כתבו לו שלושה <span class="ltr">Gate Cards</span>.</b><span>שאלה של כן או לא בכל אחד. אם יצאו לכם שישה, מחקו שלושה.</span></div></label>
+    <label class="rv"><input type="checkbox" data-k="3"><div><b>הריצו פיצ׳ר אחד קטן, מקצה לקצה.</b><span>אחד לפני שלושה. קודם רואים איפה זה נשבר.</span></div></label>
+    <label class="rv"><input type="checkbox" data-k="4"><div><b>את הערת ה־<span class="ltr">review</span> הבאה כתבו בארבעה חלקים.</b><span>ובקשו <span class="ltr">Skill</span>. ככה ההערה לא חוזרת.</span></div></label>
+    <label class="rv"><input type="checkbox" data-k="5"><div><b>ספרו.</b><span>כמה הודעות שלחתם, ואיפה אמרתם ״לא״. זה המדד שלכם.</span></div></label>
+  </div>
+</div></section>
+
+<!-- ═══ the route ═══ -->
+<section class="route-sec" id="process" data-scene>
+  <div class="route-bg" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="sec-k rv">05 · THE ROUTE</div>
+    <h2 class="rv">איך אני ממליץ לעשות את זה</h2>
+    <p class="sec-l rv">תשע תחנות. בשלוש מהן אני מחליט, ובכל השאר הצוות עובד.</p>
+    <div class="route-wrap" id="route">
+      <span class="route-fill" id="routeFill" aria-hidden="true"></span>
+      <svg class="route-plane" id="routePlane" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 22.5 10.2 14 3 8.8v-2l7 2.4V4l-2-1.8V1l4 1.2L16 1v1.2L14 4v5.2l7-2.4v2L13.8 14z"/></svg>
+      <ol class="route">
+      <li><details><summary><span class="n">01</span><b>פגישה</b></summary><p>מה שנאמר בשיחה הופך לטיקטים. אף אחד לא כותב אותם ביד.</p></details></li>
+      <li><details><summary><span class="n">02</span><b>מחקר</b></summary><p>ה־<span class="ltr">PM</span> מפעיל את סוכן המחקר: איך אחרים פתרו את זה? שלושה מסכים ותובנה אחת, לכל טיקט.</p></details></li>
+      <li class="g"><details open><summary><span class="n">G0</span><b>שווה לבנות את זה?</b></summary><p>ה־<span class="ltr">PM</span> מביא היקף: מה בפנים, מה בחוץ, ואילו החלטות פתוחות. אני עונה כן או לא.</p></details></li>
+      <li class="g"><details><summary><span class="n">G1</span><b>זה הכיוון?</b></summary><p>שלושה כיוונים ב־<span class="ltr">Figma</span>, עם היתרון והמחיר של כל אחד. אני בוחר אחד ומנמק.</p></details></li>
+      <li><details><summary><span class="n">05</span><b>בנייה</b></summary><p><span class="ltr">Claude Code</span> מציג תוכנית, מחכה ל־<span class="ltr">go</span>, ובונה רק מקומפוננטות וטוקנים קיימים.</p></details></li>
+      <li><details><summary><span class="n">06</span><b>בדיקה עצמית</b></summary><p>הוא מריץ <span class="ltr">lint</span> ו־<span class="ltr">build</span>, פותח את העמוד, וכותב מה בדק ומה נשאר פתוח.</p></details></li>
+      <li><details><summary><span class="n">07</span><b>ה־<span class="ltr">review</span> שלי</b></summary><p>כאן נשאר לי טעם. מה שתיקנתי פעם אחת הופך ל־<span class="ltr">Skill</span>.</p></details></li>
+      <li class="g"><details><summary><span class="n">G2</span><b>זה מוכן לפיתוח?</b></summary><p>ה־<span class="ltr">PR</span>, ה־<span class="ltr">preview</span> החי, הבדיקות עברו, ההערות שלי טופלו.</p></details></li>
+      <li><details><summary><span class="n">09</span><b>פיתוח</b></summary><p>הודעה אחת למפתח, עם כל מה שהוא צריך. אני לא עושה <span class="ltr">merge</span>.</p></details></li>
+      </ol>
+    </div>
+
+    <div class="more rv">
+      <details><summary>מה צריך כדי להתחיל</summary><ul>
+        <li><b><span class="ltr">repo</span> עם קומפוננטות וטוקנים.</b> בלי זה הסוכן ממציא.</li>
+        <li><b>קובץ <span class="ltr">Figma</span> שהסוכן יכול לקרוא.</b> אצלי דרך <span class="ltr">Figma MCP</span>.</li>
+        <li><b>מקום אחד לטיקטים, וערוץ אחד להעברה.</b> אצלי <span class="ltr">Linear</span> ו־<span class="ltr">Slack</span>.</li>
+        <li><b>חדר אחד שבו הסוכנים מדברים איתכם.</b> אצלי <span class="ltr">Grok Bot</span>, מהטלפון.</li>
+      </ul></details>
+      <details><summary>מה לא הלך חלק בריצה</summary><ul class="honest">
+        <li><b>העמוד נפל באמצע הבנייה</b> לשגיאת 500, ורעננתי אותו ביד.</li>
+        <li><b>העיצוב אמר 8 מאמרים, ובנתונים היו 12.</b> הסוכן סימן את זה לפני שבנה.</li>
+        <li><b>אמרתי ״לא״ פעם אחת,</b> ב־<span class="ltr">review</span>, ו־<span class="ltr">G2</span> חיכה עד שזה תוקן.</li>
+      </ul></details>
+      <details><summary>איך בניתי את המצגת</summary><ul>
+        <li><b>קובץ <span class="ltr">HTML</span> אחד.</b> בלי <span class="ltr">Keynote</span> ובלי <span class="ltr">PowerPoint</span>.</li>
+        <li><b>עבדנו עליה שלושה:</b> אני, <span class="ltr">Grok Bot</span> ו־<span class="ltr">Claude</span>.</li>
+        <li><b>האיורים והאנימציות</b> נוצרו ב־<span class="ltr">Higgsfield</span>. כל מילה עליהם נכתבה בקוד.</li>
+      </ul></details>
+      <details><summary>איך צולם הדמו</summary><ul>
+        <li><b>ריצה אחת, מצולמת.</b> המסך של המחשב והטלפון, באותו זמן.</li>
+        <li><b>כל מה שרואים על המסכים אמיתי.</b> דברים פרטיים טושטשו, והעריכה נעשתה בקוד.</li>
+        <li><b>סצנת הפגישה מאוירת,</b> והקול של ה־<span class="ltr">PM</span> בה נוצר ב־<span class="ltr">AI</span>.</li>
+      </ul></details>
+    </div>
+  </div>
+</section>
+
+<div class="band" data-scene style="--img:url('img/stairs.jpg');--pos:50% 62%"><div class="band-img" aria-hidden="true"></div><div class="wrap">
+  <p>זה לא כלי. זה תהליך. <em>ותהליך אפשר ללמד.</em></p>
+</div></div>
+
+<!-- ═══ about + links ═══ -->
+<section class="about" id="about" style="padding-top:40px"><div class="wrap">
+  <div class="about-grid" data-scene>
+    <figure class="about-fig rv"><div class="orbit"></div><div class="halo"></div><img src="img/captain-standing.png" alt="דניאל בוארון, מצויר כקפטן" width="509" height="900" loading="lazy"></figure>
+    <div>
+      <div class="sec-k rv">06 · YOUR CAPTAIN</div>
+      <h2 class="rv">דניאל בוארון</h2>
+      <p class="about-tag rv">הופך צוותי עיצוב ומוצר לצוותים <em>שבונים</em>. מעיצוב לקוד, עם <span class="ltr">AI</span>.</p>
+      <p class="about-role rv"><b>מייסד <span class="ltr">Design AI</span></b> · <b><span class="ltr">VP Design</span> ב־<span class="ltr">Spring</span></b></p>
+      <div class="about-nums rv">
+        <div><b data-count="8">8</b><span>כנסים של <span class="ltr">Design AI</span></span></div>
+        <div><b>10,000+</b><span>מעצבים שהוכשרו</span></div>
+        <div><b>50+</b><span>סדנאות לצוותים</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="team" id="links">
+    <h3 class="rv">רוצים את זה אצלכם בצוות?</h3>
+    <p class="rv">זה מה שאני עושה עם ארגונים: לוקחים תהליך עבודה אחד שלכם, ובונים לו שערים.</p>
+    <div class="cta-links">
+      <a class="link pri rv" data-link="workshop" href="#"><img src="img/d2c.webp" alt="Design to Code" width="64" height="53" loading="lazy"><div><b>סדנה לארגונים</b><span>תהליך אחד שלכם, שלושה שערים, צוות שיודע להריץ את זה.</span></div><i aria-hidden="true">←</i></a>
+      <a class="link rv" data-link="designai" href="#" style="--d:60ms"><div><b class="ltr">Design AI</b><span>הקהילה, הכנסים והמדריכים.</span></div><i aria-hidden="true">←</i></a>
+      <a class="link rv" data-link="linkedin" href="#" style="--d:120ms"><div><b class="ltr">LinkedIn</b><span>דניאל בוארון. שם אני כותב על זה.</span></div><i aria-hidden="true">←</i></a>
+    </div>
+  </div>
+</div></section>
+
+<div class="band" data-scene style="--img:url('img/dawn.jpg');--pos:62% 50%;margin-top:60px"><div class="band-img" aria-hidden="true"></div><div class="wrap">
+  <p>הסוכנים עושים את העבודה. <em>המעצבים מחזיקים את השערים.</em></p>
+</div></div>
+</main>
+
+<footer><div class="wrap">
+  <img src="img/logo.svg" alt="Design AI" width="107" height="28">
+  <p>Design AI 8.0 · 16.12.2026 · Habima, Tel Aviv</p>
+</div></footer>
+
+<!-- phone dock -->
+<div class="dock" id="dock"><nav aria-label="ניווט מהיר">
+  <a href="#gates"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10a7 7 0 0 1 14 0v10M3 20h18"/></svg>שערים</a>
+  <a href="#gifts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7c-1.6-3.6-6.2-3-4.6 0M12 7c1.6-3.6 6.2-3 4.6 0"/></svg>מתנות</a>
+  <a href="#agent"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="8" width="14" height="10" rx="3"/><path d="M12 8V4.5M9.5 13h.01M14.5 13h.01M2.5 13H5M19 13h2.5"/></svg>סוכן</a>
+  <a href="#tomorrow"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.2 2.4 2.4 4.6-5"/></svg>מחר</a>
+  <a href="#about"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/></svg>מי אני</a>
+</nav></div>
+
+<!-- ═══ sheets ═══ -->
+<dialog class="sheet" id="g-card" aria-labelledby="g-card-h">
+  <header class="sh-bar"><span class="sh-file">gate-card.md</span><button class="copy" type="button" data-copy="t-card">העתקה</button><button class="x" type="button" data-close aria-label="סגירה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>
+  <div class="sh-in">
+    <h3 id="g-card-h">ה־<span class="ltr">Gate Card</span></h3>
+    <p>כרטיס אחד לכל שער. שלוש שורות. אם אי אפשר לענות עליו בכן או לא, זה עוד לא שער.</p>
+<pre class="he" id="t-card"># Gate Card · [שם השער]
+
+שאלה: שאלה אחת. התשובה היא כן או לא.
+מה רואים: מה אני צריך לראות לפני שאני עונה.
+מי אומר כן: שם אחד. לא ועדה.</pre>
+    <h4>שלושת הכרטיסים מהדמו, ממולאים</h4>
+    <div class="cards">
+          <div class="gcard"><header><b>G0</b><span>שווה לבנות</span></header><dl>
+            <div><dt>שאלה</dt><dd>שווה לבנות את זה?</dd></div>
+            <div><dt>מה רואים</dt><dd>מה בפנים, מה בחוץ, ואילו החלטות פתוחות.</dd></div>
+            <div><dt>מי אומר כן</dt><dd>אני</dd></div></dl></div>
+          <div class="gcard"><header><b>G1</b><span>כיוון</span></header><dl>
+            <div><dt>שאלה</dt><dd>זה הכיוון?</dd></div>
+            <div><dt>מה רואים</dt><dd>שלושה כיוונים ב־<span class="ltr">Figma</span>.</dd></div>
+            <div><dt>מי אומר כן</dt><dd>אני</dd></div></dl></div>
+          <div class="gcard"><header><b>G2</b><span>מוכן לפיתוח</span></header><dl>
+            <div><dt>שאלה</dt><dd>זה מוכן לפיתוח?</dd></div>
+            <div><dt>מה רואים</dt><dd>ה־<span class="ltr">PR</span>. ה־<span class="ltr">preview</span> החי. הבדיקות עברו. ההערות שלי טופלו.</dd></div>
+            <div><dt>מי אומר כן</dt><dd>אני</dd></div></dl></div>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="sheet" id="g-good" aria-labelledby="g-good-h">
+  <header class="sh-bar"><span class="sh-file">good-gate-bad-gate.md</span><button class="x" type="button" data-close aria-label="סגירה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>
+  <div class="sh-in">
+    <h3 id="g-good-h">שער טוב, שער רע</h3>
+    <p>אותו רגע בדיוק, שתי דרכים לשאול. ההבדל הוא אם הסוכנים ממשיכים לעבוד או מחכים לשיחה.</p>
+    <div class="cards two">
+          <div class="gcard bad"><header><b>NO</b><span>שער רע</span></header><dl>
+            <div><dt>שאלה</dt><dd>מה דעתך על העיצוב?</dd></div>
+            <div><dt>מה מולך</dt><dd>מסך אחד. בלי אפשרויות.</dd></div>
+            <div><dt>מה חוזר</dt><dd>דעה. ואז שיחה.</dd></div></dl></div>
+          <div class="gcard good"><header><b>YES</b><span>שער טוב</span></header><dl>
+            <div><dt>שאלה</dt><dd>זה הכיוון?</dd></div>
+            <div><dt>מה מולך</dt><dd>שלושה כיוונים ב־<span class="ltr">Figma</span>.</dd></div>
+            <div><dt>מה חוזר</dt><dd>כן או לא. ממשיכים.</dd></div></dl></div>
+    </div>
+    <p style="margin-top:16px"><b>וכמה שערים?</b> שלושה לכל פיצ׳ר. אתם החלק היחיד שלא רץ במקביל, אז כל שער נוסף עוצר את כולם. יותר מדי שערים, ואתם צוואר הבקבוק.</p>
+  </div>
+</dialog>
+
+<dialog class="sheet" id="g-prompt" aria-labelledby="g-prompt-h">
+  <header class="sh-bar"><span class="sh-file">build-prompt.md</span><button class="copy" type="button" data-copy="t-prompt">העתקה</button><button class="x" type="button" data-close aria-label="סגירה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>
+  <div class="sh-in">
+    <h3 id="g-prompt-h">ה־<span class="ltr">prompt</span> לבנייה</h3>
+        <p>המבנה של ה־<span class="ltr">prompt</span> שנחת בטרמינל בריצה. שתי השורות האחרונות הן העיקר: <b>קודם תוכנית, ואז לעצור אחרי ה־<span class="ltr">PR</span>.</b></p>
+<pre id="t-prompt">Build <span class="ph">[ticket ID]</span> "<span class="ph">[ticket title]</span>" in <span class="ph">[owner/repo]</span>.
+Branch <span class="ph">[branch-name]</span> from main.
+
+Design (approved at G1, direction <span class="ph">[letter · name]</span>): <span class="ph">[Figma link to the approved frame]</span>
+States (dark, loading, hover, focus): <span class="ph">[Figma link]</span>
+Component and token map: <span class="ph">[Figma link]</span>
+
+Scope: <span class="ph">[what this ticket replaces or adds, in two or three sentences]</span>.
+Out of scope: <span class="ph">[what stays out]</span>.
+Rules: existing components and tokens only, no new dependencies, copy from the Figma frames.
+
+First show me your plan and wait for my "go".
+After that, build it, open a PR into main titled "<span class="ph">[type: title (ticket ID)]</span>", and stop. Do not merge.</pre>
+        <details><summary>ה־<span class="ltr">prompt</span> מהריצה, כמו שהיה</summary>
+<pre>Build Linear ticket DAS-5 "Help Center page" in <span class="ph">[owner/repo]</span>. Branch <span class="ph">[branch]</span> from main.
+Design (approved G1, B · Search-first): <span class="ph">[Figma link]</span>
+Dark, loading, hover and focus states: <span class="ph">[Figma link]</span>
+Component and token map: <span class="ph">[Figma link]</span>
+Scope: replace the Coming Soon route at /help-center. Use the existing articles in src/features/help-center/data/articles.ts (8 articles, 4 topics). Search leads the page and filters title and body as you type. Topic chips start on All. Each article has its own page. No-results uses the shared EmptyResults component (Block layout) with a one-click reset.
+Out of scope: CMS, analytics, i18n, contact form.
+Rules: existing components and tokens only, no new dependencies, English copy from the Figma frames.
+First show me your plan and wait for my "go". After that, build it, open a PR into main titled "feat: help center (DAS-5)", and stop. Do not merge.</pre>
+          <p>שימו לב: ב־<span class="ltr">prompt</span> כתוב 8 מאמרים. בנתונים היו 12, והסוכן אמר לי את זה בתוכנית, לפני שבנה.</p>
+        </details>
+  </div>
+</dialog>
+
+<dialog class="sheet" id="g-review" aria-labelledby="g-review-h">
+  <header class="sh-bar"><span class="sh-file">review-comment.md</span><button class="copy" type="button" data-copy="t-review">העתקה</button><button class="x" type="button" data-close aria-label="סגירה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>
+  <div class="sh-in">
+    <h3 id="g-review-h">הערת <span class="ltr">review</span> שהופכת לכלל</h3>
+        <p>ארבעה חלקים. השלושה הראשונים מתקנים את המסך הזה. <b>הרביעי מתקן את כל המסכים הבאים.</b></p>
+<pre class="he" id="t-review">מה אני רואה: [עובדה על המסך, בלי פרשנות]
+למה זה לא טוב: [מה זה עושה למי שמשתמש]
+מה לעשות: [פעולה אחת]
+הכלל: [ניסוח שיעבוד גם בפעם הבאה]. תוסיף Skill כדי שזה לא יחזור.</pre>
+        <details><summary>ההערה שלי מהריצה</summary>
+<pre>Every row shows a topic badge, reading time and an arrow.
+They compete with the title, and the chips above already say the topic.
+Remove the badge.
+And add a Skill so this doesn't repeat: never repeat on every row what a filter or header above already shows; next to the title keep one quiet meta item plus the affordance.</pre>
+          <p>הסוכן לא לומד לבד. ה־<span class="ltr">Skill</span> נכתב כי ביקשתי אותו בהערה.</p>
+        </details>
+  </div>
+</dialog>
+
+<dialog class="sheet" id="g-skill" aria-labelledby="g-skill-h">
+  <header class="sh-bar"><span class="sh-file">.claude/skills/list-row-hierarchy/SKILL.md</span><button class="copy" type="button" data-copy="t-skill">העתקה</button><button class="x" type="button" data-close aria-label="סגירה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>
+  <div class="sh-in">
+    <h3 id="g-skill-h">ה־<span class="ltr">Skill</span> שנכתב בריצה</h3>
+        <p>הקובץ האמיתי, 77 שורות, כמו ש־<span class="ltr">Claude Code</span> כתב אותו אחרי ההערה שלי. אפשר להשתמש בו כמו שהוא, או כדוגמה למבנה: כלל, איך מיישמים, דוגמה של לפני ואחרי, ומתי מותר לחרוג.</p>
+<pre id="t-skill">---
+name: list-row-hierarchy
+description: Use when designing, building or reviewing any list, table or card grid (articles, tasks, users, apps, search results). Keeps rows quiet so the title leads - nothing a filter or header above already shows is repeated on every row, and each row gets one quiet meta item plus the affordance.
+---
+
+# List row hierarchy
+
+People read a list by scanning titles. Everything else on a row competes with
+the title, and it competes once per row, so one small extra becomes a whole
+column of noise.
+
+This skill comes from the design review of the Help Center (DAS-5, PR #19):
+every article row showed a topic badge, a reading time and an arrow, while the
+topic chips above the list already showed the topics.
+
+## The rules
+
+1. **Never repeat on every row what a filter or header above already shows.**
+   If chips, tabs, a select, a section heading or the page title already tell
+   the user the topic, status, owner or type, leave it off the rows.
+2. **Next to the title, keep one quiet meta item plus the affordance.**
+   One short, muted piece of meta (reading time, date, count) and the thing
+   that says "this opens" (a chevron, or the card itself). Nothing else.
+
+## How to apply
+
+Do this before adding anything to a row, and when reviewing a list.
+
+1. Write down what the controls and headings above the list already say:
+   filter chips, tabs, column headers, section title, result summary.
+2. For each element on the row, ask "is this already said above?". If yes,
+   remove it from the row. Do not make it smaller or lighter; remove it.
+3. From what is left besides the title and summary, pick the one meta item that
+   helps the user choose a row. Style it quietly: `text-xs` or `text-sm`,
+   `text-muted-foreground`, no border, no fill.
+4. Keep one affordance. A row that is a link gets a chevron at the end
+   (`rtl:rotate-180`). A card that is a link needs no extra icon.
+5. Make the same decision for every layout of the row. If the wide row drops
+   an item, the narrow card drops it too.
+
+Badges, pills and icons with a border or a fill are loud. One per row is
+already a lot. One per row that repeats a filter is always wrong.
+
+## Example: Help Center article rows
+
+The topic chips above the list ("All", "Getting started", "Account &amp; billing",
+...) already show the topics.
+
+Before, every row ended with three things competing with the title:
+
+```
+Create your workspace                  [Getting started]   2 min read   &gt;
+```
+
+After, the topic badge is gone, on wide rows and on narrow cards:
+
+```
+Create your workspace                                      2 min read   &gt;
+```
+
+See `src/features/help-center/components/article-list.tsx`.
+
+The "Related articles" cards on the article page follow the same rule: the
+article header above them already shows a topic badge, so each card shows only
+the reading time, the title and the summary. See
+`src/features/help-center/components/article-card.tsx`.
+
+## When a repeated value may stay
+
+- Nothing above the list shows it, and users need it to tell rows apart. Then
+  it can be the one meta item. It replaces the other meta; it is not added
+  next to it.
+- It is the point of the row, such as status in a task table that has a status
+  column. A table column with a header is not a per-row repeat.
+
+If you are not sure an item earns its place, leave it out and say so in the PR,
+so the designer can decide.</pre>
+  </div>
+</dialog>
+
+<dialog class="sheet" id="g-handoff" aria-labelledby="g-handoff-h">
+  <header class="sh-bar"><span class="sh-file">dev-handoff.md</span><button class="copy" type="button" data-copy="t-handoff">העתקה</button><button class="x" type="button" data-close aria-label="סגירה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>
+  <div class="sh-in">
+    <h3 id="g-handoff-h">הודעת ההעברה למפתח</h3>
+        <p>הודעה אחת, שבעה דברים. העברה לפיתוח היא קישור, לא פגישה.</p>
+<pre id="t-handoff"><span class="ph">[ticket ID]</span> · <span class="ph">[feature]</span>: full handoff
+• PR: <span class="ph">[link]</span>
+• Preview: <span class="ph">[link]</span>
+• What changed: <span class="ph">[what the user sees now that they did not see before]</span>
+• Components: <span class="ph">[which existing components were used, and anything new]</span>
+• Checks: <span class="ph">[which checks passed, and which did not]</span>
+• Still open: <span class="ph">[what is not done or not merged]</span>
+• Merge order: <span class="ph">[what has to merge first]</span></pre>
+        <details><summary>ההודעה מהריצה</summary>
+<pre>DAS-5 · Help Center: full handoff
+• PR: <span class="ph">[link]</span>
+• Preview: <span class="ph">[link]</span>
+• What changed: The Coming Soon page is replaced by a search-first Help Center with live search over title and body, topic chips (All is the default), article pages at /help-center/$slug, plus no-results and article-not-found states. Article rows show the title, reading time and an arrow, with no topic badge. It also adds the list-row-hierarchy Skill.
+• Components: Input, Button, Badge, Card, Separator, Skeleton, and the shared EmptyResults from #17. There are no new dependencies or tokens.
+• Checks: install-lint-build, Vercel, Security Reviewer and PR Router all passed. Bugbot came back neutral. PR Review approved it after the badge and EmptyResults fixes.
+• Still open: It isn't merged yet. Its empty-results.tsx is identical to the one in #17.
+• Merge order: #17 first, then #19.</pre>
+        </details>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"><span>הועתק</span></div>
+
+<script>
+(function(){
+'use strict';
+var d=document, root=d.documentElement, W=window;
+var calm=root.classList.contains('calm');
+function $(s,c){return (c||d).querySelector(s)}
+function $$(s,c){return Array.prototype.slice.call((c||d).querySelectorAll(s))}
+function clamp(v,a,b){return v<a?a:v>b?b:v}
+
+/* ── links: one place to change them ── */
+var LINKS={
+  workshop:'https://designai.co.il/workshop-for-product-n-design/',
+  designai:'https://designai.co.il',
+  linkedin:'https://www.linkedin.com/in/danielboaronux'
+};
+$$('[data-link]').forEach(function(a){
+  var url=LINKS[a.dataset.link];
+  if(url){a.href=url;a.target='_blank';a.rel='noopener'}
+  else{a.classList.add('soon');a.setAttribute('aria-disabled','true');a.removeAttribute('href')}
+});
+
+/* ── copy ── */
+var toast=$('#toast'),tt;
+function done(btn){
+  var t=btn.dataset.label||btn.textContent; btn.dataset.label=t;
+  btn.classList.add('ok'); btn.textContent='הועתק';
+  toast.classList.add('on'); clearTimeout(tt);
+  if(navigator.vibrate){try{navigator.vibrate(12)}catch(e){}}
+  tt=setTimeout(function(){toast.classList.remove('on')},1600);
+  setTimeout(function(){btn.classList.remove('ok');btn.textContent=t},1600);
+}
+function fallback(text,btn){
+  var ta=d.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;top:0;left:0;opacity:0';
+  (btn.closest('dialog')||d.body).appendChild(ta);ta.select();
+  try{d.execCommand('copy');done(btn)}catch(e){}
+  ta.remove();
+}
+d.addEventListener('click',function(e){
+  var btn=e.target.closest('[data-copy],.prompt .copy'); if(!btn) return;
+  var el=btn.dataset.copy?d.getElementById(btn.dataset.copy):$('pre',btn.closest('.prompt')); if(!el) return;
+  var text=el.textContent.replace(/ /g,' ').trim();
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){done(btn)},function(){fallback(text,btn)})}
+  else fallback(text,btn);
+});
+
+/* ── sheets ── */
+function openSheet(id,push){
+  var dlg=d.getElementById(id); if(!dlg||!dlg.showModal||dlg.open) return;
+  dlg.classList.remove('out'); dlg.showModal(); root.classList.add('lock');
+  $('.sh-in',dlg).scrollTop=0;
+  if(push!==false){try{history.replaceState(null,'','#'+id)}catch(e){}}
+}
+function closeSheet(dlg){
+  if(!dlg.open) return;
+  var fin=function(){dlg.classList.remove('out');dlg.close()};
+  if(calm) fin(); else{dlg.classList.add('out');setTimeout(fin,190)}
+}
+$$('dialog.sheet').forEach(function(dlg){
+  dlg.addEventListener('click',function(e){if(e.target===dlg||e.target.closest('[data-close]')) closeSheet(dlg)});
+  dlg.addEventListener('cancel',function(e){e.preventDefault();closeSheet(dlg)});
+  dlg.addEventListener('close',function(){root.classList.remove('lock');try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}});
+});
+d.addEventListener('click',function(e){var b=e.target.closest('[data-open]'); if(b) openSheet(b.dataset.open)});
+if(/^#g-/.test(location.hash)) setTimeout(function(){var el=d.getElementById(location.hash.slice(1)); if(el){$('#gifts').scrollIntoView();openSheet(el.id,false)}},350);
+
+/* ── the agent: one step on screen at a time ── */
+var tabs=$$('.a-tab'), panels=$$('.a-panel'), aPrev=$('#aPrev'), aNext=$('#aNext'), aCount=$('#aCount'), cur=0;
+function showStep(i,focus){
+  cur=clamp(i,0,tabs.length-1);
+  tabs.forEach(function(t,k){var on=k===cur;t.setAttribute('aria-selected',on?'true':'false');t.tabIndex=on?0:-1});
+  panels.forEach(function(p,k){p.classList.toggle('on',k===cur)});
+  aPrev.hidden=cur===0; aNext.hidden=cur===tabs.length-1;
+  aCount.textContent=cur<8?cur+' / 7':'+';
+  var t=tabs[cur], bar=t.parentNode, r=t.getBoundingClientRect(), b=bar.getBoundingClientRect();
+  bar.scrollBy({left:(r.left+r.width/2)-(b.left+b.width/2),behavior:calm?'auto':'smooth'});
+  if(focus) t.focus({preventScroll:true});
+}
+tabs.forEach(function(t,k){
+  t.addEventListener('click',function(){showStep(k)});
+  t.addEventListener('keydown',function(e){
+    if(e.key==='ArrowLeft'){showStep(cur+1,true);e.preventDefault()}
+    else if(e.key==='ArrowRight'){showStep(cur-1,true);e.preventDefault()}
+  });
+});
+function stepNav(dir){
+  showStep(cur+dir);
+  var top=$('#aTabs').getBoundingClientRect().top;
+  if(top<56||top>W.innerHeight*.6) W.scrollBy({top:top-72,behavior:calm?'auto':'smooth'});
+}
+aNext.addEventListener('click',function(){stepNav(1)});
+aPrev.addEventListener('click',function(){stepNav(-1)});
+showStep(0);
+
+/* ── the checklist remembers its ticks on this device ── */
+var KEY='three-gates-todo', st;
+try{st=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){st={}}
+var checks=$$('#todo input'), ringFg=$('#ringFg'), ringTxt=$('#ringTxt');
+function ring(){var n=checks.filter(function(c){return c.checked}).length;ringFg.style.strokeDashoffset=188.5*(1-n/checks.length);ringTxt.textContent=n+'/'+checks.length}
+checks.forEach(function(c){
+  c.checked=!!st[c.dataset.k];
+  c.addEventListener('change',function(){st[c.dataset.k]=c.checked;try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){} ring()});
+});
+ring();
+
+/* ── reveal, counters, dock state ── */
+var hasIO='IntersectionObserver' in W;
+if(hasIO&&!calm){
+  var rio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');rio.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px',threshold:.08});
+  $$('.rv').forEach(function(el){rio.observe(el)});
+  var cio=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(!e.isIntersecting) return; cio.unobserve(e.target);
+    var el=e.target, to=+el.dataset.count, t0=performance.now(), dur=700+to*40;
+    (function tick(now){var k=clamp((now-t0)/dur,0,1);el.textContent=Math.round(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(tick)})(t0);
+  })},{threshold:.6});
+  $$('[data-count]').forEach(function(el){cio.observe(el)});
+}else{$$('.rv').forEach(function(el){el.classList.add('in')})}
+
+var navLinks=$$('.dock a,.top nav a');
+if(hasIO){
+  var sio=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(!e.isIntersecting) return;
+    navLinks.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id)});
+  })},{rootMargin:'-45% 0px -50% 0px'});
+  ['home','gates','gifts','agent','tomorrow','process','about'].forEach(function(id){var el=d.getElementById(id); if(el) sio.observe(el)});
+}
+
+/* ── the scroll engine: one rAF, transforms only ── */
+var top=$('#top'), dock=$('#dock'), prog=$('#prog'), plane=$('#progPlane');
+var heroSky=$('#heroSky'), heroTxt=$('#heroTxt'), hero=$('#home');
+var starsA=$('.stars.a'), starsB=$('.stars.b');
+var gates=$('#gates'), gImgs=$$('.g-img',gates), gPans=$$('.g-panel',gates), gNums=$$('.g-num',gates), gDots=$$('.g-dots li',gates);
+var route=$('#route'), routeFill=$('#routeFill'), routePlane=$('#routePlane');
+var scenes=$$('[data-scene]'), live=[];
+if(hasIO){
+  var vio=new IntersectionObserver(function(es){es.forEach(function(e){var i=live.indexOf(e.target); if(e.isIntersecting){if(i<0)live.push(e.target)}else if(i>=0)live.splice(i,1)})},{rootMargin:'20% 0px 20% 0px'});
+  scenes.forEach(function(s){vio.observe(s)});
+}else live=scenes.slice();
+
+var ticking=false;
+function frame(){
+  ticking=false;
+  var y=W.scrollY||W.pageYOffset, vh=W.innerHeight, vw=d.documentElement.clientWidth, max=d.documentElement.scrollHeight-vh;
+  var p=max>0?clamp(y/max,0,1):0;
+  top.classList.toggle('solid',y>40);
+  dock.classList.toggle('on',y>vh*.45);
+  prog.style.transform='scaleX('+p.toFixed(4)+')';
+  plane.style.transform='translate3d('+(-p*(vw-14)).toFixed(1)+'px,0,0)';
+  if(calm) return;
+
+  starsA.style.transform='translate3d(0,'+(-y*.05).toFixed(1)+'px,0)';
+  starsB.style.transform='translate3d(0,'+(-y*.02).toFixed(1)+'px,0)';
+
+  /* hero: the gate comes closer, the words leave faster */
+  var hh=hero.offsetHeight;
+  if(y<hh){
+    var hp=clamp(y/hh,0,1);
+    heroSky.style.transform='translate3d(0,'+(hp*10).toFixed(2)+'%,0) scale('+(1+hp*.22).toFixed(4)+')';
+    heroTxt.style.transform='translate3d(0,'+(-hp*90).toFixed(1)+'px,0)';
+    heroTxt.style.opacity=clamp(1-hp*1.7,0,1).toFixed(3);
+  }
+
+  /* the three gates */
+  var gr=gates.getBoundingClientRect(), total=gr.height-vh;
+  if(total>0&&gr.top<vh&&gr.bottom>0){
+    var seg=clamp(-gr.top/total,0,1)*3, act=Math.min(2,Math.floor(seg));
+    for(var k=0;k<3;k++){
+      var l=seg-k;
+      var fin=k===0?1:clamp((l+.12)/.24,0,1), fout=k===2?1:clamp((1.12-l)/.24,0,1);
+      var lc=clamp(l,-.2,1.2);
+      gImgs[k].style.opacity=Math.min(fin,fout).toFixed(3);
+      gImgs[k].style.transform='translate3d(0,'+((.5-lc)*5).toFixed(2)+'%,0) scale('+(1.06+clamp(l,0,1)*.2).toFixed(4)+')';
+      var pin=k===0?1:clamp((l-.02)/.14,0,1), pout=k===2?1:clamp((.97-l)/.13,0,1), po=Math.min(pin,pout);
+      gPans[k].style.opacity=po.toFixed(3);
+      gPans[k].style.transform='translate3d(0,'+((1-pin)*44-(1-pout)*44).toFixed(1)+'px,0)';
+      gNums[k].style.transform='translate3d(0,'+((lc-.5)*-40).toFixed(1)+'px,0)';
+      gPans[k].classList.toggle('cur',po>.5);
+      gPans[k].classList.toggle('yes',l>.58);
+      gDots[k].classList.toggle('on',k===act);
+    }
+  }
+
+  /* scenes: -1 below the screen, 0 in the middle, 1 above */
+  for(var i=0;i<live.length;i++){
+    var r=live[i].getBoundingClientRect();
+    live[i].style.setProperty('--p',clamp(((vh/2)-(r.top+r.height/2))/(vh/2+r.height/2),-1,1).toFixed(4));
+  }
+
+  /* the route line fills as you fly it */
+  var rr=route.getBoundingClientRect();
+  if(rr.top<vh&&rr.bottom>0){
+    var rp=clamp((vh*.62-rr.top)/rr.height,0,1), h=rr.height-16;
+    routeFill.style.transform='scaleY('+rp.toFixed(4)+')';
+    routePlane.style.transform='translate3d(0,'+(rp*h-4).toFixed(1)+'px,0)';
+  }
+}
+function onScroll(){if(!ticking){ticking=true;requestAnimationFrame(frame)}}
+W.addEventListener('scroll',onScroll,{passive:true});
+W.addEventListener('resize',onScroll,{passive:true});
+$$('.route details').forEach(function(x){x.addEventListener('toggle',onScroll)});
+frame();
+})();
+</script>
+</body>
+</html>

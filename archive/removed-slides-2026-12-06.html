@@ -1,0 +1,40 @@
+<!-- Slide removed from index.html on 6.12.2026, after the dress rehearsal. Daniel: "את השקף הזה עם כל הערת review היא שיעור אפשר להוריד
+     כי אני אומר את זה כבר... יכול להוריד עומס גם." It was slide 26 (9:45, 40 seconds, three clicks), between the review clip and the G2 gate.
+     The same idea is in the opening remarks ("כל תיקון יכול להפוך לחוק"), and one sentence about the Skill moved into the notes of the review clip.
+     The section as it was. Backup of the whole deck: _backup-2026-12-06/index.before-remove-review-lesson.html -->
+
+  <section class="slide has-scene f14" data-title="Every review comment is a training session." data-one data-at="9:45" data-act="התהליך" data-pos="4">
+    <div class="scene" data-scene="14-logbook"></div>
+    <div class="body"><div class="train">
+      <div class="px">כל הערת <span dir="ltr">review</span> היא <span class="lime">שיעור.</span></div>
+      <div class="win diff">
+        <div class="win-bar"><span class="dots"></span><span>pull request #19 — files changed</span><span class="r">2</span></div>
+        <div class="diff-in">
+          <div class="cmt step" data-step="1" style="direction:ltr;text-align:left;border-right:0;border-left:4px solid var(--lime);padding:6px 0 6px 20px;font-size:30px"><small style="direction:rtl;text-align:left">ההערה שלי</small>Every row shows a topic badge, reading time and an arrow. They compete with the title, and the chips above already say the topic. Remove the badge.</div>
+          <div class="step" data-step="2"><div class="file">article-list.tsx</div><div class="del">- {topic &amp;&amp; &lt;Badge variant='outline'&gt;{topic}&lt;/Badge&gt;}</div></div>
+          <div class="skill step" data-step="3"><div class="file">.claude/skills/list-row-hierarchy/SKILL.md</div><div class="add">+ Never repeat on every row what a filter or header above already shows.</div><div class="add">+ Next to the title, keep one quiet meta item plus the affordance.</div></div>
+        </div>
+      </div>
+    </div></div>
+    <aside class="notes"><p data-s="0">כל הערת review היא שיעור.</p><p data-s="1"><b>1.</b> ההערה שלי: בכל שורה יש תגית נושא, זמן קריאה וחץ. הם מתחרים בכותרת, והצ'יפים למעלה כבר אומרים את הנושא. להוריד את התגית.</p><p data-s="2"><b>2.</b> התיקון: התגית יורדת מכל שורה.</p><p data-s="3"><b>3.</b> וזה החלק החשוב: באותו PR נכנס גם Skill, כי ביקשתי אותו בהערה: "And add a Skill so this doesn't repeat".</p><p data-s="3">בפעם הבאה שהוא בונה רשימה, הוא טוען את ה-Skill הזה.</p></aside>
+  </section>
+
+
+<!-- The G2 gate slide as it was until 6.12.2026 (evening), with its click: the "כן" stamp and the animation of the screen going through /ship to the
+     developer ("כן · /ship בודק ומנקה את ה-PR · ואז הודעה אוטומטית למפתח"). Daniel asked that the yes come AFTER the clip in which he goes over the
+     product, so the gate slide now only asks the question; the yes is the end of the clip, and the next slide is "ומכאן: /ship".
+     To bring the click back, put this section in place of the current one. Backup: _backup-2026-12-06/index.before-g2-gate-question-only.html -->
+
+  <section class="slide gt viaship" data-title="G2 · Ready for dev?" data-one data-at="9:45" data-act="התהליך" data-pos="5">
+    <div class="gt-head"><div class="gt-n">שער החלטה 3 מתוך 3</div><div class="gt-q"><b class="gtag">G2</b><span>מוכן לפיתוח?</span></div></div>
+    <div class="gt-track r"></div><div class="gt-track l"></div>
+    <div class="gt-st from"><img src="scenes/drafts/stage-cards/cast-claude-code.jpg" alt=""><b><span dir="ltr">Claude Code</span><i>מביא</i></b></div>
+    <div class="gt-st to"><img src="scenes/drafts/stage-cards/cast-dev.jpg" alt=""><b><span dir="ltr">Developer</span><i>מקבל הודעה</i></b></div>
+    <div class="ck-post ship-post"><b dir="ltr">/ship</b></div>
+    <div class="gt-token"><span class="gt-cap"><span class="c0">המסך המוכן</span><span class="c1"><img src="assets/prev-conf/github-logo-black.svg" alt="">ה־<span dir="ltr">PR</span>, נקי</span></span><img class="f" src="scenes/drafts/stage-cards/f7b-after.jpg" alt=""><img class="f after" src="scenes/drafts/stage-cards/f8-g2.jpg" alt=""><em class="gt-stamp step" data-step="1">כן</em><em class="gt-stamp clean">נקי</em></div>
+    <div class="gt-bar"><b>G2</b></div>
+    <div class="gt-me"><img src="scenes/drafts/stage-cards/cast-me-decide.jpg" alt=""></div>
+    <div class="gt-say"><b class="gt-i">אני מחליט</b><p class="gt-y step" data-step="1"><em>כן</em><span><span dir="ltr">/ship</span> בודק ומנקה את ה־<span dir="ltr">PR</span></span></p><p class="gt-y then">ואז הודעה אוטומטית למפתח</p></div>
+    <p class="gt-no"><em>לא</em><span>חוזר לתיקון</span><i>→</i></p>
+    <aside class="notes"><p data-s="0">שער שלישי ואחרון. זה מוכן לפיתוח?</p><p data-s="0">שימו לב: אני לא עושה merge. אני לא משחרר לפרודקשן. אני אומר "מוכן לפיתוח".</p><p data-s="0"><b>ובמקביל:</b> את אותו שער עברו גם שני הפיצ'רים האחרים, כל אחד עם ה-PR שלו.</p><p data-s="0">מה שמגיע אליי בשער הוא המסך עצמו, חי ומוכן. אני מעצב: אני שופט את המסך, לא את הקוד.</p><p data-s="1"><b>קליק, כן:</b> וזה עוד לא עובר למפתח. /ship בודק את ה-PR ומחזיר אותו נקי, ורק אז יוצאת ההודעה האוטומטית למפתח.</p></aside>
+  </section>

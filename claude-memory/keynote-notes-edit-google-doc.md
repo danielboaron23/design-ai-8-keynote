@@ -1,0 +1,29 @@
+---
+name: keynote-notes-edit-google-doc
+description: The Google Doc where Daniel edits his keynote speaker notes by hand, and how the text goes back into the decks
+metadata:
+  type: reference
+---
+
+Google Doc "הערות דובר · גרסת עריכה · Design AI 8.0 (13.12)", in Daniel's own Drive, private (holds speaker notes; never share): document ID `1MG0FBueaCi40Kfyy5PLS5k4iZ1YMJkchww_RltG7cxQ`. Created 13 Dec 2026 because he asked for a version of the notes he can edit by hand and send back; he chose Google Doc over a local file.
+
+One HEADING_2 per slide ("פתיחה N · …" for the 18 opening slides, "הרצאה N · …" for the 39 flight slides); a line per sentence; grey lines starting with "תזכורת:" are the `todo-n` reminders. Clicks are not written in the doc.
+
+Round trip: `rehearsal/notes-edit/export_notes.py` wrote `notes-edit.html` (uploaded and converted) and `base.json` (the base to diff against). When he says "סיימתי": read the doc (it is large, read it through a subagent or into a file), match by slide heading, keep unchanged lines exactly as they are in the deck, give a changed line the click attributes of the line it replaced, give a new line the click of the line above it, show him a short per-slide list of what changed, then insert with a backup, run the full walk, rebuild the practice sheet. His wording goes in as written; stop only for a line that does not fit the presenter view, a changed number, or a claim about the filmed run. Deck state at export: `_backup-2026-12-13/index.at-notes-export.html` and `opening.at-notes-export.html`. The import tool exists: `python3 -I rehearsal/notes-edit/import_notes.py` lists the differences, `--apply "הרצאה 3" …` writes the named slides (back up first, then re-run `export_notes.py` to refresh base.json). The doc is read by a subagent that dumps it to `rehearsal/notes-edit/returned.json` (paragraphs with runs). See [[speaker-notes-only-what-he-says]].
+
+Round 1 (13 Dec 2026): he edited 14 of 57 slides. His own cuts went in as written (opening 7; flight 3, 9, 10, 18, 19, 22, 34). He also leaves requests to me in brackets at the end of a line, e.g. "(תהדק את המשפט הזה)": those are not text, they are asks for a draft, and they wait for his approval like any rewrite of mine. He stated a rule for the video slides: the slide before each video is where he explains what the audience is about to see, and while a video slide is showing he speaks as little as possible (he was told so), so narration belongs on the slide before, not on the video slide.
+
+Later on 13 Dec he approved my draft and it went in: his bracketed asks (opening 6 and 16, flight 8, 9, 37) and all ten explainer-and-video pairs (13→14 … 33→34). Video slides now show only the line said when the clip ends, visible from the start of the clip; what the clip shows is a grey reminder; slides 18 and 22 have nothing to say, so they show one cue line "שקט עד סוף הסרטון. ואז קליק." (my addition, he was told). Times after this: flight 16:00, opening 10:55 (deckLen 655), show 26:55. The Google Doc was NOT updated afterwards, so it is behind the decks; refresh it (or make a new one) before he edits there again. Open: what he meant by "(שהמילה תמיד תופיע)" on flight slide 36.
+
+Still 13 Dec: the time targets after the clip slides were moved (the end line is now said after the clip), so flight is 16:47 and the show 27:42 with 2:18 spare; opening stays 10:55. The word on flight slide 36 was fixed to land even when the window is covered (his "(שהמילה תמיד תופיע)"). A full check session passed; its log and slide sheets are in `rehearsal/check-2026-12-13/`. Before any check session he wants to be told what will be run first. Still not rebuilt: the practice sheet; not refreshed: the Google Doc.
+
+14 Dec 2026: Daniel removed the three "ובמקביל:" asides from the notes of flight slides 17, 19 and 27 (he felt the word would confuse the audience; talk about the three features in parallel stays only where it belongs, slides 32 to 35, plus slides 4 and 37). Do not add such asides back. Flight is now 16:27, show 27:22, spare 2:38. Practice sheet v4 (built 13 Dec) still has those three lines.
+
+14 Dec 2026, later: he felt the "no" at the review (flight slides 25 to 27) was overloaded. Agreed outcome: the "no" stays, the morals around it were cut. After the review clip he says only "שער שרק אומר כן הוא לא שער."; the Skill point is left to the clip captions; "רק מה שעובר את ה-review מגיע לשער" (my sentence, he accepted it) ties the review to the third gate. Flight is now 16:07, show 27:02, spare 2:58. Practice sheet v5 predates this.
+
+14 Dec 2026, afternoon: he started another pass over the notes, slide by slide, in chat (not in the Google Doc): he quotes lines, asks what I think, I answer with a short draft, he says "כן, תכניס". Aim in his words: sharpen, shorten, get the message across. Pattern that worked on opening slide 3: say only the numbers that are on the screen (two instead of six). Opening is now 10:50, flight 16:07, show 26:57, spare 3:03. Rebuild the practice sheet once at the end of this pass, not after every slide (v6 predates opening slide 3).
+
+14 Dec 2026, his instruction for this pass over the notes: "לא צריך לגבות, אנחנו פשוט נתקן את הטקסט וזהו". So for note-text fixes in this pass: edit directly, no backup, keep it quick (my reading: also no full walk and no picture after every slide; run one full walk and rebuild the practice sheet at the end of the pass). This is about his text fixes in the notes, not about anything on screen or anything destructive. Opening is now 10:45, show 26:52.
+
+14 Dec 2026: the word "בוט" confuses him. In everything he says (speaker notes, drafts) write "סוכן" / "סוכנים", never "בוט". The product name "Grok Bot" stays. Replaced in all notes on 14 Dec; he then asked for the same on the slides themselves, done 14 Dec (opening slide 11, flight slides 5 and 22); English UI text inside the Grok Bot illustration ("New Bot" etc.) was left as is.
+

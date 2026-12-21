@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="he">
+<head>
+<meta charset="utf-8">
+<title>Design AI 8.0 · Stage</title>
+<meta name="robots" content="noindex">
+<!--
+  THE FILE TO OPEN ON STAGE.  start-deck.command starts its own server and opens it: http://localhost:4181/stage.html   (4180 is the Claude app's preview server)
+
+  It shows the opening remarks and then the flight talk ("Three Gates") in one window, one after the other.
+  Why a wrapper: full screen belongs to this page, so it survives the hand-over from the opening to the talk.
+
+  Keys (a clicker is a keyboard):  → ↓ Space PageDown Enter = next   ·   ← ↑ PageUp Backspace = back
+                                   F or F5 = full screen   ·   P = speaker view (second window)
+  Resume after a reload: the address keeps the place (#o5 = opening slide 5, #f12 = flight slide 12).
+-->
+<style>
+html,body{margin:0;height:100%;background:#050506;overflow:hidden}
+iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#050506}
+</style>
+</head>
+<body>
+<iframe id="deck" allow="autoplay; fullscreen" title="deck"></iframe>
+<script>
+(function(){
+  var f = document.getElementById('deck'), last = null;
+  var OPENING = 'opening/index.html', FLIGHT = 'index.html', OPENING_LAST = 17;
+
+  // where to start: #o<n> opening slide n, #f<n> flight slide n, nothing = opening slide 1
+  var m = /^#([of])(\d+)$/.exec(location.hash);
+  f.src = m ? (m[1] === 'o' ? OPENING : FLIGHT) + '#' + m[2] : OPENING + '#1';
+
+  function inFlight(){ try { return !/\/opening\//.test(f.contentWindow.location.pathname); } catch (e) { return false; } }
+  function toggleFs(){
+    if (document.fullscreenElement) document.exitFullscreen();
+    else { var p = document.documentElement.requestFullscreen(); if (p && p.catch) p.catch(function(){}); }
+  }
+  var NEXT = ['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter'], PREV = ['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'];
+
+  // the decks run inside the frame and take the keys themselves; these few are handled here first
+  function hook(){
+    var w = f.contentWindow;
+    try { w.focus(); } catch (e) {}
+    w.addEventListener('keydown', function(e){
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.key === 'f' || e.key === 'F' || e.key === 'F5'){
+        e.preventDefault(); e.stopImmediatePropagation();
+        if (!e.repeat && !(e.key === 'F5' && document.fullscreenElement)) toggleFs();
+        return;
+      }
+      // back from the first slide of the flight talk returns to the last slide of the opening
+      if (PREV.indexOf(e.key) >= 0 && inFlight() && last && last.deck !== 'opening' && last.index === 0 && !last.step){
+        e.preventDefault(); e.stopImmediatePropagation();
+        if (!e.repeat){ last = null; f.src = OPENING + '#' + OPENING_LAST; }
+      }
+    }, true);
+  }
+  f.addEventListener('load', hook);
+
+  // remember the place, so a reload (or reopening this file) resumes where the show was
+  function onState(d){
+    if (!d || d.type !== 'deck-state') return;
+    last = d;
+    try { history.replaceState(null, '', '#' + (d.deck === 'opening' ? 'o' : 'f') + (d.index + 1)); } catch (e) {}
+  }
+  // 6.12: the place comes from this page's own deck only. It used to come over the shared channel, so another open copy of the deck could overwrite it.
+  addEventListener('message', function(e){
+    if (e.source !== f.contentWindow) return;
+    if (e.data && e.data.type === 'stage-fs') toggleFs();
+    else onState(e.data);
+  });
+
+  // typing a new place in the address (#o5, #f12) jumps there without a reload
+  addEventListener('hashchange', function(){
+    var j = /^#([of])(\d+)$/.exec(location.hash);
+    if (!j) return;
+    if (last && (last.deck === 'opening' ? 'o' : 'f') === j[1] && last.index + 1 === +j[2]) return;
+    f.src = (j[1] === 'o' ? OPENING : FLIGHT) + '#' + j[2];
+  });
+
+  // if this page itself has the keyboard (not the frame), pass the keys on and give the frame the focus
+  addEventListener('keydown', function(e){
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.key === 'f' || e.key === 'F' || e.key === 'F5'){ e.preventDefault(); if (!e.repeat) toggleFs(); return; }
+    var dir = NEXT.indexOf(e.key) >= 0 ? 'next' : PREV.indexOf(e.key) >= 0 ? 'prev' : null;
+    if (!dir) return;
+    e.preventDefault();
+    if (!e.repeat) f.contentWindow.postMessage({ type: 'deck-nav', dir: dir, id: Date.now() + '-' + Math.random() }, '*');
+    try { f.contentWindow.focus(); } catch (err) {}
+  });
+  addEventListener('focus', function(){ try { f.contentWindow.focus(); } catch (e) {} });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>סטוריבורד · Three Gates</title>
+<style>
+@font-face{font-family:'ElmsSans';src:url('fonts/ElmsSans-VariableFont_wght.ttf') format('truetype');font-weight:100 900}
+@font-face{font-family:'Ploni';src:url('fonts/ploni-regular.woff2') format('woff2');font-weight:400}
+@font-face{font-family:'Ploni';src:url('fonts/ploni-bold.woff2') format('woff2');font-weight:700 800}
+@font-face{font-family:'JetBrains Mono';src:url('fonts/JetBrainsMono-Regular.ttf') format('truetype');font-weight:400}
+:root{--ink:#07070A;--surf:#0E0E13;--line:rgba(244,244,246,.14);--paper:#F4F4F6;--dim:rgba(244,244,246,.62);--lime:#D6F225;--amber:#FFB43C}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--ink);color:var(--paper);font-family:'Ploni','Helvetica Neue',Arial,sans-serif;line-height:1.5}
+.wrap{max-width:1180px;margin:0 auto;padding:56px 24px 96px}
+h1{font-size:44px;font-weight:800;line-height:1.1;text-wrap:balance}
+.intro{color:var(--dim);font-size:19px;max-width:62ch;margin-top:14px}
+.legend{display:flex;flex-wrap:wrap;gap:10px 26px;margin:26px 0 8px;font-size:15px;color:var(--dim)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:8px;vertical-align:-1px}
+.scene{margin-top:54px;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:28px;align-items:start}
+.shot{position:relative;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#000;direction:ltr}
+.shot img{display:block;width:100%;height:auto}
+.shot .hl{position:absolute;left:5%;top:7%;max-width:62%;font-family:'ElmsSans',sans-serif;font-variation-settings:'wght' 330;font-size:clamp(18px,2.6vw,34px);line-height:1.08;letter-spacing:-.005em;text-shadow:0 2px 18px #000}
+.shot .hl b{color:var(--lime);font-variation-settings:'wght' 330;font-weight:inherit}
+.shot .tag{position:absolute;left:5%;bottom:6%;font:400 13px/1 'JetBrains Mono',monospace;color:var(--ink);background:var(--lime);padding:7px 10px;border-radius:5px}
+.meta .num{font:400 14px/1 'JetBrains Mono',monospace;color:var(--lime);direction:ltr;text-align:right;unicode-bidi:isolate}
+.meta h2{font-size:25px;font-weight:800;line-height:1.2;margin:10px 0 14px;text-wrap:balance}
+.meta dl{display:grid;grid-template-columns:auto 1fr;gap:9px 14px;font-size:16.5px}
+.meta dt{color:var(--dim);white-space:nowrap}
+.meta .fix{margin-top:14px;padding:10px 14px;border-inline-start:3px solid var(--amber);color:var(--amber);font-size:15px}
+.rest{margin-top:72px;border-top:1px solid var(--line);padding-top:30px}
+.rest h2{font-size:26px;font-weight:800;margin-bottom:12px}
+.rest li{margin:8px 22px 0 0;font-size:17px;color:var(--dim)}
+.rest li b{color:var(--paper);font-weight:700}
+@media (max-width:820px){.scene{grid-template-columns:1fr}.wrap{padding:36px 16px 72px}h1{font-size:32px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>הסטוריבורד: טיסת לילה, מהשדה ועד אור ראשון</h1>
+  <p class="intro">חמש עשרה סצנות, אחת לכל רגע שנושא מסר במצגת, ומסגרת אחת לסרטונים שתקליט. על כל תמונה מופיעה הכותרת האמיתית של השקף, כדי לראות איך זה ייראה. הסטוריבורד אושר ב-21.11: כל הסצנות קיבלו לופ של 8 שניות (<span dir="ltr">scenes/loops/</span>) והן מחוברות למצגת עצמה. הדף הזה נשאר כתיעוד. אחרי הסטוריבורד נוספו עוד סצנות (המדרגות, השער, לוח ההמראות, ההמראה) והקברניט צויר מחדש לפי התמונה של דניאל; את כולן רואים במצגת עצמה.</p>
+  <div class="legend">
+    <span><i style="background:var(--lime)"></i>ליים: אתה, וכל מה שאתה מחליט</span>
+    <span><i style="background:var(--amber)"></i>ענבר: האורות של הצוות והמטוס</span>
+    <span><i style="background:var(--paper)"></i>לבן: העולם, בקו יד</span>
+  </div>
+
+  <section class="scene">
+    <div class="shot"><img src="scenes/thumbs/01-airport-four-terminals.jpg" alt="שדה תעופה בלילה, ארבעה טרמינלים ודמות אחת שרצה ביניהם"><div class="hl">Four terminals.<br>One of <b>me</b>.</div></div>
+    <div class="meta"><div class="num">01 · slide 2</div><h2>הפתיחה: ארבעה טרמינלים, ואתה אחד</h2>
+      <dl><dt>מה רואים</dt><dd>שדה תעופה מלמעלה. ארבעה טרמינלים, מטוס ליד כל אחד, ואתה רץ ביניהם עם ערימת ניירות.</dd>
+      <dt>בקליק</dt><dd>המצלמה יורדת מהשמיים אליך, ושביל הצעדים מצטייר נקודה אחרי נקודה.</dd>
+      <dt>הלופ</dt><dd>אתה רץ, והאורות על הגגות מהבהבים.</dd></dl></div>
+  </section>
+
+  <section class="scene">
+    <div class="shot"><img src="scenes/thumbs/02-boarding.jpg" alt="הצוות עולה במדרגות למטוס, הקברניט עומד למטה ומסתכל"><div class="hl">A team feeds the terminals.<br>I decide <b>three times</b>.</div></div>
+    <div class="meta"><div class="num">02 · slide 3</div><h2>ההבטחה: הצוות עולה למטוס</h2>
+      <dl><dt>מה רואים</dt><dd>ה-PM, החוקר והמעצבת עולים במדרגות. אתה עומד למטה, רגוע, ידיים בכיסים.</dd>
+      <dt>בקליק</dt><dd>המטוס נכנס מימין, והצוות מופיע אחד אחרי השני.</dd>
+      <dt>הלופ</dt><dd>הצוות מטפס, האור מהדלת מרצד.</dd></dl></div>
+  </section>
+
+  <section class="scene">
+    <div class="shot"><img src="scenes/thumbs/03-empty-cockpit.jpg" alt="קוקפיט ריק בלילה, ההגה זז לבד"><div class="hl" style="left:30%;top:22%;max-width:44%;text-align:center">Amazing.<br>And a little scary.</div></div>
+    <div class="meta"><div class="num">03 · slide 7</div><h2>רגע הפחד: הכיסא ריק</h2>
+      <dl><dt>מה רואים</dt><dd>קוקפיט בלי אף אחד. ההגה מסובב, המצערות דחופות קדימה. אין ליים בתמונה בכלל.</dd>
+      <dt>בקליק</dt><dd>דחיפה איטית פנימה, אל הכיסא הריק.</dd>
+      <dt>הלופ</dt><dd>ההגה זז מעט לבד, והנורות מהבהבות.</dd></dl></div>
+  </section>
+
+  <section class="scene">
+    <div class="shot"><img src="scenes/thumbs/04-cockpit-thesis.jpg" alt="הקברניט בקוקפיט, ידו ליד שלושה מתגים בליים"><div class="hl" style="left:26%;top:9%;max-width:60%">Agents do the work.<br><b>I hold the gates.</b></div></div>
+    <div class="meta"><div class="num">04 · slide 8</div><h2>התזה: אתה חוזר לכיסא</h2>
+      <dl><dt>מה רואים</dt><dd>אותו קוקפיט, ועכשיו אתה בו. היד שלך ליד שלושה מתגים בליים: שלושת השערים.</dd>
+      <dt>בקליק</dt><dd>שלושת המתגים נדלקים אחד אחרי השני, והמסלול מתקרב בחלון.</dd>
+      <dt>הלופ</dt><dd>המחוגים זזים, אורות המסלול מנצנצים.</dd></dl></div>
+  </section>
+
+  <section class="scene">
+    <div class="shot"><img src="scenes/thumbs/05-crew-plane.jpg" alt="המטוס מהצד: הקברניט בקוקפיט, שלושה אנשי צוות בחלונות, מנוע גדול מקדימה"><div class="hl">The interface. The power.<br>The <b>decision</b>.</div></div>
+    <div class="meta"><div class="num">05 · slide 9</div><h2>הצוות: מי יושב איפה</h2>
+      <dl><dt>מה רואים</dt><dd>אתה בקוקפיט. PM, Research ו-Designer בחלונות. Claude Code הוא המנוע. השמות ייכתבו במצגת עצמה, לא בתמונה.</dd>
+      <dt>בקליק</dt><dd>המצלמה נעה לאורך המטוס: מהחלונות (הממשק), אל המנוע (הכוח), אל הקוקפיט (ההחלטה).</dd>
+      <dt>הלופ</dt><dd>העננים זזים, הצוות זז בחלונות, המנוע מסתובב.</dd></dl></div>
+  </section>
+
+  <section class="scene">
+    <div class="shot"><img src="scenes/thumbs/06-route-map.jpg" alt="מפת ניווט בקו יד עם נתיב מנוקד ושלוש נקודות ציון בליים"><div class="hl">One feature.<br>Three <b>stops</b>.</div></div>
+    <div class="meta"><div class="num">06 · slide 10</div><h2>המפה: נתיב אחד, שלוש תחנות</h2>
+      <dl><dt>מה רואים</dt><dd>מפת טיסה. נתיב מנוקד משדה לשדה, ועליו שלושה מעוינים בליים: G0, G1, G2.</dd>
+      <dt>בקליק</dt><dd>הנתיב מצטייר, והמעוינים נדלקים לפי הסדר.</dd>
+      <dt>הלופ</dt><dd>המטוס הקטן מתקדם לאורך הנתיב.</dd></dl></div>
+  </section>
+
+  <section class="scene">
+    <div class="shot"><img src="scenes/thumbs/07-g0-runway.jpg" alt="המטוס עומד בתחילת המסלול, פס אורות בליים חוצה את המסלול לפניו"><div class="hl">Is this worth<br><b>building</b>?</div><div class="tag">G0 · cleared for takeoff?</div></div>
+    <div class="meta"><div class="num">07 · slide 12</div><h2>G0: מאושר להמראה?</h2>
+      <dl><dt>מה רואים</dt><dd>המטוס עומד ומחכה. לפניו פס אורות בליים שחוצה את המסלול: השער עוד סגור.</dd>
+      <dt>בקליק</dt><dd>זום אל הפס. כשאתה אומר כן, הוא נפתח.</dd>
+      <dt>הלופ</dt><dd>אורות המסלול רצים קדימה.</dd></dl></div>
+  </section>
+
+  <section class="scene">
+    <div class="shot"><img src="scenes/thumbs/08-g1-three-routes.jpg" alt="המטוס מעל העננים, שלושה נתיבים מנוקדים לפניו, האמצעי בליים"><div class="hl">Three directions.<br>I pick <b>one</b>.</div><div class="tag">G1 · which route?</div></div>
+    <div class="meta"><div class="num">08 · slide 14</div><h2>G1: איזה נתיב?</h2>
+      <dl><dt>מה רואים</dt><dd>שלושה נתיבים נפתחים לפני המטוס. זה בדיוק "שלושה כיוונים, אני בוחר אחד".</dd>
+      <dt>בקליק</dt><dd>שני נתיבים דועכים, ואחד נדלק בליים.</dd>
+      <dt>הלופ</dt><dd>העננים חולפים מתחת.</dd></dl></div>
+  </section>
+
+  <section class="scene">
+    <div class="shot"><img src="scenes/thumbs/09-g2-approach.jpg" alt="גישה לנחיתה בלילה, מסלול מואר ופס אורות בליים בתחילתו"><div class="hl">Is it ready<br>for <b>dev</b>?</div><div class="tag">G2 · cleared to land?</div></div>
+    <div class="meta"><div class="num">09 · slide 21</div><h2>G2: מאושר לנחיתה?</h2>
+      <dl><dt>מה רואים</dt><dd>גישה סופית. המסלול מואר, ובתחילתו פס הליים של השער האחרון.</dd>
+      <dt>בקליק</dt><dd>המסלול מתקרב וגדל.</dd>
+      <dt>הלופ</dt><dd>אורות העיר והמסלול מנצנצים.</dd></dl></div>
+  </section>
+
+  <section class="scene">
+    <div class="shot"><img src="scenes/thumbs/10-three-planes-one-tower.jpg" alt="שלושה מטוסים בשמיים ומגדל פיקוח אחד מואר בליים"><div class="hl" style="left:22%">Three at once.</div></div>
+    <div class="meta"><div class="num">10 · slides 24–25</div><h2>שלושה במקביל: מגדל אחד</h2>
+      <dl><dt>מה רואים</dt><dd>שלושה מטוסים בשלושה גבהים, ואתה במגדל. "I'm the only part that doesn't run in parallel."</dd>
+      <dt>בקליק</dt><dd>בלי תנועה גדולה: זה הרקע של שקף הספירה, אחרי הסרטון המפוצל.</dd>
+      <dt>הלופ</dt><dd>שלושת המטוסים נעים במהירויות שונות.</dd></dl></div>
+  </section>
+
+  <section class="scene">
+    <div class="shot"><img src="scenes/thumbs/11-dawn-at-the-gate.jpg" alt="אור ראשון: המטוס חונה ליד השער, הצוות מנופף, הקברניט הולך משם"><div class="hl" style="left:34%;top:8%;max-width:60%">Agents do the work.<br><b>Designers hold the gates.</b></div></div>
+    <div class="meta"><div class="num">11 · slides 30–32</div><h2>הסגירה: אור ראשון</h2>
+      <dl><dt>מה רואים</dt><dd>נחתנו. המטוס ליד השער, הצוות מנופף מהחלונות, ואתה הולך משם. באופק פס הזריחה היחיד בכל הסיפור.</dd>
+      <dt>בקליק</dt><dd>פס האור עולה, והשורה של התזה מופיעה.</dd>
+      <dt>הלופ</dt><dd>אתה הולך, הצוות מנופף.</dd></dl></div>
+  </section>
+
+  <section class="scene">
+    <div class="shot"><img src="scenes/thumbs/12-hangar-and-outside.jpg" alt="האנגר מואר עם מנוע על מעמד משמאל, ושדה התעופה בחוץ מימין"><div class="hl">Claude Code lives in the <b>repo</b>.<br>My work doesn’t.</div></div>
+    <div class="meta"><div class="num">12 · slide 5</div><h2>ההאנגר ומה שבחוץ</h2>
+      <dl><dt>מה רואים</dt><dd>משמאל ההאנגר, שבו המנוע על מעמד: ה-repo. מימין כל השאר: הטרמינל, המגדל, המסלול. שם העבודה שלך מתחילה ונגמרת.</dd>
+      <dt>בקליק</dt><dd>קודם נדלק ההאנגר, ואחר כך האורות שבחוץ.</dd>
+      <dt>הלופ</dt><dd>האור בהאנגר מרצד, אורות הקרקע מהבהבים.</dd></dl></div>
+  </section>
+
+  <section class="scene">
+    <div class="shot"><img src="scenes/thumbs/13-blueprint-vs-plane.jpg" alt="משמאל שרטוט של המטוס על לוח, מימין המטוס האמיתי על המסלול"><div class="hl">Not a mockup.<br><b>A pull request.</b></div></div>
+    <div class="meta"><div class="num">13 · slide 17</div><h2>שרטוט מול מטוס אמיתי</h2>
+      <dl><dt>מה רואים</dt><dd>משמאל שרטוט על נייר. מימין המטוס עצמו, עם אורות דולקים. זה ההבדל בין mockup ל-pull request.</dd>
+      <dt>בקליק</dt><dd>השרטוט נשאר חיוור, והמטוס האמיתי נדלק.</dd>
+      <dt>הלופ</dt><dd>אורות המסלול מהבהבים, הנייר זז קלות.</dd></dl></div>
+  </section>
+
+  <section class="scene">
+    <div class="shot"><img src="scenes/thumbs/14-logbook.jpg" alt="ידיים כותבות ביומן טיסה, השורה האחרונה בליים"><div class="hl" style="max-width:34%">Every review comment is a <b>training session</b>.</div></div>
+    <div class="meta"><div class="num">14 · slide 20</div><h2>יומן הטיסה</h2>
+      <dl><dt>מה רואים</dt><dd>אתה כותב שורה ביומן הטיסה, בליים. מה שנכתב נשאר: זו ההערה שהופכת ל-Skill.</dd>
+      <dt>בקליק</dt><dd>השורה החדשה נכתבת.</dd>
+      <dt>הלופ</dt><dd>העט זז, אור המנורה מרצד.</dd></dl></div>
+  </section>
+
+  <section class="scene">
+    <div class="shot"><img src="scenes/thumbs/15-handoff.jpg" alt="הקברניט מוסר תיקייה אחת לאיש צוות קרקע ליד המטוס"><div class="hl">One <b>message</b>.</div></div>
+    <div class="meta"><div class="num">15 · slide 23</div><h2>ההעברה: תיקייה אחת</h2>
+      <dl><dt>מה רואים</dt><dd>אתה מוסר תיקייה אחת לאיש צוות הקרקע, המפתח. העברה לפיתוח היא לינק, לא פגישה.</dd>
+      <dt>בקליק</dt><dd>התיקייה עוברת מיד ליד.</dd>
+      <dt>הלופ</dt><dd>שתי הדמויות זזות קלות, האורות מהבהבים.</dd></dl></div>
+  </section>
+
+  <section class="scene">
+    <div class="shot"><img src="scenes/thumbs/18-video-frame.jpg" alt="מסך קוקפיט ריק עם מסגרת מצוירת וכפתורים"><div class="hl" style="left:30%;top:42%;max-width:40%;text-align:center;color:rgba(244,244,246,.5)">הווידאו שתקליט</div></div>
+    <div class="meta"><div class="num">מסגרת · כל שקפי הווידאו</div><h2>המסך של הקוקפיט</h2>
+      <dl><dt>מה רואים</dt><dd>מסך ריק עם מסגרת מצוירת. הקלטות המסך האמיתיות שלך מתנגנות בתוכו, כך שהן חלק מאותו עולם בלי שנוגעים בהן.</dd>
+      <dt>בקליק</dt><dd>בלי תנועה. הסרטון הוא ההוכחה, ושום דבר לא מתחרה בו.</dd>
+      <dt>הלופ</dt><dd>רק שלוש הנורות בפינה מהבהבות.</dd></dl></div>
+  </section>
+
+  <div class="rest">
+    <h2>מה לא מקבל איור</h2>
+    <ul>
+      <li><b>עשרת הסרטונים של הריצה.</b> הם נשארים הקלטות מסך אמיתיות בתוך חלון, בלי תנועה מסביב.</li>
+      <li><b>ה-Gate Card</b> (שקפים 26–27). ייבנה ככרטיס עלייה למטוס בקוד, כדי שהטקסט יישאר חד ואפשר יהיה להדפיס אותו.</li>
+      <li><b>שקפי ה-typewriter</b> (4 ו-29). נשארים טיפוגרפיה על שמיים ריקים.</li>
+    </ul>
+  </div>
+</div>
+</body>
+</html>

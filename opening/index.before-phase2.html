@@ -1,0 +1,945 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>פתיחת DESIGN AI 8.0</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:'Ploni';src:url('assets/fonts/ploni-regular-aaa.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Ploni';src:url('assets/fonts/ploni-demibold-aaa.woff2') format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:'Ploni';src:url('assets/fonts/ploni-bold-aaa.woff2') format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'Ploni';src:url('assets/fonts/ploni-black-aaa.woff2') format('woff2');font-weight:900;font-display:swap}
+
+:root{
+  --canvas:#FBFBFC; --surface:#FFFFFF; --ink:#101012; --ink-soft:#4E5058; --line:#E7E8EC;
+  --lime:#D6F225; --lime-ink:#7d8c00; --cyan:#38C8F0; --purple:#8B5CF6; --teal:#17c8c2;
+  --mono:'JetBrains Mono',ui-monospace,monospace; --sans:'Ploni',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#0c0c0e;overflow:hidden}
+body{font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased}
+
+/* ---------- stage ---------- */
+.deck{position:fixed;inset:0;display:grid;place-items:center}
+.stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;margin:-540px 0 0 -960px;transform-origin:center center}
+.slide{position:absolute;inset:0;background:var(--canvas);overflow:hidden;visibility:hidden}
+.slide.active{visibility:visible;z-index:2}
+.slide.leaving{visibility:visible;z-index:1}
+.slide::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:64px 64px;background-position:-1px -1px;opacity:.75}
+.slide.dark{background:#0d0d10;color:#F4F4F6}
+.slide.dark::before{background-image:linear-gradient(#1c1d22 1px,transparent 1px),linear-gradient(90deg,#1c1d22 1px,transparent 1px);opacity:1}
+
+/* chrome on every slide */
+.chrome{position:absolute;inset:0;pointer-events:none;z-index:20}
+.chrome .logo{position:absolute;top:52px;right:72px;height:34px}
+.dark .chrome .logo{filter:invert(1)}
+.chrome .meta{position:absolute;top:60px;left:72px;font:600 20px/1 var(--mono);letter-spacing:.14em;color:var(--ink-soft);direction:ltr}
+.chrome .meta b{color:var(--ink);font-weight:700}
+.dark .chrome .meta b{color:var(--lime)}
+.chrome .num{position:absolute;bottom:50px;left:72px;font:600 20px/1 var(--mono);letter-spacing:.12em;color:var(--ink-soft);direction:ltr}
+.bare .chrome .meta,.bare .chrome .num{display:none}
+.bare .chrome .logo{display:block}
+.s-section .chrome .num{display:none}
+.chrome .src{position:absolute;bottom:50px;right:72px;font:400 20px/1.3 var(--sans);color:var(--ink-soft);max-width:1300px}
+
+.content{position:absolute;inset:0}
+
+/* ---------- type ---------- */
+.kicker{font:700 26px/1 var(--mono);letter-spacing:.16em;color:var(--ink-soft);direction:ltr;display:inline-block}
+.h-xxl{font-weight:900;font-size:220px;line-height:.88;letter-spacing:-.035em}
+.h-xl{font-weight:900;font-size:150px;line-height:.92;letter-spacing:-.03em}
+.h-l{font-weight:900;font-size:108px;line-height:.98;letter-spacing:-.025em}
+.h-m{font-weight:800;font-size:72px;line-height:1.04;letter-spacing:-.02em;font-weight:900}
+.lead{font-size:40px;line-height:1.4;color:var(--ink-soft);font-weight:400}
+.lead b{color:var(--ink);font-weight:700}
+.dark .lead{color:#a7a9b2}.dark .lead b{color:#fff}
+.hl{background-image:linear-gradient(var(--lime),var(--lime));background-repeat:no-repeat;background-position:100% 88%;background-size:var(--hl,100%) 34%;padding:0 .06em}
+.en{font-family:var(--sans);direction:ltr;unicode-bidi:isolate}
+.mono{font-family:var(--mono);direction:ltr;unicode-bidi:isolate}
+
+/* tape label, borrowed from the 8.0 bottle labels */
+.label{display:inline-flex;align-items:center;gap:14px;background:#fff;border:3px solid var(--ink);padding:12px 22px 10px;font:800 30px/1 var(--mono);letter-spacing:.08em;color:var(--ink);direction:ltr;position:relative;transform:rotate(-1.5deg);box-shadow:0 2px 0 rgba(0,0,0,.06)}
+.label::after{content:"";position:absolute;top:-14px;left:50%;width:84px;height:26px;margin-left:-42px;background:rgba(139,92,246,.55);transform:rotate(3deg)}
+.label.lime{background:var(--lime)}
+
+/* entrance */
+
+/* ---------- 01 cover ---------- */
+.cover-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left center}
+.s-cover .txt{position:absolute;right:120px;top:400px;width:900px}
+.s-cover .model{font:700 28px/1 var(--mono);letter-spacing:.2em;color:var(--ink);direction:ltr;display:flex;gap:18px;align-items:center;justify-content:flex-end}
+.s-cover .model i{display:inline-block;width:14px;height:14px;background:var(--lime);border:2px solid var(--ink);border-radius:50%}
+.s-cover h1{margin-top:44px}
+.s-cover .cover-title{direction:ltr;text-align:right;white-space:nowrap;font-size:150px;line-height:.9;letter-spacing:-.04em}
+.s-cover .cover-title .hl{display:inline-block;line-height:.74;padding:0 .08em;background-position:100% 78%;background-size:var(--hl,100%) 36%}
+.s-cover .sub{margin-top:44px;font-size:40px;line-height:1.35;color:var(--ink-soft)}
+.s-cover .when{margin-top:70px;display:flex;gap:0;font:600 30px/1 var(--mono);direction:ltr;justify-content:flex-end;letter-spacing:.06em}
+.s-cover .when span{padding:16px 24px;border:2px solid var(--ink);margin-left:-2px;background:#fff}
+.s-cover .when span:last-child{background:var(--ink);color:#fff;font-family:var(--sans);font-weight:700;letter-spacing:0}
+
+
+/* ---------- logos ---------- */
+.lg{display:inline-flex;align-items:center;gap:10px;direction:ltr;white-space:nowrap}
+.lg img{width:30px;height:30px;flex:none}
+
+/* ---------- 02 eighth ---------- */
+.s-eight .cover-img{-webkit-mask-image:linear-gradient(to left,transparent 0,#000 120px);mask-image:linear-gradient(to left,transparent 0,#000 120px)}
+.s-eight .txt{position:absolute;right:120px;top:170px;width:960px}
+.s-eight .txt .h-l{font-size:98px}
+.s-eight .txt .lead{margin-top:30px;font-size:34px}
+.s-eight .facts{margin-top:36px;display:flex;gap:72px;padding-top:30px;border-top:3px solid var(--ink)}
+.fact .n{font-weight:900;font-size:76px;line-height:1;letter-spacing:-.02em}
+.fact .t{font-size:30px;color:var(--ink-soft);margin-top:8px}
+.s-eight .clients{overflow:hidden;position:absolute;right:120px;bottom:56px;width:960px;background:#fff;border:2px solid var(--ink);padding:20px 28px 22px}
+.clients .ct,.works .ct{font:700 22px/1 var(--mono);letter-spacing:.1em;color:var(--ink-soft);margin-bottom:16px}
+.s-eight .clients .row{display:grid;grid-template-columns:repeat(7,1fr);align-items:center;justify-items:center;gap:18px 22px;direction:ltr}
+.s-eight .clients img{max-width:100%;height:26px;width:auto;filter:grayscale(1) contrast(1.2);mix-blend-mode:multiply;opacity:.85}
+.s-eight .clients img[alt="Lightricks"]{height:34px}
+
+/* ---------- 05 timeline ---------- */
+.s-time .head{position:absolute;right:120px;top:160px}
+.s-time .track{position:absolute;right:120px;left:120px;top:330px;bottom:120px;display:grid;grid-template-columns:repeat(6,1fr)}
+.s-time .track .tl-line{position:absolute;right:0;left:0;top:64px;height:3px;background:var(--ink);transform-origin:100% 50%}
+.s-time .track .tl-glint{position:absolute;right:0;top:58px;width:70px;height:15px;background:var(--lime);border:3px solid var(--ink);border-radius:8px;opacity:0}
+.month{position:relative;padding:0 22px 0 18px;border-right:1px dashed #cfd1d7}
+.month:first-child{border-right:0}
+.month .m{font:700 24px/1 var(--mono);letter-spacing:.14em;color:var(--ink-soft);direction:ltr;text-align:right;height:40px}
+.month .dot{position:absolute;right:16px;top:54px;width:24px;height:24px;border-radius:50%;background:var(--canvas);border:3px solid var(--ink)}
+.month.hot .dot{background:var(--lime)}
+.month .ev{margin-top:64px}
+.month .ev + .ev{margin-top:34px}
+.month .co{display:flex;gap:8px;margin-bottom:14px}
+.month .co img{width:46px;height:46px;padding:7px;background:#fff;border:2px solid var(--ink);border-radius:12px}
+.month .ev h4{font-weight:900;font-size:34px;line-height:1.08;letter-spacing:-.01em}
+.month .ev p{font-size:27px;line-height:1.36;color:var(--ink-soft);margin-top:8px}
+.month .tag{display:inline-block;margin-top:10px;font:700 17px/1 var(--mono);letter-spacing:.1em;padding:6px 9px;border:2px solid var(--ink);direction:ltr}
+.month .tag.agent{background:var(--lime)}
+.month .tag.model{background:#fff}
+.month .tag.design{background:var(--cyan)}
+
+/* ---------- 06 statement ---------- */
+.s-state .txt{position:absolute;right:120px;top:50%;transform:translateY(-50%);width:1060px}
+.s-state .row{display:flex;align-items:baseline;gap:36px}
+.s-state .row + .row{margin-top:30px}
+.s-state .h-l{font-size:92px}
+.s-state .yr{font:700 44px/1 var(--mono);direction:ltr;width:150px;flex:none;color:var(--ink-soft)}
+.s-state .row.now .yr{color:var(--ink)}
+.s-state .row.then .h-l{color:#b9bbc2}
+.s-state .row.then .h-l s{text-decoration:none;background:linear-gradient(var(--ink-soft),var(--ink-soft)) no-repeat 100% 46%/var(--sx,100%) 8px}
+.s-state .lead{margin-top:60px;margin-right:186px;font-size:38px}
+.s-state .mock{position:absolute;left:120px;top:150px;width:640px}
+.ui{background:#fff;border:3px solid var(--ink);border-radius:16px;overflow:hidden}
+.ui .ub{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;border-bottom:2px solid var(--line);font-size:19px;letter-spacing:.12em;color:var(--ink-soft);direction:ltr}
+.ui.chat{opacity:.55;transform:rotate(-2deg) translateX(-10px);width:470px;padding-bottom:16px}
+.bub{margin:16px 20px 0;padding:14px 18px;border-radius:16px;font-size:28px;line-height:1.35}
+.bub.me{background:#ececf0;margin-left:80px}
+.bub.ai{margin-right:80px;border:2px solid var(--line)}
+.bub.ai i{display:block;height:12px;background:#dfe0e5;border-radius:6px;margin:7px 0}
+.ui .wait{display:block;padding:14px 20px 0;font-size:19px;color:#9a9ca3}
+.ui.agent{margin-top:-40px;margin-left:60px;position:relative;box-shadow:14px 14px 0 var(--ink)}
+.ui.agent .live{background:var(--lime);color:var(--ink);padding:5px 9px;border:2px solid var(--ink);font-weight:800;animation:blink 1.4s steps(2) infinite}
+@keyframes blink{50%{opacity:.35}}
+.ui .task{padding:20px 22px 18px;font-size:30px;font-weight:700;line-height:1.35;border-bottom:2px solid var(--line)}
+.ui .task .mono{display:block;font-size:18px;letter-spacing:.14em;color:var(--ink-soft);margin-bottom:8px}
+.steps{list-style:none;padding:8px 22px 14px}
+.steps li{display:flex;align-items:center;gap:14px;font-size:28px;padding:12px 0;border-bottom:1px dashed var(--line)}
+.steps li:last-child{border-bottom:0}
+.steps li img{width:28px;height:28px;flex:none}
+.steps li b{margin-right:auto;font-size:17px;letter-spacing:.12em;padding:5px 8px;border:2px solid var(--ink);direction:ltr}
+.steps li.ok b{background:#fff}
+.steps li.go{font-weight:700}
+.steps li.go b{background:var(--lime);animation:blink 1.4s steps(2) infinite}
+
+/* ---------- 07 numbers: beakers ---------- */
+.s-nums .head{position:absolute;right:120px;top:150px;width:1680px}
+.s-nums .grid{position:absolute;right:120px;left:120px;top:320px;bottom:120px;display:grid;grid-template-columns:repeat(4,1fr)}
+.stat{padding:0 40px 0 30px;border-left:1px solid #d6d8dd;position:relative;display:flex;flex-direction:column}
+.stat:last-child{border-left:0}
+.beaker{height:280px;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;position:relative;margin-right:4px}
+.beaker .rim{width:150px;height:16px;border:4px solid var(--ink);border-radius:8px;background:#fff;margin-right:-13px;position:relative;z-index:2}
+.tube{position:relative;width:124px;height:250px;border:4px solid var(--ink);border-top:0;border-radius:0 0 62px 62px;background:rgba(255,255,255,.9);overflow:hidden;margin-top:-4px}
+.tube::after{content:"";position:absolute;left:12px;top:30px;bottom:30px;width:16px;background:repeating-linear-gradient(to bottom,var(--ink) 0 3px,transparent 3px 25px);opacity:.35;z-index:3}
+.tube .fill{position:absolute;left:0;right:0;bottom:0;height:var(--v);background:var(--lime);border-top:4px solid var(--ink)}
+.tube .bb{position:absolute;bottom:6px;width:12px;height:12px;border-radius:50%;border:2px solid var(--ink);background:rgba(255,255,255,.6);animation:rise 3.2s ease-in infinite;opacity:0}
+@keyframes rise{0%{transform:translateY(0);opacity:0}15%{opacity:1}85%{opacity:1}100%{transform:translateY(-150px);opacity:0}}
+.tube .mk{position:absolute;right:0;left:0;border-top:3px dashed var(--ink);z-index:4}
+.tube .mk em{position:absolute;right:6px;top:-26px;font-size:18px;font-style:normal;font-weight:700;background:#fff;padding:2px 5px;border:2px solid var(--ink);letter-spacing:.04em}
+.stat .kit{height:280px;display:grid;grid-template-columns:repeat(4,76px);gap:14px;align-content:end;direction:ltr;justify-content:end}
+.stat .kit img{width:76px;height:76px;padding:16px;background:#fff;border:3px solid var(--ink);border-radius:18px}
+.stat .kit img:nth-child(7){background:var(--lime)}
+.stat .big{font-weight:900;font-size:140px;line-height:.9;letter-spacing:-.04em;direction:ltr;text-align:right;margin-top:34px}
+.stat .big small{font-size:.5em;letter-spacing:-.02em}
+.stat p{font-size:32px;line-height:1.35;margin-top:24px}
+.stat p b{font-weight:800}
+
+/* ---------- 08 but ---------- */
+.s-but .cover-img{inset:auto;left:-40px;bottom:0;width:1580px;height:auto;-webkit-mask-image:linear-gradient(to left,transparent 0,#000 260px),linear-gradient(to bottom,transparent 0,#000 140px);-webkit-mask-composite:source-in;mask-image:linear-gradient(to left,transparent 0,#000 260px),linear-gradient(to bottom,transparent 0,#000 140px);mask-composite:intersect}
+.s-but .txt{position:absolute;right:120px;top:150px;width:880px}
+.s-but .txt .h-l{font-size:94px}
+.s-but .txt .lead{margin-top:26px;font-size:34px}
+.s-but .notes{margin-top:40px;display:grid;grid-template-columns:repeat(2,1fr);border-top:3px solid var(--ink)}
+.s-but .note{padding:28px 0 0 34px}
+.s-but .note + .note{padding-right:34px;border-right:1px solid #d6d8dd}
+.s-but .note .n{font-weight:900;font-size:104px;line-height:.9;letter-spacing:-.03em;direction:ltr;text-align:right}
+.s-but .note .n small{font-size:.42em;font-weight:800;letter-spacing:0;color:var(--ink-soft);margin-left:10px}
+.s-but .note p{font-size:28px;line-height:1.4;color:var(--ink-soft);margin-top:14px}
+.s-but .note p b{color:var(--ink)}
+.s-but .punch{margin-top:34px;font-weight:900;font-size:34px;line-height:1.25;letter-spacing:-.01em;background:var(--lime);border:3px solid var(--ink);padding:16px 22px}
+
+/* ---------- anatomy ---------- */
+.s-anat .head{position:absolute;right:120px;top:160px}
+.s-anat .eq{position:absolute;right:120px;left:120px;top:340px;display:flex;align-items:stretch;gap:0}
+.term{flex:1;border:3px solid var(--ink);background:#fff;padding:40px 34px 36px;position:relative}
+.term + .op{flex:none;width:86px;display:grid;place-items:center;font:700 64px/1 var(--mono);color:var(--ink)}
+.term .ix{font:700 21px/1 var(--mono);letter-spacing:.14em;color:var(--ink-soft);direction:ltr;text-align:right}
+.term h3{font-weight:900;font-size:64px;line-height:1;margin-top:26px;letter-spacing:-.02em}
+.term .what{font-size:32px;font-weight:700;margin-top:14px}
+.term p{font-size:32px;line-height:1.45;color:var(--ink-soft);margin-top:18px}
+.term.res{background:var(--lime);flex:.9}
+.term.res h3{font-size:92px}
+.s-anat .foot{position:absolute;right:120px;bottom:110px;font-size:38px;color:var(--ink-soft)}
+.s-anat .foot b{color:var(--ink)}
+
+/* ---------- skill file ---------- */
+.s-file .txt{position:absolute;right:120px;top:240px;width:640px}
+.s-file .txt .lead{margin-top:40px}
+.s-file .win{position:absolute;left:120px;top:190px;width:1000px;background:#111216;border-radius:18px;box-shadow:0 40px 80px -30px rgba(16,16,18,.45);overflow:hidden;color:#e6e7ea}
+.win .bar{height:58px;background:#1b1c21;display:flex;align-items:center;gap:10px;padding:0 22px;direction:ltr}
+.win .bar i{width:14px;height:14px;border-radius:50%;background:#3a3c44}
+.win .bar i:nth-child(1){background:#ff5f57}.win .bar i:nth-child(2){background:#febc2e}.win .bar i:nth-child(3){background:#28c840}
+.win .bar span{margin-left:18px;font:600 22px/1 var(--mono);color:#8b8d96}
+.win pre{padding:40px 48px 46px;font:500 31px/1.75 var(--mono);white-space:pre-wrap}
+.win pre .k{color:#8b8d96}
+.win pre .y{color:var(--lime)}
+.win pre .c{color:var(--cyan)}
+.win .he{font-family:var(--sans);font-size:35px;direction:rtl;display:block;text-align:right;line-height:1.65}
+.win .he b{color:var(--lime);font-family:var(--mono);font-weight:600;margin-left:14px}
+.s-file .stamp{position:absolute;left:1000px;top:120px;transform:rotate(9deg)}
+
+/* ---------- 10 anatomy additions ---------- */
+.term .ico{display:flex;gap:10px;align-items:center;height:60px;margin-top:22px}
+.term .ico img{width:52px;height:52px;padding:9px;background:#fff;border:2px solid var(--ink);border-radius:12px}
+.term .ico .file{font-size:22px;font-weight:700;padding:14px 14px;border:2px solid var(--ink);background:#fff;border-radius:10px;position:relative}
+.term .ico .cyc{width:56px;height:56px;animation:spin 4s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.term h3{margin-top:22px}
+.term.res{overflow:visible}
+.term.res .btl{position:absolute;left:50%;top:-210px;height:230px;transform:translateX(-50%) rotate(6deg);mix-blend-mode:multiply}
+
+/* ---------- 11 skill file additions ---------- */
+.works{position:absolute;left:120px;top:830px;width:1000px;padding-top:24px;border-top:3px solid var(--ink)}
+.works .row{display:flex;flex-wrap:wrap;gap:14px 26px;direction:ltr;justify-content:flex-end}
+.works .lg{font-weight:700;font-size:28px}
+.works .lg img{width:34px;height:34px}
+
+/* ---------- job market ---------- */
+.s-jobs .head{position:absolute;right:120px;top:150px;width:1680px}
+.s-jobs .jg{position:absolute;right:120px;left:120px;top:440px;bottom:150px;display:grid;grid-template-columns:repeat(3,1fr)}
+.jc{padding:0 0 0 50px;border-left:1px solid #d6d8dd;display:flex;flex-direction:column}
+.jc + .jc{padding-right:50px}
+.jc:last-child{border-left:0}
+.jc .viz{height:230px;display:flex;flex-direction:column;justify-content:flex-end}
+.jc .beaker{height:230px}
+.jc .tube{height:200px}
+.jc .big{font-weight:900;font-size:130px;line-height:.9;letter-spacing:-.04em;direction:ltr;text-align:right;margin-top:30px}
+.jc p{font-size:32px;line-height:1.35;margin-top:20px}
+.jc p b{font-weight:800}
+.bars{gap:22px}
+.br{display:flex;align-items:center;gap:16px}
+.br .mono{font-size:22px;font-weight:700;letter-spacing:.06em;width:70px;flex:none;color:var(--ink-soft)}
+.br .trk{flex:1;height:58px;position:relative}
+.br .trk i{position:absolute;right:0;top:0;bottom:0;width:var(--w);border:3px solid var(--ink);background:#e4e5e8;overflow:visible}
+.br.new .trk i{background:var(--lime)}
+.br em{position:absolute;left:-76px;top:50%;transform:translateY(-50%);font-style:normal;font:800 34px/1 var(--sans);direction:ltr}
+.br.old em{color:var(--ink-soft)}
+.rank{gap:14px}
+.rk{display:flex;align-items:center;gap:18px;height:62px;padding:0 16px;border:3px solid var(--ink);background:#fff;direction:ltr}
+.rk b{font-size:22px;width:34px}
+.rk img{width:36px;height:36px}
+.rk span{font-weight:800;font-size:32px}
+.rk.hot{background:var(--lime)}
+.rk.off{border-color:#c4c6cc;color:#a4a6ad}
+.rk.off img{opacity:.35}
+.rk.off span{background:linear-gradient(#a4a6ad,#a4a6ad) no-repeat 0 55%/var(--sx,100%) 3px}
+
+/* ---------- agent types ---------- */
+.s-types .head{position:absolute;right:120px;top:140px}
+.s-types .crew{position:absolute;right:120px;left:120px;top:290px;height:262px;display:grid;grid-template-columns:repeat(5,1fr);align-items:end}
+.s-types .cr{display:flex;justify-content:flex-start;padding-right:0}
+.s-types .cr img{height:250px;width:auto;transform-origin:50% 100%}
+.s-types .rail{position:absolute;right:120px;left:120px;top:556px;height:14px;background:linear-gradient(to left,#ffffff,var(--lime));border:3px solid var(--ink);border-radius:20px}
+.s-types .stops{position:absolute;right:120px;left:120px;top:538px;display:grid;grid-template-columns:repeat(5,1fr)}
+.stop{position:relative;padding:0 0 0 30px}
+.stop .pin{width:50px;height:50px;border-radius:50%;background:#fff;border:3px solid var(--ink);display:grid;place-items:center;font:800 26px/1 var(--mono)}
+.stop:last-child .pin{background:var(--ink);color:var(--lime)}
+.stop h4{font-weight:900;font-size:42px;line-height:1.05;margin-top:22px;letter-spacing:-.01em}
+.stop p{font-size:28px;line-height:1.4;color:var(--ink-soft);margin-top:10px;min-height:80px}
+.stop .tools{margin-top:14px;display:flex;gap:10px;direction:rtl}
+.stop .tools img{width:46px;height:46px;padding:7px;background:#fff;border:2px solid var(--ink);border-radius:12px}
+.stop .you{margin-top:16px;display:inline-block;font-size:25px;font-weight:700;padding:8px 14px;background:#fff;border:2px solid var(--ink)}
+.stop:last-child .you{background:var(--lime)}
+.s-types .note{position:absolute;left:120px;bottom:100px;font-size:34px;color:var(--ink-soft)}
+.s-types .note b{color:var(--ink)}
+.s-lab .cover-img{object-fit:cover;background:#f2f2f3}
+.s-section.s-lab .txt{width:860px}
+.s-section.s-lab .txt .lead{font-size:38px}
+
+/* ---------- fomo ---------- */
+.s-fomo .cloud{position:absolute;inset:0}
+.s-fomo .cloud span{position:absolute;white-space:nowrap;font-weight:700;color:#9fa1a8;direction:ltr;display:inline-flex;align-items:center;gap:.35em;filter:grayscale(1)}
+.s-fomo .cloud span img{width:1.15em;height:1.15em}
+.s-fomo .cloud span.on{filter:none;color:var(--ink)}
+.s-fomo .center{position:absolute;inset:0;display:grid;place-items:center;text-align:center;z-index:3}
+.s-fomo .center .box{background:var(--canvas);padding:56px 90px 60px;border:3px solid var(--ink);box-shadow:16px 16px 0 var(--ink)}
+.s-fomo .center .lead{margin-top:26px;font-size:40px}
+
+/* ---------- deep ---------- */
+.s-deep .txt{position:absolute;right:120px;top:160px;width:900px}
+.s-deep .txt .h-xl{font-size:124px}
+.s-deep .motto{font:800 30px/1 var(--mono);letter-spacing:.14em;display:inline-block;margin-top:34px;color:var(--ink);direction:ltr;background:var(--lime);padding:12px 18px;border:3px solid var(--ink)}
+.s-deep .recipe{margin-top:56px;border-top:3px solid var(--ink)}
+.step{display:flex;gap:30px;align-items:baseline;padding:24px 0;border-bottom:1px solid #d6d8dd}
+.step .k{font:700 44px/1 var(--mono);color:var(--ink);direction:ltr;width:80px;flex:none}
+.step h4{font-weight:900;font-size:48px;line-height:1.05;letter-spacing:-.015em}
+.step p{font-size:30px;line-height:1.4;color:var(--ink-soft);margin-top:8px}
+
+/* ---------- 03 today: shelf ---------- */
+.s-today .head{position:absolute;right:120px;top:150px;width:1680px;display:flex;justify-content:space-between;align-items:flex-end}
+.s-today .shelf{position:absolute;right:120px;left:120px;top:340px;display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+.shelf .slot{display:flex;flex-direction:column;padding:0 40px}
+.shelf .slot .pic{height:380px;display:flex;align-items:flex-end;justify-content:center;border-bottom:14px solid var(--ink);margin:0 -40px;padding:0 40px}
+.shelf .slot img{height:360px;width:auto;mix-blend-mode:multiply;margin-bottom:-4px}
+.shelf .slot .t{padding-top:34px}
+.shelf .slot h3{font-weight:900;font-size:50px;line-height:1.02;letter-spacing:-.015em}
+.shelf .slot p{font-size:30px;line-height:1.42;color:var(--ink-soft);margin-top:14px}
+.shelf .slot .who{margin-top:18px;font:700 26px/1.6 var(--sans);color:var(--ink)}
+.s-today .count{display:flex;gap:56px}
+.s-today .count div{text-align:center}
+.s-today .count b{display:block;font-weight:900;font-size:80px;line-height:1}
+.s-today .count span{font-size:28px;color:var(--ink-soft)}
+
+/* ---------- section dividers ---------- */
+.s-section .txt{position:absolute;right:120px;top:50%;transform:translateY(-50%);width:1050px}
+.s-section .txt .label{margin-bottom:56px}
+.s-section .txt .lead{margin-top:40px;font-size:44px}
+.s-section .fig{position:absolute;left:0;bottom:0;height:100%;width:auto;mix-blend-mode:multiply;-webkit-mask-image:linear-gradient(to left,transparent 0,#000 22%);mask-image:linear-gradient(to left,transparent 0,#000 22%)}
+.s-section .chap{position:absolute;left:120px;top:150px;font:700 300px/1 var(--mono);color:transparent;-webkit-text-stroke:2px var(--line);direction:ltr}
+
+/* ---------- agenda ---------- */
+.s-agenda .head{position:absolute;right:120px;top:150px;width:1680px;display:flex;justify-content:space-between;align-items:flex-end}
+.s-agenda .head .part{font:700 26px/1 var(--mono);letter-spacing:.14em;color:var(--ink-soft);direction:ltr}
+.s-agenda .list{position:absolute;right:120px;left:120px;top:330px;border-top:3px solid var(--ink)}
+.ag{display:grid;grid-template-columns:150px 92px 1fr;align-items:center;gap:34px;padding:16px 0;border-bottom:1px solid #d6d8dd;height:110px}
+.ag .t{font:700 30px/1 var(--mono);direction:ltr;text-align:right}
+.ag img{width:92px;height:92px;object-fit:cover;object-position:center 12%;border:2px solid var(--ink)}
+.ag h4{font-weight:800;font-size:36px;line-height:1.16;letter-spacing:-.005em}
+.ag .who{font-size:26px;color:var(--ink-soft);margin-top:6px}
+.ag .who b{color:var(--ink);font-weight:700}
+.ag.brk{height:76px;grid-template-columns:150px 1fr}
+.ag.brk h4{font-weight:600;font-size:30px;color:var(--ink-soft)}
+.ag.brk .t{color:var(--ink-soft);font-size:28px}
+.ag.me{background:linear-gradient(var(--lime),var(--lime)) no-repeat 100% 0/var(--rw,100%) 100%;margin:0 -24px;padding:16px 24px;border-bottom-color:var(--ink)}
+.ag.me img{filter:none}
+
+
+/* ---------- vision ---------- */
+.s-vision .cover-img{-webkit-mask-image:linear-gradient(to left,transparent 0,#000 200px);mask-image:linear-gradient(to left,transparent 0,#000 200px)}
+.s-vision .txt{position:absolute;right:120px;top:200px;width:920px}
+.s-vision .txt .lead{margin-top:40px;font-size:38px}
+.s-vision .flow{margin-top:50px;border-top:3px solid var(--ink)}
+.flow .r{display:flex;align-items:center;gap:18px;padding:20px 0;border-bottom:1px solid #d6d8dd;font-size:30px}
+.flow .r .mono{font-size:20px;color:var(--ink-soft);width:96px;flex:none;letter-spacing:.1em}
+.flow .r b{font-weight:800}
+.flow .r i{font-style:normal;color:var(--ink-soft)}
+.flow .r.old{color:#b4b6bd}
+.flow .r.old b{background:linear-gradient(#b4b6bd,#b4b6bd) no-repeat 100% 55%/var(--sx,100%) 3px}
+.flow .r.new{background:linear-gradient(var(--lime),var(--lime)) no-repeat 100% 0/var(--rw,100%) 100%;margin:0 -20px;padding:20px;border-bottom:3px solid var(--ink)}
+.flow .r.new .mono{color:var(--ink)}
+.s-vision .punch{margin-top:40px;font-size:34px;color:var(--ink-soft)}
+.s-vision .punch b{color:var(--ink)}
+
+/* ---------- three things ---------- */
+.s-keep .cover-img{-webkit-mask-image:linear-gradient(to left,transparent 0,#000 200px);mask-image:linear-gradient(to left,transparent 0,#000 200px)}
+.s-keep .txt{position:absolute;right:120px;top:160px;width:920px}
+.s-keep .cols{margin-top:44px;border-top:3px solid var(--ink)}
+.keep{display:grid;grid-template-columns:110px 1fr;align-items:baseline;gap:6px 24px;padding:22px 0;border-bottom:1px solid #d6d8dd}
+.keep .w{font:700 22px/1 var(--mono);letter-spacing:.14em;color:var(--ink-soft);direction:ltr;text-align:right;grid-row:span 2}
+.keep .q{font-weight:900;font-size:56px;line-height:1;letter-spacing:-.02em}
+.keep p{font-size:30px;line-height:1.4;color:var(--ink-soft);grid-column:2}
+.s-keep .punch{margin-top:40px;font-weight:900;font-size:56px;letter-spacing:-.015em}
+
+/* ---------- handoff ---------- */
+.s-hand .cover-img{transform:translateX(-80px);-webkit-mask-image:linear-gradient(to left,transparent 0,#000 160px);mask-image:linear-gradient(to left,transparent 0,#000 160px)}
+.s-hand .txt{position:absolute;right:120px;top:230px;width:740px}
+.s-hand .txt .lead{font-size:38px}
+.s-hand .txt .kicker{margin-bottom:40px}
+.s-hand .txt .lead{margin-top:40px}
+.s-hand .speaker{margin-top:70px;display:flex;align-items:center;gap:26px;border-top:3px solid var(--ink);padding-top:30px}
+.s-hand .speaker b{font-size:40px;font-weight:900;display:block}
+.s-hand .speaker span{font-size:30px;color:var(--ink-soft)}
+.s-hand .speaker .go{margin-right:auto;font:700 26px/1 var(--mono);letter-spacing:.1em;background:var(--ink);color:var(--lime);padding:18px 24px;direction:ltr}
+
+
+/* ---------- motion ---------- */
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .02em .16em;margin-bottom:-.16em}
+.wi,.ch{display:inline-block;will-change:transform}
+canvas.vap{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+canvas.bub{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.wipe{position:absolute;top:0;bottom:0;left:0;width:56px;z-index:40;pointer-events:none;background:var(--lime);border-left:6px solid var(--ink);border-right:6px solid var(--ink);opacity:0}
+.s-eight .clients .row.loop{display:flex;width:max-content;gap:56px;justify-content:flex-start}
+.s-eight .clients .row.loop img{max-width:none}
+.fly{display:flex;gap:10px;align-items:center;height:60px}
+.fly img{width:52px;height:52px;padding:9px;background:#fff;border:2px solid var(--ink);border-radius:12px}
+.fly .file{font:700 22px/1 var(--mono);padding:14px;border:2px solid var(--ink);background:#fff;border-radius:10px}
+.fly .cyc{width:56px;height:56px}
+.win pre .cur{display:inline-block;width:.55em;height:1.05em;background:var(--lime);vertical-align:-.15em;margin:0 2px;animation:blink 1s steps(2) infinite}
+.steps li b.run{background:var(--ink);color:var(--lime)}
+
+/* ---------- ui ---------- */
+.hud{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);display:flex;gap:6px;z-index:50;opacity:0;transition:opacity .3s}
+body:hover .hud{opacity:1}
+.hud button{all:unset;cursor:pointer;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;display:grid;place-items:center;font:600 16px/1 var(--mono)}
+.hud button:hover{background:rgba(255,255,255,.25)}
+.progress{position:fixed;left:0;right:0;bottom:0;height:4px;z-index:50;background:transparent}
+.progress i{display:block;height:100%;background:var(--lime);width:0;transition:width .4s ease;margin-right:0;margin-left:auto}
+
+/* ---------- Shobby: the loop and the gate (added 29.11.2026) ---------- */
+.s-loop .head{position:absolute;right:120px;top:140px}
+.s-loop .row{position:absolute;right:120px;left:120px;top:330px;display:flex;align-items:stretch}
+.s-loop .stn{flex:1;border:3px solid var(--ink);background:#fff;padding:28px 22px 26px;position:relative}
+.s-loop .stn .ix{font:700 20px/1 var(--mono);letter-spacing:.14em;color:var(--ink-soft);direction:ltr;text-align:right}
+.s-loop .stn h4{font-weight:900;font-size:42px;line-height:1.05;margin-top:16px;letter-spacing:-.01em}
+.s-loop .stn p{font-size:25px;line-height:1.35;color:var(--ink-soft);margin-top:10px}
+.s-loop .stn.gate{background:var(--lime);box-shadow:10px 10px 0 var(--ink)}
+.s-loop .stn.gate p{color:var(--ink)}
+.s-loop .stn .tag{position:absolute;top:-18px;left:18px;font:800 18px/1 var(--mono);letter-spacing:.16em;background:var(--ink);color:var(--lime);padding:8px 12px;direction:ltr}
+.s-loop .arr{flex:none;width:46px;display:grid;place-items:center;font:700 34px/1 var(--mono);color:var(--ink)}
+.s-loop .back{position:absolute;right:200px;left:200px;top:572px;height:46px;border:3px solid var(--ink);border-top:none}
+.s-loop .back::after{content:"";position:absolute;right:-12px;top:-16px;border:9px solid transparent;border-bottom:14px solid var(--ink);border-top:none}
+.s-loop .back span{position:absolute;left:50%;bottom:-17px;transform:translateX(-50%);background:var(--canvas);padding:0 18px;font:700 22px/1.4 var(--mono);letter-spacing:.12em;color:var(--ink-soft);white-space:nowrap}
+.s-loop .fact{position:absolute;right:120px;left:120px;top:672px;font-size:36px;line-height:1.35;color:var(--ink-soft)}
+.s-loop .fact b{color:var(--ink)}
+.s-loop .felix{position:absolute;right:120px;left:120px;top:772px;border-top:3px solid var(--ink);padding-top:26px;display:grid;grid-template-columns:420px 1fr 1fr;gap:40px;align-items:start}
+.s-loop .felix .kicker{font-size:20px;line-height:1.5}
+.s-loop .felix .lbl{font-size:26px;font-weight:800;margin-top:10px;color:var(--ink)}
+.s-loop .felix p{font-size:29px;line-height:1.4;color:var(--ink-soft)}
+.s-loop .felix p b{color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="deck"><div class="stage" id="stage">
+
+<!-- 01 · COVER -->
+<section class="slide s-cover bare" data-title="פתיחה">
+  <img class="cover-img" src="assets/img/cover.webp?v=2" alt="דמות המעבדה של DESIGN AI 8.0">
+  <div class="content">
+    <div class="txt">
+      <div class="model in"><span>EXPLORE. COMBINE. CREATE.</span><i></i><span>MODEL 8.0</span></div>
+      <h1 class="h-xl cover-title in d1">DESIGN AI <span class="hl">8.0</span></h1>
+    </div>
+  </div>
+</section>
+
+<!-- 02 · JOB MARKET -->
+<section class="slide s-jobs" data-title="שוק העבודה">
+  <div class="content">
+    <div class="head">
+      <span class="kicker in">JOB MARKET · NOV 2026</span>
+      <h2 class="h-m in d1" style="margin-top:26px">המשרות לא נעלמו.<br><span class="hl">המעצב שרק מגיש מסכים, נעלם.</span></h2>
+    </div>
+    <div class="jg">
+      <div class="jc in d2">
+        <div class="viz"><div class="beaker"><div class="rim"></div><div class="tube"><div class="fill" style="--v:63%"><i class="bb" style="left:22%;animation-delay:0s"></i><i class="bb" style="left:55%;animation-delay:1.1s"></i><i class="bb" style="left:38%;animation-delay:2s"></i></div><span class="mk" style="bottom:88%"><em class="mono">2025</em></span></div></div></div>
+        <div class="big">1,900</div>
+        <p>משרות עיצוב פתוחות.<br><b>שפל של כל הזמנים.</b></p>
+      </div>
+      <div class="jc in d3">
+        <div class="viz bars">
+          <div class="br old"><span class="mono">2023</span><div class="trk"><i style="--w:39%"><em>1.9</em></i></div></div>
+          <div class="br new"><span class="mono">2026</span><div class="trk"><i style="--w:78%"><em>3.8</em></i></div></div>
+        </div>
+        <div class="big">3.8</div>
+        <p>משרות <span class="en">PM</span><br><b>על כל משרת עיצוב.</b></p>
+      </div>
+      <div class="jc in d4">
+        <div class="viz rank">
+          <div class="rk"><b class="mono">01</b><img src="assets/logos/figma-color.svg" alt=""><span>Figma</span></div>
+          <div class="rk hot"><b class="mono">02</b><img src="assets/logos/claude-color.svg" alt=""><span>Claude</span></div>
+          <div class="rk off"><b class="mono">↓</b><img src="assets/logos/css.svg" alt=""><span>CSS</span></div>
+        </div>
+        <div class="big">#2</div>
+        <p>הכישור השני הכי מבוקש<br><b>במודעות למעצבים.</b></p>
+      </div>
+    </div>
+  </div>
+  <div class="chrome-src">Lenny's Newsletter, State of the tech job market: late 2026 · TrueUp · Live Data Technologies</div>
+</section>
+
+<!-- 02 · EIGHTH -->
+<section class="slide s-eight bare" data-title="הכנס השמיני">
+  <img class="cover-img" src="assets/img/eight.webp" alt="">
+  <div class="content">
+    <div class="txt">
+      <span class="kicker in">DESIGN AI · EDITION 08</span>
+      <h2 class="h-l in d1" style="margin-top:30px">הכנס השמיני.<br>והראשון שבו לא באים<br>לדבר על <span class="en">AI</span>.</h2>
+      <div class="facts">
+        <div class="fact in d3"><div class="n"><span class="en">3,000+</span></div><div class="t">משתתפים עד היום</div></div>
+        <div class="fact in d4"><div class="n">11</div><div class="t">מרצים היום</div></div>
+        <div class="fact in d5"><div class="n">1</div><div class="t">נושא מרכזי</div></div>
+      </div>
+    </div>
+    <div class="clients in d6"><div class="ct">צוותים שכבר בונים איתנו</div><div class="row"><img src="assets/clients/Lightricks.webp" alt="Lightricks"><img src="assets/clients/Remitly.webp" alt="Remitly"><img src="assets/clients/Cellebrite.webp" alt="Cellebrite"><img src="assets/clients/WSC_Sports.webp" alt="WSC Sports"><img src="assets/clients/Natural_Intelligence.webp" alt="Natural Intelligence"><img src="assets/clients/Rubrik.webp" alt="Rubrik"><img src="assets/clients/Siemens.webp" alt="Siemens"><img src="assets/clients/Radware.webp" alt="Radware"><img src="assets/clients/Cato_Networks.webp" alt="Cato Networks"><img src="assets/clients/Nanit.webp" alt="Nanit"><img src="assets/clients/Anima.webp" alt="Anima"><img src="assets/clients/Balance.webp" alt="Balance"><img src="assets/clients/stor.ai.webp" alt="stor.ai"><img src="assets/clients/myop.webp" alt="myop"></div></div>
+  </div>
+</section>
+
+<!-- 03 · TODAY -->
+<section class="slide s-today" data-title="מה יהיה היום">
+  <div class="content">
+    <div class="head">
+      <div>
+        <span class="kicker in">TODAY IN THE LAB</span>
+        <h2 class="h-l in d1" style="margin-top:30px">שלושה מבחנים, יום אחד.</h2>
+      </div>
+      <div class="count in d2">
+        <div><b>11</b><span>הרצאות</span></div>
+        <div><b>3</b><span>הפסקות</span></div>
+        <div><b>0</b><span>שקפי תיאוריה</span></div>
+      </div>
+    </div>
+    <div class="shelf">
+      <div class="slot in d3">
+        <div class="pic"><img src="assets/img/shelf-agents.webp?v=2" alt=""></div>
+        <div class="t"><h3>סוכנים בעבודה</h3><div class="who">חני · טל ז. · תום · קרן</div></div>
+      </div>
+      <div class="slot in d4">
+        <div class="pic"><img src="assets/img/shelf-mix.webp" alt=""></div>
+        <div class="t"><h3>קשב, סיפור ויצירה</h3><div class="who">שני · אדם · רון · אלחנן</div></div>
+      </div>
+      <div class="slot in d5">
+        <div class="pic"><img src="assets/img/shelf-build.webp" alt=""></div>
+        <div class="t"><h3>מעצבים שבונים</h3><div class="who">דניאל · טל פ. · ז׳אנה</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 · SECTION: HALF YEAR -->
+<section class="slide s-section s-lab bare" data-title="חצי שנה במעבדה">
+  <video class="cover-img lab" src="assets/video/globe.mp4" poster="assets/img/globe.webp" muted playsinline preload="auto"></video>
+  <div class="content">
+    <div class="txt">
+      <div class="label lime in">LOG · JUN → NOV 2026</div>
+      <h2 class="h-xl in d1">חצי שנה<br>במעבדה.</h2>
+      <p class="lead in d2">מה קרה מאז הקיץ, בשתי דקות.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 05 · TIMELINE -->
+<section class="slide s-time" data-title="ציר זמן">
+  <div class="content">
+    <div class="head">
+      <span class="kicker in">2026 · H2 CHANGELOG</span>
+      <h2 class="h-m in d1" style="margin-top:26px">שישה חודשים. מצ׳אט <span class="hl">לעמית לעבודה.</span></h2>
+    </div>
+    <div class="track">
+      <div class="month in d2"><div class="m">JUN</div><i class="dot"></i>
+        <div class="ev"><div class="co"><img src="assets/logos/figma-color.svg" alt=""></div><h4>Figma Config</h4><span class="tag design">DESIGN</span></div>
+      </div>
+      <div class="month in d3"><div class="m">JUL</div><i class="dot"></i>
+        <div class="ev"><div class="co"><img src="assets/logos/claude-color.svg" alt=""><img src="assets/logos/openai.svg" alt=""></div><h4>Claude Opus 5<br>GPT‑5.6</h4><span class="tag model">MODELS</span></div>
+        <div class="ev"><div class="co"><img src="assets/logos/kimi-color.svg" alt=""></div><h4>Kimi K3</h4><span class="tag model">OPEN</span></div>
+      </div>
+      <div class="month hot in d4"><div class="m">AUG</div><i class="dot"></i>
+        <div class="ev"><div class="co"><img src="assets/logos/grokbot.svg" alt=""></div><h4>Grok Bot</h4><span class="tag agent">AGENTS</span></div>
+        <div class="ev"><div class="co"><img src="assets/logos/gemini-color.svg" alt=""></div><h4>Gemini Spark</h4><span class="tag agent">AGENTS</span></div>
+      </div>
+      <div class="month hot in d5"><div class="m">SEP</div><i class="dot"></i>
+        <div class="ev"><div class="co"><img src="assets/logos/meta-color.svg" alt=""></div><h4>Meta Muse</h4><span class="tag agent">AGENTS</span></div>
+        <div class="ev"><div class="co"><img src="assets/logos/openai.svg" alt=""></div><h4>OpenAI dots</h4><span class="tag agent">AGENTS</span></div>
+      </div>
+      <div class="month hot in d6"><div class="m">OCT</div><i class="dot"></i>
+        <div class="ev"><div class="co"><img src="assets/logos/claude-color.svg" alt=""></div><h4>Claude Duet</h4><span class="tag agent">AGENTS</span></div>
+        <div class="ev"><div class="co"><img src="assets/logos/gemini-color.svg" alt=""></div><h4>Gemini agent</h4><span class="tag agent">AGENTS</span></div>
+      </div>
+      <div class="month in d7"><div class="m">NOV</div><i class="dot"></i>
+        <div class="ev"><div class="co"><img src="assets/logos/claude-color.svg" alt=""></div><h4>Claude Fable 5.2</h4><span class="tag model">MODELS</span></div>
+        <div class="ev"><div class="co"><img src="assets/logos/copilot-color.svg" alt=""></div><h4>Copilot Autopilot</h4><span class="tag agent">AGENTS</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 · STATEMENT -->
+<section class="slide s-state" data-title="מה השתנה">
+  <div class="content">
+    <div class="txt">
+      <div class="row then in"><div class="yr">2025</div><div class="h-l">שאלנו את ה־<span class="en">AI</span> <s>שאלות.</s></div></div>
+      <div class="row now in d2"><div class="yr">2026</div><div class="h-l">נתנו לו <span class="hl">משימות.</span></div></div>
+    </div>
+    <div class="mock">
+      <div class="ui chat in d1">
+        <div class="ub"><span class="mono">CHAT · 2025</span></div>
+        <div class="bub me">איך כותבים מייל ללקוח שמאחר בתשלום?</div>
+        <div class="bub ai"><i style="width:92%"></i><i style="width:64%"></i></div>
+      </div>
+      <div class="ui agent in d3">
+        <div class="ub"><span class="mono">AGENT · 2026</span><span class="live mono">RUNNING</span></div>
+        <div class="task"><span class="mono">TASK</span>לבדוק 12 מסכים חדשים מול מערכת העיצוב</div>
+        <ol class="steps">
+          <li class="ok"><img src="assets/logos/figma-color.svg" alt="">פתח את הקובץ ב־<span class="en">Figma</span><b class="mono">DONE</b></li>
+          <li class="ok"><img src="assets/logos/googlechrome.svg" alt="">בדק בדסקטופ ובמובייל<b class="mono">DONE</b></li>
+          <li class="ok"><img src="assets/logos/claudecode-color.svg" alt="">תיקן 7 פערים<b class="mono">DONE</b></li>
+          <li class="go"><img src="assets/logos/notion.svg" alt="">שולח לך סיכום<b class="mono">NOW</b></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 07 · NUMBERS -->
+<section class="slide s-nums" data-title="במספרים">
+  <div class="content">
+    <div class="head">
+      <span class="kicker in">BY THE NUMBERS · 2026</span>
+      <h2 class="h-m in d1" style="margin-top:26px">מה זה עושה למעצבים.</h2>
+    </div>
+    <div class="grid">
+      <div class="stat in d2">
+        <div class="beaker"><div class="rim"></div><div class="tube"><div class="fill" style="--v:91%"><i class="bb" style="left:22%;animation-delay:0s"></i><i class="bb" style="left:55%;animation-delay:0.9s"></i><i class="bb" style="left:38%;animation-delay:1.7s"></i><i class="bb" style="left:70%;animation-delay:2.4s"></i></div><span class="mk" style="bottom:54%"><em class="mono">2025 · 54%</em></span></div></div>
+        <div class="big">91<small>%</small></div>
+        <p>עובדים עם <b>AI כל שבוע</b></p>
+      </div>
+      <div class="stat in d3">
+        <div class="kit"><img src="assets/logos/claude-color.svg" alt=""><img src="assets/logos/openai.svg" alt=""><img src="assets/logos/figma-color.svg" alt=""><img src="assets/logos/midjourney.svg" alt=""><img src="assets/logos/cursor.svg" alt=""><img src="assets/logos/gemini-color.svg" alt=""><img src="assets/logos/runway.svg" alt=""></div>
+        <div class="big">7</div>
+        <p>כלי <span class="en">AI</span> <b>לכל מעצב</b></p>
+      </div>
+      <div class="stat in d4">
+        <div class="beaker"><div class="rim"></div><div class="tube"><div class="fill" style="--v:50%"><i class="bb" style="left:22%;animation-delay:0s"></i><i class="bb" style="left:55%;animation-delay:0.9s"></i><i class="bb" style="left:38%;animation-delay:1.7s"></i><i class="bb" style="left:70%;animation-delay:2.4s"></i></div></div></div>
+        <div class="big">50<small>%</small></div>
+        <p><b>העלו קוד לפרודקשן</b></p>
+      </div>
+      <div class="stat in d5">
+        <div class="beaker"><div class="rim"></div><div class="tube"><div class="fill" style="--v:81%"><i class="bb" style="left:22%;animation-delay:0s"></i><i class="bb" style="left:55%;animation-delay:0.9s"></i><i class="bb" style="left:38%;animation-delay:1.7s"></i><i class="bb" style="left:70%;animation-delay:2.4s"></i></div></div></div>
+        <div class="big">6+<small>h</small></div>
+        <p>שעות <b>נחסכות בשבוע</b></p>
+      </div>
+    </div>
+  </div>
+  <div class="chrome-src">AI in Design Report 2026 (Designer Fund · Foundation Capital, 906 מעצבים) · Adobe Creative Pro Survey, מרץ 2026</div>
+</section>
+
+<!-- 08 · BUT -->
+<section class="slide s-but bare" data-title="אבל">
+  <img class="cover-img" src="assets/img/but.webp" alt="">
+  <div class="content">
+    <div class="txt">
+      <span class="kicker in">BUT…</span>
+      <h2 class="h-l in d1" style="margin-top:30px">הכלים רצו קדימה.<br><span class="hl">התהליך נשאר מאחור.</span></h2>
+      <div class="notes">
+        <div class="note in d3"><div class="n">91%</div><p><b>עובדים עם AI כל שבוע.</b><br>ב־2025 זה היה 54%.</p></div>
+        <div class="note in d4"><div class="n">~20%</div><p><b>חיסכון בזמן בניסוי מבוקר.</b><br>50 מעצבים ו־50 מנהלי מוצר.</p></div>
+      </div>
+      <p class="punch in d6">לא פי 10. הכלי לבד לא משנה את התהליך.</p>
+    </div>
+  </div>
+  <div class="chrome-src"><bdi>AI in Design Report 2026</bdi>, <bdi>Designer Fund</bdi> ו־<bdi>Foundation Capital</bdi>, 906 מעצבים · <bdi>arXiv 2609.26725</bdi>, ניסוי מבוקר עם <bdi>Figma Make</bdi></div>
+</section>
+
+<!-- 09 · SECTION: WHAT IS AN AGENT -->
+<section class="slide s-section" data-title="מה זה סוכן">
+  <div class="content">
+    <img class="fig smile" src="assets/img/presenter2.webp" alt="">
+    <div class="txt">
+      <div class="label in">AGENTS · 101</div>
+      <h2 class="h-xl in d1">רגע,<br>מה זה בכלל<br>סוכן?</h2>
+      <p class="lead in d2">ספוילר: הרבה יותר פשוט ממה שנראה בטוויטר.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 10 · ANATOMY -->
+<section class="slide s-anat" data-title="האנטומיה של סוכן">
+  <div class="content">
+    <div class="head">
+      <span class="kicker in">ANATOMY OF AN AGENT</span>
+      <h2 class="h-m in d1" style="margin-top:26px">ארבעה חלקים. זה הכול.</h2>
+    </div>
+    <div class="eq">
+      <div class="term in d2"><div class="ix">01 · BRAIN</div><div class="ico"><img src="assets/logos/claude-color.svg" alt=""><img src="assets/logos/openai.svg" alt=""><img src="assets/logos/gemini-color.svg" alt=""></div><h3>מודל</h3><div class="what">המוח</div></div>
+      <div class="op in d2">+</div>
+      <div class="term in d3"><div class="ix">02 · HANDS</div><div class="ico"><img src="assets/logos/figma-color.svg" alt=""><img src="assets/logos/googlechrome.svg" alt=""><img src="assets/logos/mcp.svg" alt=""></div><h3>כלים</h3><div class="what">הידיים</div></div>
+      <div class="op in d3">+</div>
+      <div class="term in d4"><div class="ix">03 · BOOK</div><div class="ico"><span class="file mono">SKILL.md</span></div><h3>הוראות</h3><div class="what">ספר העבודה</div></div>
+      <div class="op in d4">+</div>
+      <div class="term in d5"><div class="ix">04 · LOOP</div><div class="ico"><svg class="cyc" viewBox="0 0 64 64" fill="none" stroke="#101012" stroke-width="5" stroke-linecap="round"><path d="M52 32a20 20 0 1 1-6-14.1"/><path d="M47 6v12H35"/></svg></div><h3>לולאה</h3><div class="what">עושה ובודק</div></div>
+      <div class="op in d6">=</div>
+      <div class="term res in d6"><img class="btl" src="assets/img/shelf-agents.webp?v=2" alt=""><div class="ix">RESULT</div><h3>סוכן.</h3><p style="color:var(--ink)">עמית שמקבל משימה.</p></div>
+    </div>
+    <p class="foot in d7">את המודל ואת הכלים כבר יש לכם. <b>מה שמבדיל ביניכם הוא ספר ההוראות.</b></p>
+  </div>
+</section>
+
+<!-- 11 · SKILL FILE -->
+<section class="slide s-file" data-title="קובץ Skill">
+  <div class="content">
+    <div class="txt">
+      <span class="kicker in">HOW SIMPLE IS IT?</span>
+      <h2 class="h-l in d1" style="margin-top:30px">ככה נראה<br>"לבנות סוכן".</h2>
+      <p class="lead in d2">קובץ טקסט אחד. <b>בלי קוד.</b></p>
+    </div>
+    <div class="win in d3">
+      <div class="bar"><i></i><i></i><i></i><span>.claude/skills/design-qa/SKILL.md</span></div>
+<pre><span class="k">---</span>
+<span class="c">name:</span> <span class="y">design-qa</span>
+<span class="c">description:</span> <span class="he" style="display:inline">בודק כל מסך מול מערכת העיצוב</span>
+<span class="k">---</span>
+<span class="he"><b>1.</b>פותח את המסך בדפדפן, בדסקטופ ובמובייל.</span><span class="he"><b>2.</b>משווה צבעים, ריווחים וטיפוגרפיה ל־tokens שלנו.</span><span class="he"><b>3.</b>מתקן כל מה שלא תואם, בלי לגעת בלוגיקה.</span><span class="he"><b>4.</b>שולח לי שלוש שורות: מה מצא, מה תיקן, מה פתוח.</span></pre>
+    </div>
+  <div class="works in d4"><div class="ct">אותו קובץ עובד ב־</div><div class="row"><span class="lg"><img src="assets/logos/claudecode-color.svg" alt="">Claude Code</span><span class="lg"><img src="assets/logos/codex-color.svg" alt="">Codex</span><span class="lg"><img src="assets/logos/cursor.svg" alt="">Cursor</span><span class="lg"><img src="assets/logos/geminicli-color.svg" alt="">Gemini CLI</span><span class="lg"><img src="assets/logos/githubcopilot.svg" alt="">Copilot</span></div></div>
+  </div>
+</section>
+
+<!-- 12 · AGENT TYPES -->
+<section class="slide s-types" data-title="סוגי סוכנים">
+  <div class="content">
+    <div class="head">
+      <span class="kicker in">FIVE KINDS OF AGENTS</span>
+      <h2 class="h-m in d1" style="margin-top:26px">חמישה סוגים. <span class="hl">כמה אתם צריכים להיות שם?</span></h2>
+    </div>
+    <div class="crew"><div class="cr"><img src="assets/img/crew/c1.webp" alt=""></div><div class="cr"><img src="assets/img/crew/c2.webp" alt=""></div><div class="cr"><img src="assets/img/crew/c3.webp" alt=""></div><div class="cr"><img src="assets/img/crew/c4.webp" alt=""></div><div class="cr"><img src="assets/img/crew/c5.webp" alt=""></div></div>
+    <div class="rail in d2"></div>
+    <div class="stops"><div class="stop in d3"><div class="pin">1</div><h4>עוזר שיחה</h4><div class="tools"><img src="assets/logos/openai.svg" alt="ChatGPT" title="ChatGPT"><img src="assets/logos/claude-color.svg" alt="Claude" title="Claude"><img src="assets/logos/gemini-color.svg" alt="Gemini" title="Gemini"></div><div class="you">אתם: כותבים כל פרומפט</div></div><div class="stop in d4"><div class="pin">2</div><h4>סוכן קוד</h4><div class="tools"><img src="assets/logos/claudecode-color.svg" alt="Claude Code" title="Claude Code"><img src="assets/logos/codex-color.svg" alt="Codex" title="Codex"><img src="assets/logos/cursor.svg" alt="Cursor" title="Cursor"></div><div class="you">אתם: מאשרים תוכנית</div></div><div class="stop in d5"><div class="pin">3</div><h4>סוכן דפדפן</h4><div class="tools"><img src="assets/logos/claude-color.svg" alt="Claude in Chrome" title="Claude in Chrome"><img src="assets/logos/openai.svg" alt="ChatGPT Agent" title="ChatGPT Agent"><img src="assets/logos/perplexity-color.svg" alt="Comet" title="Comet"></div><div class="you">אתם: מגדירים יעד</div></div><div class="stop in d6"><div class="pin">4</div><h4>סוכן תהליך</h4><div class="tools"><img src="assets/logos/make-color.svg" alt="Make" title="Make"><img src="assets/logos/n8n-color.svg" alt="n8n" title="n8n"><img src="assets/logos/figma-color.svg" alt="Figma Weave" title="Figma Weave"></div><div class="you">אתם: בונים פעם אחת</div></div><div class="stop in d7"><div class="pin">5</div><h4>סוכן אישי</h4><div class="tools"><img src="assets/logos/grokbot.svg" alt="Grok Bot" title="Grok Bot"><img src="assets/logos/openai.svg" alt="dots" title="dots"><img src="assets/logos/claude-color.svg" alt="Duet" title="Duet"><img src="assets/logos/gemini-color.svg" alt="Spark" title="Spark"></div><div class="you">אתם: מחליטים</div></div></div>
+    <p class="note in d8">על סוכן מספר 5 <b>דניאל ייקח אתכם לטיסה</b> עוד כמה דקות.</p>
+  </div>
+</section>
+
+<section class="slide s-loop" data-title="הלולאה של Shobby">
+  <div class="content">
+    <div class="head">
+      <span class="kicker in">SHOBBY · THE LOOP</span>
+      <h2 class="h-m in d1" style="margin-top:26px">הוא עושה את העבודה. <span class="hl">יוסי מחליט.</span></h2>
+    </div>
+    <div class="row">
+      <div class="stn in d2"><div class="ix">01</div><h4>בריף</h4><p>לרוב צילום מסך</p></div>
+      <div class="arr in d2">←</div>
+      <div class="stn in d3"><div class="ix">02</div><h4>רפרנסים</h4><p><span dir="ltr">X, Mobbin, Marked</span></p></div>
+      <div class="arr in d3">←</div>
+      <div class="stn in d4"><div class="ix">03</div><h4>כיוונים</h4><p>ב־<span dir="ltr">HTML</span> חי ולחיץ</p></div>
+      <div class="arr in d4">←</div>
+      <div class="stn gate in d5"><span class="tag">GATE</span><div class="ix">04</div><h4>יוסי בוחר</h4><p>מתוך <span dir="ltr">PNG</span> השוואה</p></div>
+      <div class="arr in d5">←</div>
+      <div class="stn in d6"><div class="ix">05</div><h4>פרומפט</h4><p>באנגלית, לסוכן של <span dir="ltr">Spring</span></p></div>
+      <div class="arr in d6">←</div>
+      <div class="stn in d7"><div class="ix">06</div><h4>חוק חדש</h4><p>הבריף הבא מתחיל חכם יותר</p></div>
+    </div>
+    <div class="back in d7"><span>↻ LOOP</span></div>
+    <p class="fact in d8"><b>שלושה כיוונים זה לצד זה, ב־<span dir="ltr">PNG</span> אחד. יוסי בוחר במבט אחד.</b> ושום חוק לא משתנה בלי האישור שלו.</p>
+    <div class="felix in d9">
+      <div><span class="kicker">INSPIRED BY · FELIX LEE</span><div class="lbl">שני חוקים שכדאי להוסיף לו</div></div>
+      <p><b>טיוטה? עושה לבד.</b><br>משהו שמגיע לפיתוח? רק אחרי "כן".</p>
+      <p><b>אין שינוי? שותק.</b><br>בוט שמדווח כל יום על כלום, מלמד להתעלם ממנו.</p>
+    </div>
+  </div>
+  <div class="chrome-src">המצגת של <bdi>Shobby</bdi>, <bdi>Yossi Guetta · Spring</bdi> · <bdi>Felix Lee, "How to turn your Grok Bot into a world-class designer", X, 26.11.2026</bdi></div>
+</section>
+
+<!-- 13 · FOMO -->
+<section class="slide s-fomo" data-title="FOMO">
+  <div class="content">
+    <div class="cloud" id="cloud"></div>
+    <div class="center">
+      <div class="box in d2">
+        <span class="kicker">AI-TOOLS/ · 45 NEW THIS MONTH</span>
+        <h2 class="h-l" style="margin-top:26px">45 כלים חדשים.<br>רק החודש.</h2>
+        <p class="lead">ואף אחד מכם לא צריך את כולם. <b>מותר לנשום.</b></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 14 · GO DEEP -->
+<section class="slide s-deep bare" data-title="Go deep">
+  <img class="cover-img" src="assets/img/deep.webp" alt="">
+  <div class="content">
+    <div class="txt">
+      <h2 class="h-xl in">להוריד את הפומו.<br><span class="hl">ללכת לעומק.</span></h2>
+      <span class="motto in d1">GO DEEP, NOT WIDE.</span>
+      <div class="recipe">
+        <div class="step in d2"><div class="k">01</div><div><h4>תהליך אחד שמציק</h4></div></div>
+        <div class="step in d3"><div class="k">02</div><div><h4>סוכן אחד</h4></div></div>
+        <div class="step in d4"><div class="k">03</div><div><h4>שבוע אחד</h4></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 15 · AGENDA 1 -->
+<section class="slide s-agenda" data-title="התוכנית · בוקר">
+  <div class="content">
+    <div class="head">
+      <h2 class="h-m in">התוכנית להיום</h2>
+      <span class="part in d1">PART 1 / 2 · MORNING</span>
+    </div>
+    <div class="list">
+      <div class="ag brk in d1"><div class="t">08:00</div><h4>התכנסות, רישום וכיבוד קל</h4></div>
+      <div class="ag me in d2"><div class="t">09:30</div><img src="assets/sp/daniel.webp" alt=""><div><h4>פתיחת הכנס, ואז: שלושה שערים</h4><div class="who"><b>דניאל בוארון</b></div></div></div>
+      <div class="ag in d3"><div class="t">09:55</div><img src="assets/sp/hani.webp" alt=""><div><h4>"זה לא עובד." מה קורה כשממשיכים בכל זאת לעבוד עם סוכנים בתהליך עיצוב</h4><div class="who"><b>חני בוסקילה</b></div></div></div>
+      <div class="ag in d4"><div class="t">10:20</div><img src="assets/sp/tal.webp" alt=""><div><h4>כשהרגש הכי עמוק הופך לסוכן AI</h4><div class="who"><b>טל זגורי</b></div></div></div>
+      <div class="ag in d5"><div class="t">10:45</div><img src="assets/sp/shani.webp" alt=""><div><h4 class="en" style="text-align:right">ATTENTION HAS A PHYSICS · The hidden code behind ideas that move people</h4><div class="who"><b>שני חדד</b></div></div></div>
+      <div class="ag in d6"><div class="t">11:10</div><img src="assets/sp/adam-levi.webp" alt=""><div><h4>אופן ספייס: סטוריטלינג בעידן ה־AI</h4><div class="who"><b>אדם לוי</b></div></div></div>
+      <div class="ag brk in d7"><div class="t">11:35</div><h4>הפסקת קפה ונשנושים</h4></div>
+    </div>
+  </div>
+</section>
+
+<!-- 16 · AGENDA 2 -->
+<section class="slide s-agenda" data-title="התוכנית · צהריים">
+  <div class="content">
+    <div class="head">
+      <h2 class="h-m in">התוכנית להיום</h2>
+      <span class="part in d1">PART 2 / 2 · AFTERNOON</span>
+    </div>
+    <div class="list">
+      <div class="ag in d1"><div class="t">12:00</div><img src="assets/sp/florentin.webp" alt=""><div><h4 class="en" style="text-align:right">I SEE AI PEOPLE</h4><div class="who"><b>טל פלורנטין</b></div></div></div>
+      <div class="ag in d2"><div class="t">12:25</div><img src="assets/sp/ron.webp" alt=""><div><h4>איך מותגים גדולים יוצרים עם <span class="en">Figma Weave</span></h4><div class="who"><b>רון ברנוב</b></div></div></div>
+      <div class="ag in d3"><div class="t">12:50</div><img src="assets/sp/tom.webp" alt=""><div><h4>בריף ופידבק: איך לנהל עובדים לא אנושיים</h4><div class="who"><b>תום אבן</b></div></div></div>
+      <div class="ag brk in d4"><div class="t">13:15</div><h4>הפסקת צהריים, כולל כיבוד מפנק</h4></div>
+      <div class="ag in d5"><div class="t">14:15</div><img src="assets/sp/elhanan.webp" alt=""><div><h4>הקוד האנושי: איך גורמים ל־AI לדבר בעברית</h4><div class="who"><b>אלחנן פורטן</b></div></div></div>
+      <div class="ag in d6"><div class="t">14:40</div><img src="assets/sp/keren.webp" alt=""><div><h4 class="en" style="text-align:right">Dispelling the AI Builders Role: What Is Really Happening</h4><div class="who"><b>קרן קושמן</b></div></div></div>
+      <div class="ag in d7"><div class="t">15:05</div><img src="assets/sp/zhana.webp" alt=""><div><h4 class="en" style="text-align:right">The End of the Handoff. When the codebase becomes your design tool</h4><div class="who"><b>ז׳אנה פק</b></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 17 · VISION -->
+<section class="slide s-vision bare" data-title="החזון">
+  <img class="cover-img" src="assets/img/build.webp" alt="">
+  <div class="content">
+    <div class="txt">
+      <span class="kicker in">THE VISION</span>
+      <h2 class="h-xl in d1" style="margin-top:30px">מעצבים<br><span class="hl">הם הבונים.</span></h2>
+      <div class="flow">
+        <div class="r old in d3"><span class="mono">BEFORE</span><b>עיצוב</b><i>←</i><b>מסירה לפיתוח</b><i>←</i><b>לחכות</b></div>
+        <div class="r new in d5"><span class="mono">NOW</span><b>עיצוב</b><i>←</i><b>סוכנים בונים ובודקים</b><i>←</i><b>באוויר</b></div>
+      </div>
+      <p class="punch in d6"><b>חצי מהמעצבים כבר שם.</b> החצי השני באולם.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 18 · WHAT STAYS WITH US -->
+<section class="slide s-keep bare" data-title="מה נשאר אצלנו">
+  <img class="cover-img" src="assets/img/keep.webp" alt="">
+  <div class="content">
+    <div class="txt">
+      <span class="kicker in">WHAT AGENTS CAN'T DO</span>
+      <h2 class="h-m in d1" style="margin-top:26px">הסוכנים יודעים לבנות.<br>הם לא יודעים שלושה דברים.</h2>
+      <div class="cols">
+        <div class="keep in d2"><div class="w">SCOPE</div><div class="q">מה שווה לבנות.</div></div>
+        <div class="keep in d3"><div class="w">TASTE</div><div class="q">מה יפה.</div></div>
+        <div class="keep in d4"><div class="w">READY</div><div class="q">מתי זה מוכן.</div></div>
+      </div>
+      <p class="punch in d5">וזה בדיוק <span class="hl">התפקיד שלנו.</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- 19 · HANDOFF -->
+<section class="slide s-hand bare" data-title="ועכשיו">
+  <img class="cover-img" src="assets/img/handoff.webp?v=2" alt="דמות המעבדה מעבירה לדניאל בוארון את הבמה">
+  <div class="content">
+    <div class="txt">
+      <span class="kicker in">NEXT ON STAGE</span>
+      <h2 class="h-xl in d1">ועכשיו,<br><span class="hl">ממריאים.</span></h2>
+      <div class="speaker in d3"><div><b>שלושה שערים</b><span>דניאל בוארון · מייסד DESIGN AI</span></div><div class="go">THREE GATES →</div></div>
+    </div>
+  </div>
+</section>
+
+</div></div>
+
+<div class="hud"><button id="next" aria-label="הבא">‹</button><button id="fs" aria-label="מסך מלא">⤢</button><button id="prev" aria-label="הקודם">›</button></div>
+<div class="progress"><i id="bar"></i></div>
+
+<script>
+(function(){
+  const stage=document.getElementById('stage');
+  const slides=[...document.querySelectorAll('.slide')];
+  const total=slides.length;
+
+  // chrome on each slide
+  slides.forEach((s,i)=>{
+    const c=document.createElement('div');c.className='chrome';
+    const src=s.querySelector('.chrome-src');
+    c.innerHTML='<img class="logo" src="assets/img/logo.svg" alt="DESIGN AI">'+
+      '<div class="meta"><b>MODEL 8.0</b> · 16.12.26 · HABIMA</div>'+
+      '<div class="num">'+String(i+1).padStart(2,'0')+' / '+String(total).padStart(2,'0')+'</div>'+
+      (src?'<div class="src">מקורות: '+src.innerHTML+'</div>':'');
+    if(src) src.remove();
+    s.appendChild(c);
+  });
+
+  // fomo cloud
+  const tools=[['Midjourney', 'midjourney'], ['Figma AI', 'figma-color'], ['Claude', 'claude-color'], ['Cursor', 'cursor'], ['Runway', 'runway'], ['Perplexity', 'perplexity-color'], ['v0', 'v0'], ['Lovable', 'lovable-color'], ['NotebookLM', 'notebooklm'], ['ComfyUI', 'comfyui-color'], ['Sora', 'sora-color'], ['Nano Banana', 'nanobanana-color'], ['ChatGPT', 'openai'], ['Firefly', 'adobefirefly-color'], ['Krea', 'krea'], ['FLUX', 'flux'], ['Replit', 'replit-color'], ['Framer AI', 'framer'], ['Claude Code', 'claudecode-color'], ['Gemini', 'gemini-color'], ['Suno', 'suno'], ['Codex', 'codex-color'], ['Freepik', 'freepik'], ['Recraft', 'recraft'], ['Copilot', 'copilot-color'], ['Ideogram', 'ideogram'], ['Luma', 'luma-color'], ['Pika', 'pika'], ['Kling', 'kling-color'], ['Notion AI', 'notion'], ['ElevenLabs', 'elevenlabs'], ['MiniMax', 'minimax-color'], ['Grok Bot', 'grokbot'], ['Meta AI', 'metaai-color'], ['Kimi K3', 'kimi-color'], ['Hailuo', 'hailuo-color'], ['DeepSeek', 'deepseek-color'], ['Qwen', 'qwen-color'], ['Mistral', 'mistral-color'], ['Manus', 'manus'], ['Windsurf', 'windsurf'], ['n8n', 'n8n-color'], ['Make', 'make-color'], ['Webflow AI', 'webflow'], ['Gemini CLI', 'geminicli-color']];
+  const cloud=document.getElementById('cloud');
+  let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646};
+  const boxes=[];
+  const hit=(a)=>a.x<380&&a.y>300&&false;
+  tools.forEach(t=>{
+    const el=document.createElement('span');el.innerHTML='<img src="assets/logos/'+t[1]+'.svg" alt="">'+t[0];t=t[0];
+    let x,y,size,w,h,ok,tries=0;
+    do{size=22+Math.round(rnd()*40);w=t.length*size*.56+size*1.25;h=size*1.3;x=rnd()*(1800-w)+60;y=rnd()*840+120;
+      const inCenter=x+w>430&&x<1490&&y+h>290&&y<810;
+      ok=!inCenter&&!boxes.some(b=>x<b.x+b.w+18&&x+w+18>b.x&&y<b.y+b.h+6&&y+h+6>b.y);tries++}
+    while(!ok&&tries<400);
+    if(!ok)return; boxes.push({x,y,w,h});
+    el.style.cssText='left:'+x+'px;top:'+y+'px;font-size:'+size+'px;opacity:'+(.35+rnd()*.5).toFixed(2)+';transform:rotate('+((rnd()-.5)*10).toFixed(1)+'deg)';
+    if(rnd()>.8){el.classList.add('on')}
+    cloud.appendChild(el);
+  });
+
+  // scaling
+  function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform='scale('+s+')'}
+  addEventListener('resize',fit);fit();
+
+  // nav
+  let cur=0;
+  let first=true;
+  function go(n){
+    n=Math.max(0,Math.min(total-1,n));
+    const from=cur,prevEl=slides[cur];
+    if(n===cur&&!first)return;
+    slides[cur].classList.remove('active');cur=n;slides[cur].classList.add('active');
+    dispatchEvent(new CustomEvent('deck:go',{detail:{from:first?n:from,to:n,el:slides[n],prevEl:first?null:prevEl}}));first=false;
+    history.replaceState(null,'','#'+(cur+1));
+    document.getElementById('bar').style.width=((cur+1)/total*100)+'%';
+  }
+  const start=parseInt(location.hash.slice(1),10);
+  go(isNaN(start)?0:start-1);
+  addEventListener('keydown',e=>{
+    if(['ArrowLeft','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();go(cur+1)}
+    else if(['ArrowRight','PageUp','Backspace'].includes(e.key)){e.preventDefault();go(cur-1)}
+    else if(e.key==='Home')go(0);else if(e.key==='End')go(total-1);
+    else if(e.key==='f'||e.key==='F')toggleFs();
+  });
+  document.querySelector('.deck').addEventListener('click',e=>{ e.clientX<innerWidth/2?go(cur+1):go(cur-1) });
+  document.getElementById('next').onclick=e=>{e.stopPropagation();go(cur+1)};
+  document.getElementById('prev').onclick=e=>{e.stopPropagation();go(cur-1)};
+  function toggleFs(){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}
+  document.getElementById('fs').onclick=e=>{e.stopPropagation();toggleFs()};
+  addEventListener('hashchange',()=>{const n=parseInt(location.hash.slice(1),10);if(!isNaN(n)&&n-1!==cur)go(n-1)});
+})();
+</script>
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/motion.js"></script>
+</body>
+</html>
