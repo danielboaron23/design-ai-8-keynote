@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>בדיקת קליקר</title>
+<style>
+@font-face{font-family:'Ploni';src:url('../fonts/ploni-regular.woff2') format('woff2');font-weight:400}
+@font-face{font-family:'Ploni';src:url('../fonts/ploni-bold.woff2') format('woff2');font-weight:700}
+@font-face{font-family:'JBM';src:url('../fonts/JetBrainsMono-Regular.ttf') format('truetype')}
+:root{--bg:#0A0A0B;--line:#26262B;--ink:#F3F3EE;--dim:#9A9AA2;--lime:#D6F225;--pink:#FF2E93}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 20px/1.5 'Ploni',system-ui,sans-serif}
+main{max-width:860px;margin:0 auto;padding:48px 16px 80px}
+h1{font-size:44px;line-height:1.1;margin:0 0 12px}
+h1 span{color:var(--lime)}
+p{margin:0 0 12px;color:var(--dim)}
+.now{margin:32px 0 24px;border:2px solid var(--line);border-radius:16px;padding:28px 24px;min-height:150px;transition:border-color .15s}
+.now.ok{border-color:var(--lime)} .now.warn{border-color:var(--pink)}
+.now .key{font:400 22px/1 'JBM',monospace;color:var(--dim);direction:ltr;text-align:right}
+.now .does{font-size:40px;font-weight:700;margin-top:14px;line-height:1.15}
+.now.ok .does{color:var(--lime)} .now.warn .does{color:var(--pink)}
+.now .more{margin-top:8px;color:var(--dim)}
+table{width:100%;border-collapse:collapse;margin-top:8px}
+th,td{text-align:right;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--dim);font-weight:400;font-size:16px}
+td.k{font:400 17px/1.4 'JBM',monospace;direction:ltr;text-align:right;white-space:nowrap}
+td.n{color:var(--dim);width:48px}
+tr.warn td.d{color:var(--pink)} tr.ok td.d{color:var(--lime)}
+.empty{color:var(--dim);padding:16px 8px}
+ul{margin:8px 0 0;padding-inline-start:22px;color:var(--dim)}
+</style>
+</head>
+<body>
+<main>
+  <h1>בדיקת <span>קליקר</span></h1>
+  <p>חבר את הקליקר, לחץ פעם אחת על העמוד הזה, ואז לחץ על כל כפתור בקליקר, אחד אחד.</p>
+  <p>לכל לחיצה כתוב כאן איזה מקש הקליקר שלח ומה המצגת עושה איתו.</p>
+
+  <div class="now" id="now">
+    <div class="key">—</div>
+    <div class="does">מחכה ללחיצה</div>
+    <div class="more"></div>
+  </div>
+
+  <table>
+    <thead><tr><th>#</th><th>המקש שנשלח</th><th>מה המצגת עושה</th></tr></thead>
+    <tbody id="log"></tbody>
+  </table>
+  <div class="empty" id="empty">עוד לא נלחץ כלום.</div>
+
+  <p style="margin-top:36px">מה לחפש:</p>
+  <ul>
+    <li>״קדימה״ ו״אחורה״ צריכים להופיע בירוק על שני הכפתורים הראשיים.</li>
+    <li>שורה ורודה: המצגת לא מכירה את המקש. תעתיק לי את השם שלו ואוסיף אותו.</li>
+    <li>כפתור שלא מוסיף שורה בכלל: הוא לא שולח מקש לדפדפן (למשל לייזר או עוצמת קול). זה תקין.</li>
+  </ul>
+</main>
+<script>
+(function(){
+  var now = document.getElementById('now'), log = document.getElementById('log'), empty = document.getElementById('empty'), n = 0;
+  /* the same rules as the deck's key handler in index.html */
+  function what(e){
+    var k = e.key;
+    if (e.metaKey || e.ctrlKey || e.altKey) return ['warn', 'המצגת מתעלמת', 'צירוף עם Cmd, Ctrl או Alt לא מגיע למצגת.'];
+    if (k === 'F5') return ['ok', 'מסך מלא', 'כפתור ״התחל מצגת״. בדפדפן רגיל הוא מרענן את העמוד, במצגת הוא נכנס למסך מלא.'];
+    if (k === 'Escape') return ['ok', 'יציאה ממסך מלא', 'F5 או F מחזירים למסך מלא. השקף לא משתנה.'];
+    if (k === 'Tab') return ['ok', 'כלום (נבלע)', 'המצגת בולעת אותו כדי שהפוקוס לא יברח מהעמוד.'];
+    if (k === 'ArrowRight' || k === 'ArrowDown' || k === ' ' || k === 'PageDown' || k === 'Enter') return ['ok', 'קדימה', ''];
+    if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp' || k === 'Backspace') return ['ok', 'אחורה', ''];
+    if (k === 'b' || k === 'B' || k === '.') return ['ok', 'כלום', 'כפתור ״החשכת מסך״. במצגת הזאת הוא לא עושה כלום, אז לחיצה בטעות לא מזיקה.'];
+    if (k === 'f' || k === 'F') return ['ok', 'מסך מלא, הדלקה וכיבוי', ''];
+    if (k === 'p' || k === 'P') return ['ok', 'פותח את מסך המציג', ''];
+    if (k === 'k' || k === 'K') return ['ok', 'עוצר ומנגן את הסרטון', ''];
+    if (k === 'Home') return ['ok', 'קופץ לשקף הראשון', ''];
+    if (k === 'End') return ['ok', 'קופץ לשקף האחרון', ''];
+    if (/^[0-9]$/.test(k)) return ['ok', 'ספרה (מספר ואז Enter קופץ לשקף)', ''];
+    if (k === 'Shift' || k === 'Control' || k === 'Alt' || k === 'Meta') return null;
+    return ['warn', 'לא מוכר למצגת', 'המצגת לא עושה איתו כלום. אם זה אחד מהכפתורים הראשיים בקליקר, תעתיק לי את השם.'];
+  }
+  function name(e){
+    var k = e.key === ' ' ? 'Space' : e.key, mods = (e.shiftKey && e.key !== 'Shift' ? 'Shift+' : '') + (e.ctrlKey ? 'Ctrl+' : '') + (e.altKey ? 'Alt+' : '') + (e.metaKey ? 'Cmd+' : '');
+    return mods + k + (e.code && e.code !== k ? '  (' + e.code + ')' : '');
+  }
+  addEventListener('keydown', function(e){
+    var w = what(e); if (!w) return;
+    if (!(e.metaKey || e.ctrlKey || e.altKey)) e.preventDefault();
+    var held = e.repeat ? ' · לחיצה ארוכה: המצגת סופרת אותה פעם אחת' : '';
+    now.className = 'now ' + w[0];
+    now.querySelector('.key').textContent = name(e);
+    now.querySelector('.does').textContent = w[1];
+    now.querySelector('.more').textContent = w[2] + held;
+    if (e.repeat) return;
+    empty.hidden = true;
+    var tr = document.createElement('tr'); tr.className = w[0];
+    [['n', ++n], ['k', name(e)], ['d', w[1]]].forEach(function(c){ var td = document.createElement('td'); td.className = c[0]; td.textContent = c[1]; tr.appendChild(td); });
+    log.insertBefore(tr, log.firstChild);
+  });
+})();
+</script>
+</body>
+</html>

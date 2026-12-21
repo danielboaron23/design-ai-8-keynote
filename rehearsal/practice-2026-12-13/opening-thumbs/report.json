@@ -1,0 +1,197 @@
+{
+ "n": 17,
+ "errors": [],
+ "report": [
+  {
+   "k": 1,
+   "active": true,
+   "steps": 0,
+   "title": "פתיחה",
+   "idx": 1,
+   "on": 0,
+   "all": 0,
+   "broken": [],
+   "video": null
+  },
+  {
+   "k": 2,
+   "active": true,
+   "steps": 0,
+   "title": "מה מקבלים מאיתנו",
+   "idx": 2,
+   "on": 0,
+   "all": 0,
+   "broken": [],
+   "video": {
+    "src": "after-conference-v2.mp4",
+    "ready": 4,
+    "w": 1920
+   }
+  },
+  {
+   "k": 3,
+   "active": true,
+   "steps": 0,
+   "title": "שוק העבודה",
+   "idx": 3,
+   "on": 0,
+   "all": 0,
+   "broken": [],
+   "video": null
+  },
+  {
+   "k": 4,
+   "active": true,
+   "steps": 0,
+   "title": "החזון",
+   "idx": 4,
+   "on": 0,
+   "all": 0,
+   "broken": [],
+   "video": null
+  },
+  {
+   "k": 5,
+   "active": true,
+   "steps": 0,
+   "title": "מה השתנה",
+   "idx": 5,
+   "on": 0,
+   "all": 0,
+   "broken": [],
+   "video": null
+  },
+  {
+   "k": 6,
+   "active": true,
+   "steps": 0,
+   "title": "אבל",
+   "idx": 6,
+   "on": 0,
+   "all": 0,
+   "broken": [],
+   "video": null
+  },
+  {
+   "k": 7,
+   "active": true,
+   "steps": 0,
+   "title": "הכנס השמיני",
+   "idx": 7,
+   "on": 0,
+   "all": 0,
+   "broken": [],
+   "video": null
+  },
+  {
+   "k": 8,
+   "active": true,
+   "steps": 0,
+   "title": "מה יהיה היום",
+   "idx": 8,
+   "on": 0,
+   "all": 0,
+   "broken": [],
+   "video": null
+  },
+  {
+   "k": 9,
+   "active": true,
+   "steps": 0,
+   "title": "שני סוגים",
+   "idx": 9,
+   "on": 0,
+   "all": 0,
+   "broken": [],
+   "video": null
+  },
+  {
+   "k": 10,
+   "active": true,
+   "steps": 0,
+   "title": "מכירים את Shobby",
+   "idx": 10,
+   "on": 0,
+   "all": 0,
+   "broken": [],
+   "video": null
+  },
+  {
+   "k": 11,
+   "active": true,
+   "steps": 0,
+   "title": "בתוך Grok Bot",
+   "idx": 11,
+   "on": 0,
+   "all": 0,
+   "broken": [],
+   "video": null
+  },
+  {
+   "k": 12,
+   "active": true,
+   "steps": 0,
+   "title": "שבע הודעות",
+   "idx": 12,
+   "on": 0,
+   "all": 0,
+   "broken": [],
+   "video": null
+  },
+  {
+   "k": 13,
+   "active": true,
+   "steps": 0,
+   "title": "השגרה של Shobby",
+   "idx": 13,
+   "on": 0,
+   "all": 0,
+   "broken": [],
+   "video": null
+  },
+  {
+   "k": 14,
+   "active": true,
+   "steps": 0,
+   "title": "קחו אותו",
+   "idx": 14,
+   "on": 0,
+   "all": 0,
+   "broken": [],
+   "video": null
+  },
+  {
+   "k": 15,
+   "active": true,
+   "steps": 0,
+   "title": "Go deep",
+   "idx": 15,
+   "on": 0,
+   "all": 0,
+   "broken": [],
+   "video": null
+  },
+  {
+   "k": 16,
+   "active": true,
+   "steps": 0,
+   "title": "מה נשאר אצלנו",
+   "idx": 16,
+   "on": 0,
+   "all": 0,
+   "broken": [],
+   "video": null
+  },
+  {
+   "k": 17,
+   "active": true,
+   "steps": 0,
+   "title": "ועכשיו",
+   "idx": 17,
+   "on": 0,
+   "all": 0,
+   "broken": [],
+   "video": null
+  }
+ ]
+}

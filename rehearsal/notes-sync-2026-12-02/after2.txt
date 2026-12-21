@@ -1,0 +1,1121 @@
+
+[1] Opening · where can the design process go | s0 | deck step 0/0 | presenter: slide 1 ""
+   note: השקף הראשון של ההרצאה. אתה כבר על הבמה, אחרי דברי הפתיחה: הוא עולה מיד אחרי "ועכשיו, ממריא
+   note: לא חייבים לקרוא אותו בקול. אפשר לפתוח בו במשפט אחד: "הסוכנים כבר יודעים לטוס. השאלה היא לא
+   note: בציור: קוקפיט ריק, מסלול, ושלושה שערים של אור. זה הרמז הראשון לשלושת השערים. בין שתי הקשתו
+   note: קליק: טסים אל הלוגו. הוא מתקרב עד שהוא ממלא את המסך, והשקף שלך עולה לבד. לא צריך קליק נוסף
+   (did not advance, pressing again)
+
+[2] Daniel Boaron | s0 | deck step 0/0 | presenter: slide 2 ""
+   note: דברי פתיחה. את "בוקר טוב" כבר אמרת בדברי הפתיחה. כאן משפט אחד: עכשיו אני מחליף כובע, מהמאר
+   note: קצר, מי אני: אני הופך צוותי עיצוב ומוצר לצוותים שבונים. מעיצוב לקוד, עם AI. ואני המייסד של
+   note: המילה "בונים" חוזרת בסוף ההרצאה, ב"מעצבים בונים". כאן היא רק נשתלת.
+   note: על הקיר מאחוריך: חלק מהצוותים שעבדת איתם בשנים האחרונות.
+   note: ואני תמיד מחפש איך לגרום לעבודה שלי לזוז מהר יותר.
+
+[3] Last conference: one process, Skills | s0 | deck step 0/0 | presenter: slide 3 ""
+   note: בכנס הקודם עמדתי כאן והראיתי תהליך אחד, מקצה לקצה: מטיקט ועד PR, בתוך טרמינל אחד של Claude
+   note: Skills עשו את העבודה, ואני הפעלתי כל שלב. זה גרם לי לרוץ מהר. אבל על תהליך אחד בכל פעם.
+   note: לא לקרוא את השלבים אחד אחד. מספיק להצביע: חמישה שלבים, ובכל אחד מהם אני.
+
+[4] Today: four terminals, and my agents run them with me | s0 | deck step 0/1 | presenter: slide 4 "קליק 0 מתוך 1"
+   note: והיום? ככה אני עובד: ארבעה טרמינלים של Claude Code פתוחים במקביל. אותו תהליך שראיתם בכנס ה
+   upnext: בקליק הבאואני לא מנהל אותם לבד. הסוכנים שלי ב-Grok Bot מנהלים אותם איתי: אחד חוקר, אחד מעצ
+
+[4] Today: four terminals, and my agents run them with me | s1 | deck step 1/1 | presenter: slide 4 "קליק 1 מתוך 1"
+   ON SCREEN LINE: על המסך עכשיווהסוכנים שלי ב־Grok Bot מנהלים אותם איתי. אני מחליט שלוש פעמים. · Grok Bot PM מנהל Research חוקר Designer מעצב
+   appears now on slide: והסוכנים שלי ב־Grok Bot מנהלים אותם איתי. אני מחליט שלוש פעמים. ¦ Grok BotPMמנהלResearchחוקרDesignerמעצב ¦ PM ¦ Designer ¦ Research ¦ PM
+   note: קליק: ואני לא מנהל אותם לבד. הסוכנים שלי ב-Grok Bot מנהלים אותם איתי: אחד חוקר, אחד מעצב, 
+   note: ככה אני עובד עכשיו. ואת זה אני רוצה להראות לכם, מקצה לקצה.
+
+[5] What is Grok Bot | s0 | deck step 0/3 | presenter: slide 5 "קליק 0 מתוך 3"
+   note: בקצרה. את הממשק של Grok Bot ראיתם לפני כמה דקות, בדברי הפתיחה. כאן רק מזכירים: זה לא צ'אט,
+   note: רגע, מה זה בכלל Grok Bot? עשרים שניות.
+   note: זה לא עוד חלון צ'אט. זה צוות של בוטים.
+   upnext: בקליק הבאלכל בוט יש שם, תפקיד וזיכרון. מחר אני חוזר לאותו בוט, לא פותח שיחה חדשה ומסביר הכ
+
+[5] What is Grok Bot | s1 | deck step 1/3 | presenter: slide 5 "קליק 1 מתוך 3"
+   ON SCREEN LINE: על המסך עכשיו1 לכל בוט יש שם, תפקיד וזיכרון. חוזרים לאותו בוט, לא פותחים צ׳אט חדש.
+   appears now on slide: 1לכל בוט יש שם, תפקיד וזיכרון.חוזרים לאותו בוט, לא פותחים צ׳אט חדש.
+   note: קליק: לכל בוט יש שם, תפקיד וזיכרון. מחר אני חוזר לאותו בוט, לא פותח שיחה חדשה ומסביר הכול 
+   upnext: בקליק הבאמדברים איתו כמו עם עמית לעבודה, בכתב או בקול. והוא זה שפונה אליי כשהוא צריך החלטה
+
+[5] What is Grok Bot | s2 | deck step 2/3 | presenter: slide 5 "קליק 2 מתוך 3"
+   ON SCREEN LINE: על המסך עכשיו2 מדברים איתו כמו עם עמית. בכתב או בקול. והוא פונה אליי כשצריך החלטה.
+   appears now on slide: 2מדברים איתו כמו עם עמית.בכתב או בקול. והוא פונה אליי כשצריך החלטה.
+   note: קליק: מדברים איתו כמו עם עמית לעבודה, בכתב או בקול. והוא זה שפונה אליי כשהוא צריך החלטה.
+   upnext: בקליק הבאויש לו מחשב משלו: דפדפן, קבצים, טרמינל. אני יכול להציץ במסך שלו כשאני רוצה.
+
+[5] What is Grok Bot | s3 | deck step 3/3 | presenter: slide 5 "קליק 3 מתוך 3"
+   ON SCREEN LINE: על המסך עכשיו3 יש לו מחשב משלו. דפדפן, קבצים וטרמינל. אפשר להציץ בו.
+   appears now on slide: 3יש לו מחשב משלו.דפדפן, קבצים וטרמינל. אפשר להציץ בו.
+   note: קליק: ויש לו מחשב משלו: דפדפן, קבצים, טרמינל. אני יכול להציץ במסך שלו כשאני רוצה.
+   note: וזה מה שנוח: Claude Code הוא הכוח, ו-Grok Bot הוא הממשק שלי אליו.
+
+[6] My team | s0 | deck step 0/5 | presenter: slide 6 "קליק 0 מתוך 5"
+   note: תכירו את הצוות שלי. שלושה סוכנים שבניתי ב-Grok Bot, בדיוק באותה דרך שראיתם בפתיחה: תפקיד א
+   upnext: בקליק הבאPM. מנהל את הכול. הוא מקשיב בפגישה, פותח את הטיקטים, מביא לי כל שער, ופותח את Cla
+
+[6] My team | s1 | deck step 1/5 | presenter: slide 6 "קליק 1 מתוך 5"
+   ON SCREEN LINE: על המסך עכשיוהמנהל ← מנהל את הכול. PM. מקשיב בפגישה, פותח את הטיקטים ומביא לי כל שער. אחרי שבחרתי כיוון, פותח את Claude…
+   appears now on slide: PM ¦ המנהל ← מנהל את הכול.PM. מקשיב בפגישה, פותח את הטיקטים ומביא לי כל שער
+   note: קליק · PM. מנהל את הכול. הוא מקשיב בפגישה, פותח את הטיקטים, מביא לי כל שער, ופותח את Claud
+   upnext: בקליק הבאCompetitor Research. לפני שמחליטים מה לבנות, הוא מראה איך אחרים פתרו את אותה בעיה
+
+[6] My team | s2 | deck step 2/5 | presenter: slide 6 "קליק 2 מתוך 5"
+   ON SCREEN LINE: על המסך עכשיוהמחקר ← בודק לפני שבונים. Competitor Research. לפני השער הראשון: מראה איך אחרים פתרו את אותה בעיה.
+   appears now on slide: Research ¦ המחקר ← בודק לפני שבונים.Competitor Research. לפני השער הראשון:מראה אי
+   note: קליק · Competitor Research. לפני שמחליטים מה לבנות, הוא מראה איך אחרים פתרו את אותה בעיה.
+   upnext: בקליק הבאProduct Designer. שלושה כיוונים ב-Figma, עם הטקסטים. זה לא Shobby מהפתיחה: Shobby
+
+[6] My team | s3 | deck step 3/5 | presenter: slide 6 "קליק 3 מתוך 5"
+   ON SCREEN LINE: על המסך עכשיוהמעצב ← שלושה כיוונים, לא אחד. Product Designer. ב־Figma, עם הטקסטים. אני בוחר אחד.
+   appears now on slide: Designer ¦ המעצב ← שלושה כיוונים, לא אחד.Product Designer. ב־Figma, עם הטקסטים.אנ
+   note: קליק · Product Designer. שלושה כיוונים ב-Figma, עם הטקסטים. זה לא Shobby מהפתיחה: Shobby ה
+   upnext: בקליק הבאClaude Code. הבונה. הוא היחיד שנוגע בקוד, והוא בודק את עצמו.
+
+[6] My team | s4 | deck step 4/5 | presenter: slide 6 "קליק 4 מתוך 5"
+   ON SCREEN LINE: על המסך עכשיוהבונה ← בונה שבודק את עצמו. Claude Code. חושב, בונה, בודק, פותח PR. מריץ את הבדיקות ופותח את העמוד בעצמו.
+   appears now on slide: Claude Code ¦ הבונה ← בונה שבודק את עצמו.Claude Code. חושב, בונה, בודק, פותח PR.מריץ
+   note: קליק · Claude Code. הבונה. הוא היחיד שנוגע בקוד, והוא בודק את עצמו.
+   upnext: בקליק הבאאני. שלושה שערים. מה שחוזר על עצמו הולך לצוות, מה שנבנה הולך לבונה, ומה שחשוב נשא
+
+[6] My team | s5 | deck step 5/5 | presenter: slide 6 "קליק 5 מתוך 5"
+   ON SCREEN LINE: על המסך עכשיוההחלטה ← אני. G0 G1 G2 3 שערים: היקף, טעם, מוכנות.
+   appears now on slide: אני ¦ ההחלטה ← אני. G0G1G23 שערים: היקף, טעם, מוכנות.
+   note: קליק · אני. שלושה שערים. מה שחוזר על עצמו הולך לצוות, מה שנבנה הולך לבונה, ומה שחשוב נשאר 
+
+[7] DESIGNERS ___ | s0 | deck step 0/0 | presenter: slide 7 ""
+   note: אז אם הצוות מזין והסוכנים בונים, מה התפקיד שלי?
+   note: המילים של שנה שעברה נכתבות ונמחקות: מקודדים, דוחפים, משחררים.
+   note: את כל אלה כבר עושה היום מישהו אחר. אז מה נשאר לנו?
+   note: השקף נשאר על סמן מהבהב, בלי תשובה. התשובה מגיעה בסוף.
+
+[8] Agents do the work. I hold the gates. | s0 | deck step 0/1 | presenter: slide 8 "קליק 0 מתוך 1"
+   note: זו התשובה, וזה כל הרעיון של ההרצאה.
+   note: הסוכנים עושים את העבודה.
+   upnext: בקליק הבאאני מחזיק את השערים.
+
+[8] Agents do the work. I hold the gates. | s1 | deck step 1/1 | presenter: slide 8 "קליק 1 מתוך 1"
+   ON SCREEN LINE: על המסך עכשיוG0 · G1 · G2 · אני מחזיק את השערים.
+   appears now on slide: G0 ¦ G1 ¦ G2 ¦ אני מחזיק את השערים.
+   note: קליק: אני מחזיק את השערים.
+   note: ובגלל שהחלק שלי הוא רק השערים, אני יכול להחזיק שלושה פיצ'רים בבת אחת.
+   note: ענבר זה הם. ליים זה אני. ככה זה יהיה עד סוף ההרצאה.
+
+[9] What is a gate | s0 | deck step 0/1 | presenter: slide 9 "קליק 0 מתוך 1"
+   note: לפני שרואים את שלושתם: מה זה שער.
+   note: שער הוא עצירה. הסוכן מביא עבודה, והיא לא ממשיכה עד שאני עונה. השקף רץ לבד, בערך שש שניות.
+   note: בכל שער יש אותם שלושה דברים. שאלה אחת, שהתשובה עליה היא כן או לא. מה אני רואה לפני שאני עו
+   upnext: בקליק הבאכן, והעבודה ממשיכה לסוכן הבא. לא, והיא חוזרת למי שהביא אותה.
+
+[9] What is a gate | s1 | deck step 1/1 | presenter: slide 9 "קליק 1 מתוך 1"
+   ON SCREEN LINE: על המסך עכשיוכן העבודה ממשיכה
+   appears now on slide: כן ¦ כןהעבודה ממשיכה
+   note: קליק: כן, והעבודה ממשיכה לסוכן הבא. לא, והיא חוזרת למי שהביא אותה.
+   note: זה כל מה שאני עושה בשלושת השערים. תזכרו את שלוש השורות האלה, נחזור אליהן בסוף.
+
+[10] One feature. Three stops. | s0 | deck step 0/0 | presenter: slide 10 ""
+   note: זו המפה. מהפגישה יצאו שלושה פיצ'רים, וכולם טסים באותו מסלול: שלוש עצירות, מהפגישה ועד המפת
+   note: נעקוב אחרי אחד, ה-Help Center. השניים האחרים רצים באותו זמן, ונחזור אליהם בסוף.
+   note: הקווים הסגולים הם עבודה של הסוכנים. שלוש התחנות בליים הן שלי.
+   note: הפס הזה נשאר למעלה לאורך כל התהליך, כדי שתדעו איפה אנחנו.
+
+[11] Stage · The meeting: three tickets | s0 | deck step 0/0 | presenter: slide 11 ""
+   note: מכאן מתחילים. פגישה אחת עם מנהל המוצר, שלוש בעיות במוצר. השקף רץ לבד, בערך שמונה שניות.
+   note: ה-PM שלי ב-Grok Bot מקשיב לשיחה. בסופה יש שלושה טיקטים ב-Linear, אחד לכל בעיה, ואף אחד לא 
+   note: קליק: הסרטון.
+
+[12] V1 · The meeting | s0 | deck step 0/1 | presenter: slide 12 "סרטון · נשארו 0:35"
+   video {"t":5.8,"d":40.4,"paused":false,"ended":false} | caption: 
+   note: ככה זה מתחיל. פגישה רגילה ב-Zoom: ה-PM שלי מביא שלוש בעיות במוצר.
+   note: Grok Bot יושב בשיחה ומקשיב. כשהיא נגמרת הוא מסכם ופותח שלושה טיקטים, והם מגיעים אליי לטלפו
+   note: בסרטון יש קול: ה-PM מדבר באנגלית, עם כתוביות בעברית. בזמן שהוא מדבר אני שותק.
+   upnext: בסוף הסרטוןהפגישה נגמרה. העבודה לא.
+
+[12] V1 · The meeting | s1 | deck step 1/1 | presenter: slide 12 "סרטון · נשארו 0:34"
+   ON SCREEN LINE: על המסך עכשיוהפגישה נגמרה. העבודה לא.
+   video {"t":7.2,"d":40.4,"paused":false,"ended":false} | caption: 
+   appears now on slide: הפגישה נגמרה. העבודה לא.
+   note: בסוף הסרטון, עולה לבד: הפגישה נגמרה. העבודה לא.
+   note: שלוש בעיות, שלושה טיקטים. אני אעקוב עכשיו אחרי אחד מהם, ה-Help Center, מההתחלה ועד הסוף. ש
+   note: משקף G0 ועד ההודעה למפתח כתוב בסרגל למעלה "1 מתוך 3", כדי שהקהל יזכור שיש עוד שניים. התג נ
+
+[13] Stage · The research: something to decide on | s0 | deck step 0/0 | presenter: slide 13 ""
+   note: לפני השער הראשון: המחקר. שלושת הטיקטים מחכים, וסוכן המחקר מביא לכל אחד שלושה מסכים של מוצר
+   note: זו המחשה, לא חלק מהריצה המצולמת. קליק: הסרטון.
+
+[14] V1c · The research (illustration) | s0 | deck step 0/1 | presenter: slide 14 "סרטון · נשארו 0:19"
+   video {"t":5.9,"d":24.4,"paused":false,"ended":false} | caption: 
+   note: לפני שמחליטים אם לבנות, יש עוד תחנה: המחקר. מה אחרים כבר בנו.
+   note: זו המחשה. בריצה שצילמתי דילגתי על השלב הזה, אז אני מראה אותו בנפרד. המסכים אמיתיים, מ-Mobb
+   note: לכל אחד משלושת הטיקטים: שלושה מסכים של מוצרים אחרים, ותובנה אחת.
+   note: Help Center: שתי גישות, חיפוש קודם או קטגוריות קודם. Download report: כפתור אחד, ושניים מת
+   upnext: בסוף הסרטוןתשעה מסכים. שלוש תובנות.
+
+[14] V1c · The research (illustration) | s1 | deck step 1/1 | presenter: slide 14 "סרטון · נשארו 0:18"
+   ON SCREEN LINE: על המסך עכשיותשעה מסכים. שלוש תובנות.
+   video {"t":7.3,"d":24.4,"paused":false,"ended":false} | caption: 
+   appears now on slide: תשעה מסכים. שלוש תובנות.
+   note: בסוף הסרטון, עולה לבד: תשעה מסכים. שלוש תובנות.
+   note: עם זה מגיעים לשער הראשון.
+
+[15] G0 · Is this worth building? | s0 | deck step 0/1 | presenter: slide 15 "קליק 0 מתוך 1"
+   note: מתחילים עם ה-Help Center. היום יש בתפריט קישור שמוביל לעמוד שכתוב בו Coming Soon. מי שלוחץ
+   note: שער ראשון. שאלה אחת: שווה לבנות את זה?
+   note: מה אני צריך לראות כדי לענות: מה בפנים, מה בחוץ, ואילו החלטות פתוחות.
+   upnext: בקליק הבאובמקביל: ה"כן" שלי בשער הזה היה לשלושת הפיצ'רים יחד, לא רק ל-Help Center.
+
+[15] G0 · Is this worth building? | s1 | deck step 1/1 | presenter: slide 15 "קליק 1 מתוך 1"
+   ON SCREEN LINE: על המסך עכשיוכן עוברים לעיצוב
+   appears now on slide: כן ¦ כןעוברים לעיצוב
+   note: ובמקביל: ה"כן" שלי בשער הזה היה לשלושת הפיצ'רים יחד, לא רק ל-Help Center.
+
+[16] V2 · The room (G0) | s0 | deck step 0/2 | presenter: slide 16 "סרטון · נשארו 0:26"
+   ON SCREEN LINE: בסרטון עכשיו 1/6ה־PM מביא היקף: מה בפנים ומה בחוץ
+   video {"t":2.3,"d":22.4,"paused":false,"ended":false} | caption: ה־PM מביא היקף: מה בפנים ומה בחוץ
+   note: החדר של צוות המוצר. ה-PM מביא היקף: מה בפנים, מה בחוץ, וארבע החלטות פתוחות.
+   note: אני עונה מהטלפון: כן, לכל הארבע, ומנמק פעמיים. עמודי מאמר נכנסים, כי חיפוש שאין ממנו מה לפ
+   note: ה-PM רושם את G0 ומעביר את הטיקט ל-In Design.
+   note: קליק 1: ״כן״ והסיבה הראשונה. קליק 2: הסיבה השנייה. (בסוף הסרטון שניהם עולים לבד.)
+
+[16] V2 · The room (G0) | s1 | deck step 1/2 | presenter: slide 16 "סרטון · נשארו 0:24"
+   ON SCREEN LINE: על המסך עכשיוכן ← ״חיפוש שאין ממנו מה לפתוח הוא מבוי סתום.״
+   video {"t":3.4,"d":22.4,"paused":false,"ended":false} | caption: ה־PM מביא היקף: מה בפנים ומה בחוץ
+   appears now on slide: כן ← ״חיפוש שאין ממנו מה לפתוח הוא מבוי סתום.״
+   note: החדר של צוות המוצר. ה-PM מביא היקף: מה בפנים, מה בחוץ, וארבע החלטות פתוחות.
+   note: אני עונה מהטלפון: כן, לכל הארבע, ומנמק פעמיים. עמודי מאמר נכנסים, כי חיפוש שאין ממנו מה לפ
+   note: ה-PM רושם את G0 ומעביר את הטיקט ל-In Design.
+   note: קליק 1: ״כן״ והסיבה הראשונה. קליק 2: הסיבה השנייה. (בסוף הסרטון שניהם עולים לבד.)
+
+[16] V2 · The room (G0) | s2 | deck step 2/2 | presenter: slide 16 "סרטון · נשארו 0:23"
+   ON SCREEN LINE: על המסך עכשיו← ״קומפוננטה אחת משותפת. שלוש נפרדות מתרחקות.״
+   video {"t":4.6,"d":22.4,"paused":false,"ended":false} | caption: ה־PM מביא היקף: מה בפנים ומה בחוץ
+   appears now on slide: ← ״קומפוננטה אחת משותפת. שלוש נפרדות מתרחקות.״
+   note: החדר של צוות המוצר. ה-PM מביא היקף: מה בפנים, מה בחוץ, וארבע החלטות פתוחות.
+   note: אני עונה מהטלפון: כן, לכל הארבע, ומנמק פעמיים. עמודי מאמר נכנסים, כי חיפוש שאין ממנו מה לפ
+   note: ה-PM רושם את G0 ומעביר את הטיקט ל-In Design.
+
+[17] G1 · Three directions. I pick one. | s0 | deck step 0/1 | presenter: slide 17 "קליק 0 מתוך 1"
+   note: שער שני. האם זה הכיוון?
+   note: ה-Product Designer הציע שלושה. רשת קטגוריות: מכריחה אותי לדפדף בדיוק כשאני תקוע. מבנה של d
+   upnext: בקליק הבאאני בוחר באמצעי. חיפוש גדול, ומיד מתחתיו המאמרים. השאלה קודם. זה השיקול שאני לא מ
+
+[17] G1 · Three directions. I pick one. | s1 | deck step 1/1 | presenter: slide 17 "קליק 1 מתוך 1"
+   ON SCREEN LINE: על המסך עכשיוכן Claude Code בונה
+   appears now on slide: כן ¦ כןClaude Code בונה
+   note: קליק: אני בוחר באמצעי. חיפוש גדול, ומיד מתחתיו המאמרים. השאלה קודם. זה השיקול שאני לא מעבי
+   note: Figma זה כבר לא המקום שבו אני מייצר. זה המקום שבו אני מחליט.
+   note: ולפעמים אני בכלל מדלג על Figma. אני מבקש לינק ל-prototype חי, ומחליט עליו. השער אותו שער, 
+   note: ובמקביל: כמה דקות אחר כך בחרתי כיוון גם ל-Download button ול-Empty results. שלוש הודעות, א
+
+[18] V3 · Three directions (G1) | s0 | deck step 0/1 | presenter: slide 18 "סרטון · נשארו 0:31"
+   ON SCREEN LINE: בסרטון עכשיו 1/5המעצב מביא שלושה כיוונים, עם היתרון והמחיר של כל אחד
+   video {"t":2.3,"d":26.4,"paused":false,"ended":false} | caption: המעצב מביא שלושה כיוונים, עם היתרון והמחיר של כל אחד
+   note: בסרטון: ה-Product Designer מביא לחדר שלושה כיוונים, עם היתרון והמחיר של כל אחד. רואים אותם
+   note: מכאן Claude Code קורא את הכיוון שנבחר מתוך Figma, ובונה ממנו.
+   upnext: בסוף הסרטוןכן.
+
+[18] V3 · Three directions (G1) | s1 | deck step 1/1 | presenter: slide 18 "סרטון · נשארו 0:29"
+   ON SCREEN LINE: על המסך עכשיוכן
+   video {"t":3.5,"d":26.4,"paused":false,"ended":false} | caption: המעצב מביא שלושה כיוונים, עם היתרון והמחיר של כל אחד
+   appears now on slide: כן
+   note: בסוף הסרטון, עולה לבד: כן.
+   note: מכאן Claude Code קורא את הכיוון שנבחר מתוך Figma, ובונה ממנו.
+
+[19] Stage · Grok Bot starts Claude Code on my Mac | s0 | deck step 0/0 | presenter: slide 19 ""
+   note: אחרי שבחרתי כיוון, ה-PM שלי ב-Grok Bot פותח את Claude Code אצלי ב-Mac ומדביק לו את המשימה:
+   note: Claude Code קורא, מציג תוכנית ומחכה ל-go שלי.
+   note: קליק: הסרטון. זה מה שקרה על המסך.
+
+[20] V3b · The build | s0 | deck step 0/0 | presenter: slide 20 "סרטון · נשארו 0:27"
+   ON SCREEN LINE: בסרטון עכשיו 1/5ה־prompt נוחת בטרמינל. מימין העמוד הישן: Coming Soon
+   video {"t":5.9,"d":31.9,"paused":false,"ended":false} | caption: ה־prompt נוחת בטרמינל. מימין העמוד הישן: Coming Soon
+   note: אחרי שבחרתי כיוון, הבוט פותח את Claude Code אצלי ב-Mac. כמו בפתיחה, לא אני פתחתי אותו.
+   note: Claude Code קורא את הטיקט ואת הכיוון, מציג תוכנית ומחכה. אני אומר go מהטלפון. הוא בונה, וה
+   note: שימו לב לשורה המסומנת בתוכנית: הוא אומר לי שבנתונים יש 12 מאמרים, ולא 8 כמו בעיצוב. הוא לא
+
+[21] Stage · It checks itself before I look | s0 | deck step 0/0 | presenter: slide 21 ""
+   note: ראיתם עכשיו: מסך שנראה גמור, ואני לא נגעתי במקלדת. אז מי מחליט אם זה טוב? קודם הוא בודק את
+   note: השקף רץ לבד, בערך תשע שניות.
+   note: הוא מריץ lint ו-build, פותח את העמוד בדפדפן, ובודק אותו במובייל. במובייל הוא מוצא באג אמית
+   note: רק עכשיו זה מגיע אליי. קליק: הסרטון.
+
+[22] V5 · It checks itself | s0 | deck step 0/0 | presenter: slide 22 "סרטון · נשארו 0:19"
+   ON SCREEN LINE: בסרטון עכשיו 1/4מריץ את הבדיקות ופותח את העמוד בדפדפן, לבד
+   video {"t":5.9,"d":24.1,"paused":false,"ended":false} | caption: מריץ את הבדיקות ופותח את העמוד בדפדפן, לבד
+   note: לפני שאני בכלל מסתכל, Claude Code בודק את עצמו. הוא מריץ lint ו-build, פותח את העמוד בדפדפ
+   note: בסוף הסרטון: סומך. אבל בודק.
+
+[23] Stage · My review: the one real no | s0 | deck step 0/2 | presenter: slide 23 "קליק 0 מתוך 2"
+   note: לפני השער האחרון, ה-review שלי. Claude Code מביא את העמוד החי, ואני בודק אותו מול המחשב.
+   upnext: בקליק הבאלא. בכל שורה יש תגית נושא שמתחרה בכותרת. העבודה חוזרת אליו.
+
+[23] Stage · My review: the one real no | s1 | deck step 1/2 | presenter: slide 23 "קליק 1 מתוך 2"
+   ON SCREEN LINE: על המסך עכשיולא התגית מתחרה בכותרת
+   appears now on slide: לא ¦ לאהתגית מתחרה בכותרת
+   note: קליק: לא. בכל שורה יש תגית נושא שמתחרה בכותרת. העבודה חוזרת אליו.
+   upnext: בקליק הבאהוא מתקן, כותב כלל כדי שזה לא יחזור, והעמוד מגיע שוב, מתוקן. עכשיו הוא עובר.
+
+[23] Stage · My review: the one real no | s2 | deck step 2/2 | presenter: slide 23 "קליק 2 מתוך 2"
+   ON SCREEN LINE: על המסך עכשיונכתב כלל חדש · תוקן וממשיכים
+   appears now on slide: נכתב כלל חדש ¦ תוקן ¦ תוקןוממשיכים
+   note: קליק: הוא מתקן, כותב כלל כדי שזה לא יחזור, והעמוד מגיע שוב, מתוקן. עכשיו הוא עובר.
+   note: זה ה"לא" היחיד בריצה, והוא ההוכחה שהשערים אמיתיים. קליק: הסרטון.
+
+[24] V6 · Your review | s0 | deck step 0/1 | presenter: slide 24 "סרטון · נשארו 0:31"
+   ON SCREEN LINE: בסרטון עכשיו 1/6בכל שורה יש תגית נושא שמתחרה בכותרת
+   video {"t":5.3,"d":29.2,"paused":false,"ended":false} | caption: בכל שורה יש תגית נושא שמתחרה בכותרת
+   note: עכשיו אני. אני פותח את ה-preview ואומר לא: בכל שורה יש תגית נושא שמתחרה בכותרת, והצ'יפים ל
+   note: אני כותב הערה מהטלפון. Claude Code מוריד את התגית. ה-preview מתעדכן.
+   note: בשלושת השערים אמרתי כן. ה"לא" הגיע כאן, ב-review, ו-G2 חיכה עד שזה תוקן. שער שרק אומר כן ה
+   upnext: בסוף הסרטון״לא״ והסיבה.
+
+[24] V6 · Your review | s1 | deck step 1/1 | presenter: slide 24 "סרטון · נשארו 0:29"
+   ON SCREEN LINE: על המסך עכשיולא ← ״הצ׳יפים למעלה כבר אומרים את הנושא.״ ← מתקנים
+   video {"t":6.5,"d":29.2,"paused":false,"ended":false} | caption: בכל שורה יש תגית נושא שמתחרה בכותרת
+   appears now on slide: לא ← ״הצ׳יפים למעלה כבר אומרים את הנושא.״ ← מתקנים
+   note: בסוף הסרטון, עולה לבד: ״לא״ והסיבה.
+   note: בשלושת השערים אמרתי כן. ה"לא" הגיע כאן, ב-review, ו-G2 חיכה עד שזה תוקן. שער שרק אומר כן ה
+
+[25] Every review comment is a training session. | s0 | deck step 0/3 | presenter: slide 25 "קליק 0 מתוך 3"
+   note: כל הערת review היא שיעור.
+   upnext: בקליק הבא1. ההערה שלי: בכל שורה יש תגית נושא, זמן קריאה וחץ. הם מתחרים בכותרת, והצ'יפים למ
+
+[25] Every review comment is a training session. | s1 | deck step 1/3 | presenter: slide 25 "קליק 1 מתוך 3"
+   ON SCREEN LINE: על המסך עכשיוההערה שלי Every row shows a topic badge, reading time and an arrow. They compete with the title, and the…
+   appears now on slide: ההערה שליEvery row shows a topic badge, reading time and an arrow. The
+   note: 1. ההערה שלי: בכל שורה יש תגית נושא, זמן קריאה וחץ. הם מתחרים בכותרת, והצ'יפים למעלה כבר א
+   upnext: בקליק הבא2. התיקון: התגית יורדת מכל שורה.
+
+[25] Every review comment is a training session. | s2 | deck step 2/3 | presenter: slide 25 "קליק 2 מתוך 3"
+   ON SCREEN LINE: על המסך עכשיוarticle-list.tsx - {topic && <Badge variant='outline'>{topic}</Badge>}
+   appears now on slide: article-list.tsx- {topic && <Badge variant='outline'>{topic}</Badge>}
+   note: 2. התיקון: התגית יורדת מכל שורה.
+   upnext: בקליק הבא3. וזה החלק החשוב: באותו PR נכנס גם Skill, כי ביקשתי אותו בהערה: "And add a Skill
+
+[25] Every review comment is a training session. | s3 | deck step 3/3 | presenter: slide 25 "קליק 3 מתוך 3"
+   ON SCREEN LINE: על המסך עכשיו.claude/skills/list-row-hierarchy/SKILL.md + Never repeat on every row what a filter or header above…
+   appears now on slide: .claude/skills/list-row-hierarchy/SKILL.md+ Never repeat on every row 
+   note: 3. וזה החלק החשוב: באותו PR נכנס גם Skill, כי ביקשתי אותו בהערה: "And add a Skill so this 
+   note: בפעם הבאה שהוא בונה רשימה, הוא טוען את ה-Skill הזה.
+
+[26] G2 · Ready for dev? | s0 | deck step 0/1 | presenter: slide 26 "קליק 0 מתוך 1"
+   note: שער שלישי ואחרון. זה מוכן לפיתוח?
+   note: שימו לב: אני לא עושה merge. אני לא משחרר לפרודקשן. אני אומר "מוכן לפיתוח".
+   note: ובמקביל: את אותו שער עברו גם שני הפיצ'רים האחרים, כל אחד עם ה-PR שלו.
+   note: מה שמגיע אליי בשער הוא המסך עצמו, חי ומוכן. אני מעצב: אני שופט את המסך, לא את הקוד.
+   upnext: בקליק הבאוזה עוד לא עובר למפתח. /ship בודק את ה-PR ומחזיר אותו נקי, ורק אז יוצאת ההודעה הא
+
+[26] G2 · Ready for dev? | s1 | deck step 1/1 | presenter: slide 26 "קליק 1 מתוך 1"
+   ON SCREEN LINE: על המסך עכשיוכן /ship בודק ומנקה את ה־PR
+   appears now on slide: כן ¦ כן/ship בודק ומנקה את ה־PR
+   note: קליק, כן: וזה עוד לא עובר למפתח. /ship בודק את ה-PR ומחזיר אותו נקי, ורק אז יוצאת ההודעה ה
+
+[27] Before the yes: /ship | s0 | deck step 0/1 | presenter: slide 27 "קליק 0 מתוך 1"
+   note: אמרתי כן. ומכאן, לפני שזה מגיע למפתח: מי מלווה את ה-PR עד שהוא באמת מוכן? בריצה שראיתם זה 
+   upnext: בקליק הבאכותבים /ship, והוא עובר על ה-PR בעצמו, ואז ממשיך לעקוב: בדיקה נכשלה, הוא מתקן. מפ
+
+[27] Before the yes: /ship | s1 | deck step 1/1 | presenter: slide 27 "קליק 1 מתוך 1"
+   ON SCREEN LINE: על המסך עכשיו✓ עובר על ה־PR בעצמו. · ✓ בדיקה נכשלה? הוא מתקן. · ✓ מישהו השאיר הערה? הוא עונה ומתקן.
+   appears now on slide: ✓עובר על ה־PR בעצמו. ¦ ✓בדיקה נכשלה? הוא מתקן. ¦ ✓מישהו השאיר הערה? הוא עונה ומתקן.
+   note: קליק: כותבים /ship, והוא עובר על ה-PR בעצמו, ואז ממשיך לעקוב: בדיקה נכשלה, הוא מתקן. מפתח 
+   note: בואו נראה איך זה נראה.
+
+[28] V7a · /ship at work (illustration) | s0 | deck step 0/3 | presenter: slide 28 "קליק 0 מתוך 3"
+   note: זו המחשה, לא צילום מהריצה. ארבעה שלבים, שלושה קליקים. מימין הטרמינל של Claude Code, משמאל 
+   note: שלב 1 (עולה לבד): כתבתי /ship. הוא קורא את ה-PR, מוצא בעיה בקוד של עצמו, מתקן ודוחף. ב-PR 
+   upnext: בקליק הבאבדיקה אחת נופלת. הוא קורא את הלוג, מתקן, והבדיקות רצות שוב. לחכות שה-lint נהיה יר
+
+[28] V7a · /ship at work (illustration) | s1 | deck step 1/3 | presenter: slide 28 "קליק 1 מתוך 3"
+   ON SCREEN LINE: על המסך עכשיו2 בדיקה נכשלה, מתקן
+   appears now on slide: 2בדיקה נכשלה, מתקן
+   note: קליק, שלב 2: בדיקה אחת נופלת. הוא קורא את הלוג, מתקן, והבדיקות רצות שוב. לחכות שה-lint נהי
+   upnext: בקליק הבאמפתח השאיר הערה. הוא מתקן ועונה לו ב-PR.
+
+[28] V7a · /ship at work (illustration) | s2 | deck step 2/3 | presenter: slide 28 "קליק 2 מתוך 3"
+   ON SCREEN LINE: על המסך עכשיו3 הערה ממפתח, עונה
+   appears now on slide: 3הערה ממפתח, עונה
+   note: קליק, שלב 3: מפתח השאיר הערה. הוא מתקן ועונה לו ב-PR.
+   upnext: בקליק הבאהכל ירוק. ודבר אחד הוא לא עושה: merge. את הכפתור הזה לוחץ רק בן אדם. גם שם, השער 
+
+[28] V7a · /ship at work (illustration) | s3 | deck step 3/3 | presenter: slide 28 "קליק 3 מתוך 3"
+   ON SCREEN LINE: על המסך עכשיו✓ הכל ירוק
+   appears now on slide: ✓הכל ירוק
+   note: קליק, שלב 4: הכל ירוק. ודבר אחד הוא לא עושה: merge. את הכפתור הזה לוחץ רק בן אדם. גם שם, ה
+   note: ורק עכשיו, כשהכל ירוק, המפתח מקבל הודעה. קליק: הסרטון של ההעברה, כמו שהיא נראתה בריצה.
+
+[29] V7 · The handoff | s0 | deck step 0/1 | presenter: slide 29 "סרטון · נשארו 0:31"
+   ON SCREEN LINE: בסרטון עכשיו 2/5ארבע בדיקות ירוקות, כולל Security
+   video {"t":2.3,"d":26.4,"paused":false,"ended":false} | caption: ארבע בדיקות ירוקות, כולל Security
+   note: בסרטון: ה-PR ב-GitHub והבדיקות שעברו. אני כותב מהטלפון "מוכן לפיתוח". ה-PM רושם את G2 ומעב
+   note: רק אחרי ה"כן" שלי, הבוט שולח למפתח הודעה אחת ב-Slack, והטיקט ב-Linear מתעדכן.
+   note: ההודעה לא יוצאת אוטומטית בלי השער.
+   upnext: בסוף הסרטוןכן.
+
+[29] V7 · The handoff | s1 | deck step 1/1 | presenter: slide 29 "סרטון · נשארו 0:29"
+   ON SCREEN LINE: על המסך עכשיוכן
+   video {"t":3.4,"d":26.4,"paused":false,"ended":false} | caption: ארבע בדיקות ירוקות, כולל Security
+   appears now on slide: כן
+   note: בסוף הסרטון, עולה לבד: כן.
+   note: רק אחרי ה"כן" שלי, הבוט שולח למפתח הודעה אחת ב-Slack, והטיקט ב-Linear מתעדכן.
+   note: ההודעה לא יוצאת אוטומטית בלי השער.
+
+[30] The handoff message | s0 | deck step 0/0 | presenter: slide 30 ""
+   note: זו ההודעה האמיתית מהריצה, כמו שהיא ב-Slack.
+   note: לינק ל-PR, לינק ל-preview, מה השתנה, אילו קומפוננטות, אילו בדיקות עברו, מה עוד פתוח, וסדר 
+   note: העברה לפיתוח היא לינק. לא פגישה.
+
+[31] You saw one. Three were built. | s0 | deck step 0/0 | presenter: slide 31 ""
+   note: ראיתם אחד. נבנו שלושה.
+   note: עכשיו חוזרים להתחלה. כל מה שראיתם עד עכשיו היה פיצ'ר אחד מתוך שלושה. בזמן הזה רצו עוד שניי
+   note: ככה זה נראה כששלושתם על המסך. קליק: הסרטון.
+
+[32] V4 · Three at once | s0 | deck step 0/1 | presenter: slide 32 "סרטון · נשארו 0:25"
+   ON SCREEN LINE: בסרטון עכשיו 1/5שלושה טרמינלים. פיצ׳ר בכל אחד, וכל אחד עם התוכנית שלו.
+   video {"t":5.8,"d":29.9,"paused":false,"ended":false} | caption: שלושה טרמינלים. פיצ׳ר בכל אחד, וכל אחד עם התוכנית שלו.
+   note: שלוש עמודות, פיצ'ר בכל אחת. לא להסביר. לתת לזה לרוץ.
+   note: בסוף: שלושת ה-previews החיים, זה לצד זה. ואז שקף הסיום של הדמו: זה לא כלי, זה תהליך. ותהלי
+   note: מהשורה האחרונה אני ממשיך: זה מה שאני מלמד חברות, וככה אני מפתח את הדור הבא של ה-builders.
+   upnext: בסוף הסרטוןאני החלק היחיד שלא רץ במקביל. לכן השערים חייבים להיות מעטים: שלושה לכל פיצ'ר, ו
+
+[32] V4 · Three at once | s1 | deck step 1/1 | presenter: slide 32 "סרטון · נשארו 0:23"
+   ON SCREEN LINE: על המסך עכשיואני החלק היחיד שלא רץ במקביל.
+   video {"t":7.2,"d":29.9,"paused":false,"ended":false} | caption: אני שולח שלושה go מהטלפון, אחד לכל פיצ׳ר
+   appears now on slide: אני החלק היחיד שלא רץ במקביל.
+   note: מהשורה האחרונה אני ממשיך: זה מה שאני מלמד חברות, וככה אני מפתח את הדור הבא של ה-builders.
+   note: בסוף הסרטון, עולה לבד: אני החלק היחיד שלא רץ במקביל. לכן השערים חייבים להיות מעטים: שלושה 
+
+[33] 3 features, ready for dev at the same time | s0 | deck step 0/1 | presenter: slide 33 "קליק 0 מתוך 1"
+   note: זה מה שיצא. שלושה פיצ'רים מוכנים לפיתוח, באותו זמן.
+   note: שלושה PRs. שלושה שערים לכל אחד. ולא אחד.
+   note: ה"לא" הזה חשוב לי. הוא ההוכחה שהשערים אמיתיים, ולא חותמת גומי.
+   upnext: בקליק הבאשום דבר לא הגיע לפיתוח בלי "כן" שלי. שלושה פיצ'רים במקביל, ואף אחד מהם לא עקף אות
+
+[33] 3 features, ready for dev at the same time | s1 | deck step 1/1 | presenter: slide 33 "קליק 1 מתוך 1"
+   ON SCREEN LINE: על המסך עכשיושום דבר לא הגיע לפיתוח בלי ״כן״ שלי.
+   appears now on slide: שום דבר לא הגיע לפיתוח בלי ״כן״ שלי.
+   note: קליק: שום דבר לא הגיע לפיתוח בלי "כן" שלי. שלושה פיצ'רים במקביל, ואף אחד מהם לא עקף אותי.
+   note: שני המספרים הם על שלושת הטיקטים יחד, לא על אחד: כמה זמן עבר מתחילת הריצה המצולמת ועד שהאחר
+   note: והמספר שהכי חשוב לי: כמה מזה היה אני. 14 הודעות מהטלפון, בשעה ושמונה דקות.
+
+[34] What this gives me | s0 | deck step 0/3 | presenter: slide 34 "קליק 0 מתוך 3"
+   note: אז מה העבודה ככה נותנת לי? שלושה דברים.
+   upnext: בקליק הבאהעבודה רצה ברקע. אני לא יושב מול הטרמינלים ומחכה.
+
+[34] What this gives me | s1 | deck step 1/3 | presenter: slide 34 "קליק 1 מתוך 3"
+   ON SCREEN LINE: על המסך עכשיו1 העבודה רצה ברקע. אני לא יושב מול הטרמינלים.
+   appears now on slide: 1העבודה רצה ברקע.אני לא יושב מול הטרמינלים.
+   note: קליק: העבודה רצה ברקע. אני לא יושב מול הטרמינלים ומחכה.
+   upnext: בקליק הבאההחלטות מגיעות אליי לטלפון. ל-Grok Bot יש אפליקציה, ואני רואה בה את כל הסוכנים של
+
+[34] What this gives me | s2 | deck step 2/3 | presenter: slide 34 "קליק 2 מתוך 3"
+   ON SCREEN LINE: על המסך עכשיו2 ההחלטות מגיעות אליי לטלפון. גם כשאני לא מול המחשב. · מהריצה · 13:48 · G0
+   appears now on slide: 2ההחלטות מגיעות אליי לטלפון.גם כשאני לא מול המחשב. ¦ מהריצה · 13:48 · G0
+   note: קליק: ההחלטות מגיעות אליי לטלפון. ל-Grok Bot יש אפליקציה, ואני רואה בה את כל הסוכנים שלי. 
+   upnext: בקליק הבאואני נכנס רק כשצריך החלטה. שלושה שערים לכל פיצ'ר.
+
+[34] What this gives me | s3 | deck step 3/3 | presenter: slide 34 "קליק 3 מתוך 3"
+   ON SCREEN LINE: על המסך עכשיו3 אני נכנס רק כשצריך החלטה. שלושה שערים לכל פיצ׳ר.
+   appears now on slide: 3אני נכנס רק כשצריך החלטה.שלושה שערים לכל פיצ׳ר.
+   note: קליק: ואני נכנס רק כשצריך החלטה. שלושה שערים לכל פיצ'ר.
+
+[35] Without agents: four terminals | s0 | deck step 0/2 | presenter: slide 35 "קליק 0 מתוך 2"
+   note: ודבר אחד חשוב: אפשר לעבוד במקביל גם בלי סוכנים. ככה עבדתי עד לא מזמן, עם ארבעה טרמינלים של
+   upnext: בקליק הבאאני כותב כל פרומפט, ואני פותח כל סשן. וכולם מחכים לי.
+
+[35] Without agents: four terminals | s1 | deck step 1/2 | presenter: slide 35 "קליק 1 מתוך 2"
+   ON SCREEN LINE: על המסך עכשיואני ארבעה טרמינלים. אני מזין את כולם, ואני אוהב את זה.
+   appears now on slide: אני ¦ אני ארבעה טרמינלים. אני מזין את כולם, ואני אוהב את זה. עם סוכנים: מהר 
+   note: קליק: אני כותב כל פרומפט, ואני פותח כל סשן. וכולם מחכים לי.
+   upnext: בקליק הבאואני עדיין אוהב את זה. אבל עם סוכנים זה מהיר יותר, ולדעתי גם טוב יותר: הבונה בודק
+
+[35] Without agents: four terminals | s2 | deck step 2/2 | presenter: slide 35 "קליק 2 מתוך 2"
+   ON SCREEN LINE: על המסך עכשיועם סוכנים: מהר יותר.
+   appears now on slide: עם סוכנים: מהר יותר.
+   note: קליק: ואני עדיין אוהב את זה. אבל עם סוכנים זה מהיר יותר, ולדעתי גם טוב יותר: הבונה בודק את
+
+[36] The Gate Card | s0 | deck step 0/6 | presenter: slide 36 "קליק 0 מתוך 6"
+   note: זוכרים את שלוש השורות מההתחלה? ראיתם אותן שלוש פעמים. זה הכרטיס, וזה מה שאתם לוקחים הביתה.
+   upnext: בקליק הבא1. שאלה אחת, שהתשובה עליה היא כן או לא.
+
+[36] The Gate Card | s1 | deck step 1/6 | presenter: slide 36 "קליק 1 מתוך 6"
+   ON SCREEN LINE: על המסך עכשיושאלה שאלה אחת. התשובה היא כן או לא.
+   appears now on slide: שאלהשאלה אחת. התשובה היא כן או לא.G0שווה לבנות את זה?
+   note: 1. שאלה אחת, שהתשובה עליה היא כן או לא.
+   upnext: בקליק הבא2. מה אני צריך לראות כדי לענות.
+
+[36] The Gate Card | s2 | deck step 2/6 | presenter: slide 36 "קליק 2 מתוך 6"
+   ON SCREEN LINE: על המסך עכשיומה רואים מה אני צריך לראות לפני שאני עונה.
+   appears now on slide: מה רואיםמה אני צריך לראות לפני שאני עונה.G0מה בפנים, מה בחוץ, ואילו הח
+   note: 2. מה אני צריך לראות כדי לענות.
+   upnext: בקליק הבא3. מי אומר כן. שם אחד, לא ועדה.
+
+[36] The Gate Card | s3 | deck step 3/6 | presenter: slide 36 "קליק 3 מתוך 6"
+   ON SCREEN LINE: על המסך עכשיומי אומר כן שם אחד. לא ועדה.
+   appears now on slide: מי אומר כןשם אחד. לא ועדה.G0אני.
+   note: 3. מי אומר כן. שם אחד, לא ועדה.
+   upnext: בקליק הבאשלושה קליקים נוספים: הכרטיס מתמלא בשער הראשון שראיתם, G0. שאלה: שווה לבנות את זה?
+
+[36] The Gate Card | s4 | deck step 4/6 | presenter: slide 36 "קליק 4 מתוך 6"
+   ON SCREEN LINE: על המסך עכשיוG0 שווה לבנות את זה?
+   appears now on slide: G0שווה לבנות את זה?
+   note: שלושה קליקים נוספים: הכרטיס מתמלא בשער הראשון שראיתם, G0. שאלה: שווה לבנות את זה? מה רואים
+   upnext: בקליק הבאשימו לב כמה הוא קצר. זה כל ה"תהליך". שלושת הכרטיסים המלאים מהדמו מחכים לכם בדף שב
+
+[36] The Gate Card | s5 | deck step 5/6 | presenter: slide 36 "קליק 5 מתוך 6"
+   ON SCREEN LINE: על המסך עכשיוG0 מה בפנים, מה בחוץ, ואילו החלטות פתוחות.
+   appears now on slide: G0מה בפנים, מה בחוץ, ואילו החלטות פתוחות.
+   note: שלושה קליקים נוספים: הכרטיס מתמלא בשער הראשון שראיתם, G0. שאלה: שווה לבנות את זה? מה רואים
+   upnext: בקליק הבאשימו לב כמה הוא קצר. זה כל ה"תהליך". שלושת הכרטיסים המלאים מהדמו מחכים לכם בדף שב
+
+[36] The Gate Card | s6 | deck step 6/6 | presenter: slide 36 "קליק 6 מתוך 6"
+   ON SCREEN LINE: על המסך עכשיוG0 אני.
+   appears now on slide: G0אני.
+   note: שלושה קליקים נוספים: הכרטיס מתמלא בשער הראשון שראיתם, G0. שאלה: שווה לבנות את זה? מה רואים
+   note: שימו לב כמה הוא קצר. זה כל ה"תהליך". שלושת הכרטיסים המלאים מהדמו מחכים לכם בדף שב-QR.
+   note: לתת זמן לצלם.
+
+[37] DESIGNERS BUILD | s0 | deck step 0/0 | presenter: slide 37 ""
+   note: חוזרים לשאלה מההתחלה. מה נשאר לנו?
+   note: המילה נכתבת: בונים.
+   note: לבנות זה כבר לא להקליד. זה להחליט מה נבנה.
+
+[38] The next design system isn't only components. It's gates. | s0 | deck step 0/1 | presenter: slide 38 "קליק 0 מתוך 1"
+   note: הטעם שלי הופך לממשק.
+   note: מערכת העיצוב הבאה היא לא רק קומפוננטות. (בדמו הסוכן בנה רק מקומפוננטות וטוקנים קיימים, אז 
+   upnext: בקליק הבאהיא שערים.
+
+[38] The next design system isn't only components. It's gates. | s1 | deck step 1/1 | presenter: slide 38 "קליק 1 מתוך 1"
+   ON SCREEN LINE: על המסך עכשיוהיא שערים.
+   appears now on slide: היא שערים.
+   note: קליק: היא שערים.
+
+[39] Pick one workflow. Write three gates. This week. | s0 | deck step 0/3 | presenter: slide 39 "קליק 0 מתוך 3"
+   note: מחויבות אחת.
+   upnext: בקליק הבאתבחרו תהליך אחד שאתם עושים כל שבוע.
+
+[39] Pick one workflow. Write three gates. This week. | s1 | deck step 1/3 | presenter: slide 39 "קליק 1 מתוך 3"
+   ON SCREEN LINE: על המסך עכשיובוחרים תהליך אחד.
+   appears now on slide: בוחרים תהליך אחד.
+   note: תבחרו תהליך אחד שאתם עושים כל שבוע.
+   upnext: בקליק הבאתכתבו לו שלושה שערים.
+
+[39] Pick one workflow. Write three gates. This week. | s2 | deck step 2/3 | presenter: slide 39 "קליק 2 מתוך 3"
+   ON SCREEN LINE: על המסך עכשיוכותבים לו שלושה שערים.
+   appears now on slide: כותבים לו שלושה שערים.
+   note: תכתבו לו שלושה שערים.
+   upnext: בקליק הבאהשבוע. לא "מתישהו".
+
+[39] Pick one workflow. Write three gates. This week. | s3 | deck step 3/3 | presenter: slide 39 "קליק 3 מתוך 3"
+   ON SCREEN LINE: על המסך עכשיוהשבוע.
+   appears now on slide: השבוע.
+   note: השבוע. לא "מתישהו".
+
+[40] V8 · Closing | s0 | deck step 0/1 | presenter: slide 40 "סרטון · נשארו 0:24"
+   video {"t":2.9,"d":26.1,"paused":false,"ended":false} | caption: 
+   note: סרטון הסיום. לא מדברים מעליו.
+   note: התזה חוזרת, והפעם לא "אני" אלא "המעצבים".
+   note: משחררים רק את מה שרק אתם יכולים לאשר.
+
+[40] V8 · Closing | s1 | deck step 1/1 | presenter: slide 40 "סרטון · נשארו 0:22"
+   ON SCREEN LINE: על המסך עכשיוהסוכנים עושים את העבודה. המעצבים מחזיקים את השערים. משחררים רק את מה שרק אתם יכולים לאשר.
+   video {"t":4.3,"d":26.1,"paused":false,"ended":false} | caption: 
+   appears now on slide: הסוכנים עושים את העבודה.המעצבים מחזיקים את השערים. משחררים רק את מה שר
+   note: סרטון הסיום. לא מדברים מעליו.
+   note: התזה חוזרת, והפעם לא "אני" אלא "המעצבים".
+   note: משחררים רק את מה שרק אתם יכולים לאשר.
+
+[41] QR · Gate Card and resources | s0 | deck step 0/0 | presenter: slide 41 ""
+   note: תודה.
+   note: הכרטיס, ה-prompt, ה-Skill וכל מה שהיה פה נמצאים ב-QR. מי שלא מצליח לסרוק: הכתובת כתובה על 
+   note: נותנים רגע לסרוק, ואז קליק לשקף התודה.
+
+[42] Thank you · curtain call | s0 | deck step 0/1 | presenter: slide 42 "קליק 0 מתוך 1"
+   note: תודה רבה.
+   note: כל הצוות משתחווה איתי: ה-PM, המחקר והמעצבת. מאחורינו המטוס.
+   upnext: בקליק הבאGrok Bot ו-Claude Code צועדים קדימה ולוחצים ידיים. שני הכלים שעשו את העבודה.
+
+[42] Thank you · curtain call | s1 | deck step 1/1 | presenter: slide 42 "קליק 1 מתוך 1"
+   ON SCREEN LINE: על המסך עכשיוGrok Bot Claude Code
+   appears now on slide: Grok BotClaude Code
+   note: קליק: Grok Bot ו-Claude Code צועדים קדימה ולוחצים ידיים. שני הכלים שעשו את העבודה.
+   note: השקף נשאר על המסך בזמן מחיאות הכפיים. אם צריך את ה-QR לשאלות, חוזרים שקף אחד אחורה.
+   note: אחרי מחיאות הכפיים: קליק לשקף הסיום של הכנס.
+   (did not advance, pressing again)
+
+[42] Thank you · curtain call | s1 | deck step 1/1 | presenter: slide 42 "קליק 1 מתוך 1"
+   ON SCREEN LINE: על המסך עכשיוGrok Bot Claude Code
+   appears now on slide: Grok BotClaude Code
+   note: קליק: Grok Bot ו-Claude Code צועדים קדימה ולוחצים ידיים. שני הכלים שעשו את העבודה.
+   note: השקף נשאר על המסך בזמן מחיאות הכפיים. אם צריך את ה-QR לשאלות, חוזרים שקף אחד אחורה.
+   note: אחרי מחיאות הכפיים: קליק לשקף הסיום של הכנס.
+   (did not advance, pressing again)
+
+[42] Thank you · curtain call | s1 | deck step 1/1 | presenter: slide 42 "קליק 1 מתוך 1"
+   ON SCREEN LINE: על המסך עכשיוGrok Bot Claude Code
+   appears now on slide: Grok BotClaude Code
+   note: קליק: Grok Bot ו-Claude Code צועדים קדימה ולוחצים ידיים. שני הכלים שעשו את העבודה.
+   note: השקף נשאר על המסך בזמן מחיאות הכפיים. אם צריך את ה-QR לשאלות, חוזרים שקף אחד אחורה.
+   note: אחרי מחיאות הכפיים: קליק לשקף הסיום של הכנס.
+   (did not advance, pressing again)
+
+[42] Thank you · curtain call | s1 | deck step 1/1 | presenter: slide 42 "קליק 1 מתוך 1"
+   ON SCREEN LINE: על המסך עכשיוGrok Bot Claude Code
+   appears now on slide: Grok BotClaude Code
+   note: קליק: Grok Bot ו-Claude Code צועדים קדימה ולוחצים ידיים. שני הכלים שעשו את העבודה.
+   note: השקף נשאר על המסך בזמן מחיאות הכפיים. אם צריך את ה-QR לשאלות, חוזרים שקף אחד אחורה.
+   note: אחרי מחיאות הכפיים: קליק לשקף הסיום של הכנס.
+   (did not advance, pressing again)
+
+[42] Thank you · curtain call | s1 | deck step 1/1 | presenter: slide 42 "קליק 1 מתוך 1"
+   ON SCREEN LINE: על המסך עכשיוGrok Bot Claude Code
+   appears now on slide: Grok BotClaude Code
+   note: קליק: Grok Bot ו-Claude Code צועדים קדימה ולוחצים ידיים. שני הכלים שעשו את העבודה.
+   note: השקף נשאר על המסך בזמן מחיאות הכפיים. אם צריך את ה-QR לשאלות, חוזרים שקף אחד אחורה.
+   note: אחרי מחיאות הכפיים: קליק לשקף הסיום של הכנס.
+   (did not advance, pressing again)
+
+[42] Thank you · curtain call | s1 | deck step 1/1 | presenter: slide 42 "קליק 1 מתוך 1"
+   ON SCREEN LINE: על המסך עכשיוGrok Bot Claude Code
+   appears now on slide: Grok BotClaude Code
+   note: קליק: Grok Bot ו-Claude Code צועדים קדימה ולוחצים ידיים. שני הכלים שעשו את העבודה.
+   note: השקף נשאר על המסך בזמן מחיאות הכפיים. אם צריך את ה-QR לשאלות, חוזרים שקף אחד אחורה.
+   note: אחרי מחיאות הכפיים: קליק לשקף הסיום של הכנס.
+   (did not advance, pressing again)
+
+[42] Thank you · curtain call | s1 | deck step 1/1 | presenter: slide 42 "קליק 1 מתוך 1"
+   ON SCREEN LINE: על המסך עכשיוGrok Bot Claude Code
+   appears now on slide: Grok BotClaude Code
+   note: קליק: Grok Bot ו-Claude Code צועדים קדימה ולוחצים ידיים. שני הכלים שעשו את העבודה.
+   note: השקף נשאר על המסך בזמן מחיאות הכפיים. אם צריך את ה-QR לשאלות, חוזרים שקף אחד אחורה.
+   note: אחרי מחיאות הכפיים: קליק לשקף הסיום של הכנס.
+   (did not advance, pressing again)
+
+[42] Thank you · curtain call | s1 | deck step 1/1 | presenter: slide 42 "קליק 1 מתוך 1"
+   ON SCREEN LINE: על המסך עכשיוGrok Bot Claude Code
+   appears now on slide: Grok BotClaude Code
+   note: קליק: Grok Bot ו-Claude Code צועדים קדימה ולוחצים ידיים. שני הכלים שעשו את העבודה.
+   note: השקף נשאר על המסך בזמן מחיאות הכפיים. אם צריך את ה-QR לשאלות, חוזרים שקף אחד אחורה.
+   note: אחרי מחיאות הכפיים: קליק לשקף הסיום של הכנס.
+   (did not advance, pressing again)
+
+[42] Thank you · curtain call | s1 | deck step 1/1 | presenter: slide 42 "קליק 1 מתוך 1"
+   ON SCREEN LINE: על המסך עכשיוGrok Bot Claude Code
+   appears now on slide: Grok BotClaude Code
+   note: קליק: Grok Bot ו-Claude Code צועדים קדימה ולוחצים ידיים. שני הכלים שעשו את העבודה.
+   note: השקף נשאר על המסך בזמן מחיאות הכפיים. אם צריך את ה-QR לשאלות, חוזרים שקף אחד אחורה.
+   note: אחרי מחיאות הכפיים: קליק לשקף הסיום של הכנס.
+   (did not advance, pressing again)
+
+[42] Thank you · curtain call | s1 | deck step 1/1 | presenter: slide 42 "קליק 1 מתוך 1"
+   ON SCREEN LINE: על המסך עכשיוGrok Bot Claude Code
+   appears now on slide: Grok BotClaude Code
+   note: קליק: Grok Bot ו-Claude Code צועדים קדימה ולוחצים ידיים. שני הכלים שעשו את העבודה.
+   note: השקף נשאר על המסך בזמן מחיאות הכפיים. אם צריך את ה-QR לשאלות, חוזרים שקף אחד אחורה.
+   note: אחרי מחיאות הכפיים: קליק לשקף הסיום של הכנס.
+   (did not advance, pressing again)
+
+[42] Thank you · curtain call | s1 | deck step 1/1 | presenter: slide 42 "קליק 1 מתוך 1"
+   ON SCREEN LINE: על המסך עכשיוGrok Bot Claude Code
+   appears now on slide: Grok BotClaude Code
+   note: קליק: Grok Bot ו-Claude Code צועדים קדימה ולוחצים ידיים. שני הכלים שעשו את העבודה.
+   note: השקף נשאר על המסך בזמן מחיאות הכפיים. אם צריך את ה-QR לשאלות, חוזרים שקף אחד אחורה.
+   note: אחרי מחיאות הכפיים: קליק לשקף הסיום של הכנס.
+   (did not advance, pressing again)
+
+[42] Thank you · curtain call | s1 | deck step 1/1 | presenter: slide 42 "קליק 1 מתוך 1"
+   ON SCREEN LINE: על המסך עכשיוGrok Bot Claude Code
+   appears now on slide: Grok BotClaude Code
+   note: קליק: Grok Bot ו-Claude Code צועדים קדימה ולוחצים ידיים. שני הכלים שעשו את העבודה.
+   note: השקף נשאר על המסך בזמן מחיאות הכפיים. אם צריך את ה-QR לשאלות, חוזרים שקף אחד אחורה.
+   note: אחרי מחיאות הכפיים: קליק לשקף הסיום של הכנס.
+   (did not advance, pressing again)
+
+[42] Thank you · curtain call | s1 | deck step 1/1 | presenter: slide 42 "קליק 1 מתוך 1"
+   ON SCREEN LINE: על המסך עכשיוGrok Bot Claude Code
+   appears now on slide: Grok BotClaude Code
+   note: קליק: Grok Bot ו-Claude Code צועדים קדימה ולוחצים ידיים. שני הכלים שעשו את העבודה.
+   note: השקף נשאר על המסך בזמן מחיאות הכפיים. אם צריך את ה-QR לשאלות, חוזרים שקף אחד אחורה.
+   note: אחרי מחיאות הכפיים: קליק לשקף הסיום של הכנס.
+   (did not advance, pressing again)
+
+[42] Thank you · curtain call | s1 | deck step 1/1 | presenter: slide 42 "קליק 1 מתוך 1"
+   ON SCREEN LINE: על המסך עכשיוGrok Bot Claude Code
+   appears now on slide: Grok BotClaude Code
+   note: קליק: Grok Bot ו-Claude Code צועדים קדימה ולוחצים ידיים. שני הכלים שעשו את העבודה.
+   note: השקף נשאר על המסך בזמן מחיאות הכפיים. אם צריך את ה-QR לשאלות, חוזרים שקף אחד אחורה.
+   note: אחרי מחיאות הכפיים: קליק לשקף הסיום של הכנס.
+   (did not advance, pressing again)
+
+[42] Thank you · curtain call | s1 | deck step 1/1 | presenter: slide 42 "קליק 1 מתוך 1"
+   ON SCREEN LINE: על המסך עכשיוGrok Bot Claude Code
+   appears now on slide: Grok BotClaude Code
+   note: קליק: Grok Bot ו-Claude Code צועדים קדימה ולוחצים ידיים. שני הכלים שעשו את העבודה.
+   note: השקף נשאר על המסך בזמן מחיאות הכפיים. אם צריך את ה-QR לשאלות, חוזרים שקף אחד אחורה.
+   note: אחרי מחיאות הכפיים: קליק לשקף הסיום של הכנס.
+   (did not advance, pressing again)
+
+[42] Thank you · curtain call | s1 | deck step 1/1 | presenter: slide 42 "קליק 1 מתוך 1"
+   ON SCREEN LINE: על המסך עכשיוGrok Bot Claude Code
+   appears now on slide: Grok BotClaude Code
+   note: קליק: Grok Bot ו-Claude Code צועדים קדימה ולוחצים ידיים. שני הכלים שעשו את העבודה.
+   note: השקף נשאר על המסך בזמן מחיאות הכפיים. אם צריך את ה-QR לשאלות, חוזרים שקף אחד אחורה.
+   note: אחרי מחיאות הכפיים: קליק לשקף הסיום של הכנס.
+   (did not advance, pressing again)
+
+[42] Thank you · curtain call | s1 | deck step 1/1 | presenter: slide 42 "קליק 1 מתוך 1"
+   ON SCREEN LINE: על המסך עכשיוGrok Bot Claude Code
+   appears now on slide: Grok BotClaude Code
+   note: קליק: Grok Bot ו-Claude Code צועדים קדימה ולוחצים ידיים. שני הכלים שעשו את העבודה.
+   note: השקף נשאר על המסך בזמן מחיאות הכפיים. אם צריך את ה-QR לשאלות, חוזרים שקף אחד אחורה.
+   note: אחרי מחיאות הכפיים: קליק לשקף הסיום של הכנס.
+   (did not advance, pressing again)
+
+[42] Thank you · curtain call | s1 | deck step 1/1 | presenter: slide 42 "קליק 1 מתוך 1"
+   ON SCREEN LINE: על המסך עכשיוGrok Bot Claude Code
+   appears now on slide: Grok BotClaude Code
+   note: קליק: Grok Bot ו-Claude Code צועדים קדימה ולוחצים ידיים. שני הכלים שעשו את העבודה.
+   note: השקף נשאר על המסך בזמן מחיאות הכפיים. אם צריך את ה-QR לשאלות, חוזרים שקף אחד אחורה.
+   note: אחרי מחיאות הכפיים: קליק לשקף הסיום של הכנס.
+   (did not advance, pressing again)
+
+[42] Thank you · curtain call | s1 | deck step 1/1 | presenter: slide 42 "קליק 1 מתוך 1"
+   ON SCREEN LINE: על המסך עכשיוGrok Bot Claude Code
+   appears now on slide: Grok BotClaude Code
+   note: קליק: Grok Bot ו-Claude Code צועדים קדימה ולוחצים ידיים. שני הכלים שעשו את העבודה.
+   note: השקף נשאר על המסך בזמן מחיאות הכפיים. אם צריך את ה-QR לשאלות, חוזרים שקף אחד אחורה.
+   note: אחרי מחיאות הכפיים: קליק לשקף הסיום של הכנס.
+   (did not advance, pressing again)
+
+[42] Thank you · curtain call | s1 | deck step 1/1 | presenter: slide 42 "קליק 1 מתוך 1"
+   ON SCREEN LINE: על המסך עכשיוGrok Bot Claude Code
+   appears now on slide: Grok BotClaude Code
+   note: קליק: Grok Bot ו-Claude Code צועדים קדימה ולוחצים ידיים. שני הכלים שעשו את העבודה.
+   note: השקף נשאר על המסך בזמן מחיאות הכפיים. אם צריך את ה-QR לשאלות, חוזרים שקף אחד אחורה.
+   note: אחרי מחיאות הכפיים: קליק לשקף הסיום של הכנס.
+   (did not advance, pressing again)
+
+[42] Thank you · curtain call | s1 | deck step 1/1 | presenter: slide 42 "קליק 1 מתוך 1"
+   ON SCREEN LINE: על המסך עכשיוGrok Bot Claude Code
+   appears now on slide: Grok BotClaude Code
+   note: קליק: Grok Bot ו-Claude Code צועדים קדימה ולוחצים ידיים. שני הכלים שעשו את העבודה.
+   note: השקף נשאר על המסך בזמן מחיאות הכפיים. אם צריך את ה-QR לשאלות, חוזרים שקף אחד אחורה.
+   note: אחרי מחיאות הכפיים: קליק לשקף הסיום של הכנס.
+   (did not advance, pressing again)
+
+[42] Thank you · curtain call | s1 | deck step 1/1 | presenter: slide 42 "קליק 1 מתוך 1"
+   ON SCREEN LINE: על המסך עכשיוGrok Bot Claude Code
+   appears now on slide: Grok BotClaude Code
+   note: קליק: Grok Bot ו-Claude Code צועדים קדימה ולוחצים ידיים. שני הכלים שעשו את העבודה.
+   note: השקף נשאר על המסך בזמן מחיאות הכפיים. אם צריך את ה-QR לשאלות, חוזרים שקף אחד אחורה.
+   note: אחרי מחיאות הכפיים: קליק לשקף הסיום של הכנס.
+   (did not advance, pressing again)
+
+[42] Thank you · curtain call | s1 | deck step 1/1 | presenter: slide 42 "קליק 1 מתוך 1"
+   ON SCREEN LINE: על המסך עכשיוGrok Bot Claude Code
+   appears now on slide: Grok BotClaude Code
+   note: קליק: Grok Bot ו-Claude Code צועדים קדימה ולוחצים ידיים. שני הכלים שעשו את העבודה.
+   note: השקף נשאר על המסך בזמן מחיאות הכפיים. אם צריך את ה-QR לשאלות, חוזרים שקף אחד אחורה.
+   note: אחרי מחיאות הכפיים: קליק לשקף הסיום של הכנס.
+   (did not advance, pressing again)
+
+[42] Thank you · curtain call | s1 | deck step 1/1 | presenter: slide 42 "קליק 1 מתוך 1"
+   ON SCREEN LINE: על המסך עכשיוGrok Bot Claude Code
+   appears now on slide: Grok BotClaude Code
+   note: קליק: Grok Bot ו-Claude Code צועדים קדימה ולוחצים ידיים. שני הכלים שעשו את העבודה.
+   note: השקף נשאר על המסך בזמן מחיאות הכפיים. אם צריך את ה-QR לשאלות, חוזרים שקף אחד אחורה.
+   note: אחרי מחיאות הכפיים: קליק לשקף הסיום של הכנס.
+   (did not advance, pressing again)
+
+[42] Thank you · curtain call | s1 | deck step 1/1 | presenter: slide 42 "קליק 1 מתוך 1"
+   ON SCREEN LINE: על המסך עכשיוGrok Bot Claude Code
+   appears now on slide: Grok BotClaude Code
+   note: קליק: Grok Bot ו-Claude Code צועדים קדימה ולוחצים ידיים. שני הכלים שעשו את העבודה.
+   note: השקף נשאר על המסך בזמן מחיאות הכפיים. אם צריך את ה-QR לשאלות, חוזרים שקף אחד אחורה.
+   note: אחרי מחיאות הכפיים: קליק לשקף הסיום של הכנס.
+   (did not advance, pressing again)
+
+[42] Thank you · curtain call | s1 | deck step 1/1 | presenter: slide 42 "קליק 1 מתוך 1"
+   ON SCREEN LINE: על המסך עכשיוGrok Bot Claude Code
+   appears now on slide: Grok BotClaude Code
+   note: קליק: Grok Bot ו-Claude Code צועדים קדימה ולוחצים ידיים. שני הכלים שעשו את העבודה.
+   note: השקף נשאר על המסך בזמן מחיאות הכפיים. אם צריך את ה-QR לשאלות, חוזרים שקף אחד אחורה.
+   note: אחרי מחיאות הכפיים: קליק לשקף הסיום של הכנס.
+   (did not advance, pressing again)
+
+[42] Thank you · curtain call | s1 | deck step 1/1 | presenter: slide 42 "קליק 1 מתוך 1"
+   ON SCREEN LINE: על המסך עכשיוGrok Bot Claude Code
+   appears now on slide: Grok BotClaude Code
+   note: קליק: Grok Bot ו-Claude Code צועדים קדימה ולוחצים ידיים. שני הכלים שעשו את העבודה.
+   note: השקף נשאר על המסך בזמן מחיאות הכפיים. אם צריך את ה-QR לשאלות, חוזרים שקף אחד אחורה.
+   note: אחרי מחיאות הכפיים: קליק לשקף הסיום של הכנס.
+   (did not advance, pressing again)
+
+[42] Thank you · curtain call | s1 | deck step 1/1 | presenter: slide 42 "קליק 1 מתוך 1"
+   ON SCREEN LINE: על המסך עכשיוGrok Bot Claude Code
+   appears now on slide: Grok BotClaude Code
+   note: קליק: Grok Bot ו-Claude Code צועדים קדימה ולוחצים ידיים. שני הכלים שעשו את העבודה.
+   note: השקף נשאר על המסך בזמן מחיאות הכפיים. אם צריך את ה-QR לשאלות, חוזרים שקף אחד אחורה.
+   note: אחרי מחיאות הכפיים: קליק לשקף הסיום של הכנס.
+   (did not advance, pressing again)
+
+[42] Thank you · curtain call | s1 | deck step 1/1 | presenter: slide 42 "קליק 1 מתוך 1"
+   ON SCREEN LINE: על המסך עכשיוGrok Bot Claude Code
+   appears now on slide: Grok BotClaude Code
+   note: קליק: Grok Bot ו-Claude Code צועדים קדימה ולוחצים ידיים. שני הכלים שעשו את העבודה.
+   note: השקף נשאר על המסך בזמן מחיאות הכפיים. אם צריך את ה-QR לשאלות, חוזרים שקף אחד אחורה.
+   note: אחרי מחיאות הכפיים: קליק לשקף הסיום של הכנס.
+   (did not advance, pressing again)
+
+[42] Thank you · curtain call | s1 | deck step 1/1 | presenter: slide 42 "קליק 1 מתוך 1"
+   ON SCREEN LINE: על המסך עכשיוGrok Bot Claude Code
+   appears now on slide: Grok BotClaude Code
+   note: קליק: Grok Bot ו-Claude Code צועדים קדימה ולוחצים ידיים. שני הכלים שעשו את העבודה.
+   note: השקף נשאר על המסך בזמן מחיאות הכפיים. אם צריך את ה-QR לשאלות, חוזרים שקף אחד אחורה.
+   note: אחרי מחיאות הכפיים: קליק לשקף הסיום של הכנס.
+   (did not advance, pressing again)
+
+[42] Thank you · curtain call | s1 | deck step 1/1 | presenter: slide 42 "קליק 1 מתוך 1"
+   ON SCREEN LINE: על המסך עכשיוGrok Bot Claude Code
+   appears now on slide: Grok BotClaude Code
+   note: קליק: Grok Bot ו-Claude Code צועדים קדימה ולוחצים ידיים. שני הכלים שעשו את העבודה.
+   note: השקף נשאר על המסך בזמן מחיאות הכפיים. אם צריך את ה-QR לשאלות, חוזרים שקף אחד אחורה.
+   note: אחרי מחיאות הכפיים: קליק לשקף הסיום של הכנס.
+   (did not advance, pressing again)
+
+[42] Thank you · curtain call | s1 | deck step 1/1 | presenter: slide 42 "קליק 1 מתוך 1"
+   ON SCREEN LINE: על המסך עכשיוGrok Bot Claude Code
+   appears now on slide: Grok BotClaude Code
+   note: קליק: Grok Bot ו-Claude Code צועדים קדימה ולוחצים ידיים. שני הכלים שעשו את העבודה.
+   note: השקף נשאר על המסך בזמן מחיאות הכפיים. אם צריך את ה-QR לשאלות, חוזרים שקף אחד אחורה.
+   note: אחרי מחיאות הכפיים: קליק לשקף הסיום של הכנס.
+   (did not advance, pressing again)
+
+[42] Thank you · curtain call | s1 | deck step 1/1 | presenter: slide 42 "קליק 1 מתוך 1"
+   ON SCREEN LINE: על המסך עכשיוGrok Bot Claude Code
+   appears now on slide: Grok BotClaude Code
+   note: קליק: Grok Bot ו-Claude Code צועדים קדימה ולוחצים ידיים. שני הכלים שעשו את העבודה.
+   note: השקף נשאר על המסך בזמן מחיאות הכפיים. אם צריך את ה-QR לשאלות, חוזרים שקף אחד אחורה.
+   note: אחרי מחיאות הכפיים: קליק לשקף הסיום של הכנס.
+   (did not advance, pressing again)
+
+[42] Thank you · curtain call | s1 | deck step 1/1 | presenter: slide 42 "קליק 1 מתוך 1"
+   ON SCREEN LINE: על המסך עכשיוGrok Bot Claude Code
+   appears now on slide: Grok BotClaude Code
+   note: קליק: Grok Bot ו-Claude Code צועדים קדימה ולוחצים ידיים. שני הכלים שעשו את העבודה.
+   note: השקף נשאר על המסך בזמן מחיאות הכפיים. אם צריך את ה-QR לשאלות, חוזרים שקף אחד אחורה.
+   note: אחרי מחיאות הכפיים: קליק לשקף הסיום של הכנס.
+   (did not advance, pressing again)
+
+[42] Thank you · curtain call | s1 | deck step 1/1 | presenter: slide 42 "קליק 1 מתוך 1"
+   ON SCREEN LINE: על המסך עכשיוGrok Bot Claude Code
+   appears now on slide: Grok BotClaude Code
+   note: קליק: Grok Bot ו-Claude Code צועדים קדימה ולוחצים ידיים. שני הכלים שעשו את העבודה.
+   note: השקף נשאר על המסך בזמן מחיאות הכפיים. אם צריך את ה-QR לשאלות, חוזרים שקף אחד אחורה.
+   note: אחרי מחיאות הכפיים: קליק לשקף הסיום של הכנס.
+   (did not advance, pressing again)
+
+[42] Thank you · curtain call | s1 | deck step 1/1 | presenter: slide 42 "קליק 1 מתוך 1"
+   ON SCREEN LINE: על המסך עכשיוGrok Bot Claude Code
+   appears now on slide: Grok BotClaude Code
+   note: קליק: Grok Bot ו-Claude Code צועדים קדימה ולוחצים ידיים. שני הכלים שעשו את העבודה.
+   note: השקף נשאר על המסך בזמן מחיאות הכפיים. אם צריך את ה-QR לשאלות, חוזרים שקף אחד אחורה.
+   note: אחרי מחיאות הכפיים: קליק לשקף הסיום של הכנס.
+   (did not advance, pressing again)
+
+[42] Thank you · curtain call | s1 | deck step 1/1 | presenter: slide 42 "קליק 1 מתוך 1"
+   ON SCREEN LINE: על המסך עכשיוGrok Bot Claude Code
+   appears now on slide: Grok BotClaude Code
+   note: קליק: Grok Bot ו-Claude Code צועדים קדימה ולוחצים ידיים. שני הכלים שעשו את העבודה.
+   note: השקף נשאר על המסך בזמן מחיאות הכפיים. אם צריך את ה-QR לשאלות, חוזרים שקף אחד אחורה.
+   note: אחרי מחיאות הכפיים: קליק לשקף הסיום של הכנס.
+   (did not advance, pressing again)
+
+[42] Thank you · curtain call | s1 | deck step 1/1 | presenter: slide 42 "קליק 1 מתוך 1"
+   ON SCREEN LINE: על המסך עכשיוGrok Bot Claude Code
+   appears now on slide: Grok BotClaude Code
+   note: קליק: Grok Bot ו-Claude Code צועדים קדימה ולוחצים ידיים. שני הכלים שעשו את העבודה.
+   note: השקף נשאר על המסך בזמן מחיאות הכפיים. אם צריך את ה-QR לשאלות, חוזרים שקף אחד אחורה.
+   note: אחרי מחיאות הכפיים: קליק לשקף הסיום של הכנס.
+   (did not advance, pressing again)
+
+[42] Thank you · curtain call | s1 | deck step 1/1 | presenter: slide 42 "קליק 1 מתוך 1"
+   ON SCREEN LINE: על המסך עכשיוGrok Bot Claude Code
+   appears now on slide: Grok BotClaude Code
+   note: קליק: Grok Bot ו-Claude Code צועדים קדימה ולוחצים ידיים. שני הכלים שעשו את העבודה.
+   note: השקף נשאר על המסך בזמן מחיאות הכפיים. אם צריך את ה-QR לשאלות, חוזרים שקף אחד אחורה.
+   note: אחרי מחיאות הכפיים: קליק לשקף הסיום של הכנס.
+   (did not advance, pressing again)
+
+[42] Thank you · curtain call | s1 | deck step 1/1 | presenter: slide 42 "קליק 1 מתוך 1"
+   ON SCREEN LINE: על המסך עכשיוGrok Bot Claude Code
+   appears now on slide: Grok BotClaude Code
+   note: קליק: Grok Bot ו-Claude Code צועדים קדימה ולוחצים ידיים. שני הכלים שעשו את העבודה.
+   note: השקף נשאר על המסך בזמן מחיאות הכפיים. אם צריך את ה-QR לשאלות, חוזרים שקף אחד אחורה.
+   note: אחרי מחיאות הכפיים: קליק לשקף הסיום של הכנס.
+   (did not advance, pressing again)
+
+[42] Thank you · curtain call | s1 | deck step 1/1 | presenter: slide 42 "קליק 1 מתוך 1"
+   ON SCREEN LINE: על המסך עכשיוGrok Bot Claude Code
+   appears now on slide: Grok BotClaude Code
+   note: קליק: Grok Bot ו-Claude Code צועדים קדימה ולוחצים ידיים. שני הכלים שעשו את העבודה.
+   note: השקף נשאר על המסך בזמן מחיאות הכפיים. אם צריך את ה-QR לשאלות, חוזרים שקף אחד אחורה.
+   note: אחרי מחיאות הכפיים: קליק לשקף הסיום של הכנס.
+   (did not advance, pressing again)
+
+[42] Thank you · curtain call | s1 | deck step 1/1 | presenter: slide 42 "קליק 1 מתוך 1"
+   ON SCREEN LINE: על המסך עכשיוGrok Bot Claude Code
+   appears now on slide: Grok BotClaude Code
+   note: קליק: Grok Bot ו-Claude Code צועדים קדימה ולוחצים ידיים. שני הכלים שעשו את העבודה.
+   note: השקף נשאר על המסך בזמן מחיאות הכפיים. אם צריך את ה-QR לשאלות, חוזרים שקף אחד אחורה.
+   note: אחרי מחיאות הכפיים: קליק לשקף הסיום של הכנס.
+   (did not advance, pressing again)
+
+[42] Thank you · curtain call | s1 | deck step 1/1 | presenter: slide 42 "קליק 1 מתוך 1"
+   ON SCREEN LINE: על המסך עכשיוGrok Bot Claude Code
+   appears now on slide: Grok BotClaude Code
+   note: קליק: Grok Bot ו-Claude Code צועדים קדימה ולוחצים ידיים. שני הכלים שעשו את העבודה.
+   note: השקף נשאר על המסך בזמן מחיאות הכפיים. אם צריך את ה-QR לשאלות, חוזרים שקף אחד אחורה.
+   note: אחרי מחיאות הכפיים: קליק לשקף הסיום של הכנס.
+   (did not advance, pressing again)
+
+[42] Thank you · curtain call | s1 | deck step 1/1 | presenter: slide 42 "קליק 1 מתוך 1"
+   ON SCREEN LINE: על המסך עכשיוGrok Bot Claude Code
+   appears now on slide: Grok BotClaude Code
+   note: קליק: Grok Bot ו-Claude Code צועדים קדימה ולוחצים ידיים. שני הכלים שעשו את העבודה.
+   note: השקף נשאר על המסך בזמן מחיאות הכפיים. אם צריך את ה-QR לשאלות, חוזרים שקף אחד אחורה.
+   note: אחרי מחיאות הכפיים: קליק לשקף הסיום של הכנס.
+   (did not advance, pressing again)
+
+[42] Thank you · curtain call | s1 | deck step 1/1 | presenter: slide 42 "קליק 1 מתוך 1"
+   ON SCREEN LINE: על המסך עכשיוGrok Bot Claude Code
+   appears now on slide: Grok BotClaude Code
+   note: קליק: Grok Bot ו-Claude Code צועדים קדימה ולוחצים ידיים. שני הכלים שעשו את העבודה.
+   note: השקף נשאר על המסך בזמן מחיאות הכפיים. אם צריך את ה-QR לשאלות, חוזרים שקף אחד אחורה.
+   note: אחרי מחיאות הכפיים: קליק לשקף הסיום של הכנס.
+   (did not advance, pressing again)
+
+[42] Thank you · curtain call | s1 | deck step 1/1 | presenter: slide 42 "קליק 1 מתוך 1"
+   ON SCREEN LINE: על המסך עכשיוGrok Bot Claude Code
+   appears now on slide: Grok BotClaude Code
+   note: קליק: Grok Bot ו-Claude Code צועדים קדימה ולוחצים ידיים. שני הכלים שעשו את העבודה.
+   note: השקף נשאר על המסך בזמן מחיאות הכפיים. אם צריך את ה-QR לשאלות, חוזרים שקף אחד אחורה.
+   note: אחרי מחיאות הכפיים: קליק לשקף הסיום של הכנס.
+   (did not advance, pressing again)
+
+[42] Thank you · curtain call | s1 | deck step 1/1 | presenter: slide 42 "קליק 1 מתוך 1"
+   ON SCREEN LINE: על המסך עכשיוGrok Bot Claude Code
+   appears now on slide: Grok BotClaude Code
+   note: קליק: Grok Bot ו-Claude Code צועדים קדימה ולוחצים ידיים. שני הכלים שעשו את העבודה.
+   note: השקף נשאר על המסך בזמן מחיאות הכפיים. אם צריך את ה-QR לשאלות, חוזרים שקף אחד אחורה.
+   note: אחרי מחיאות הכפיים: קליק לשקף הסיום של הכנס.
+   (did not advance, pressing again)
+
+[42] Thank you · curtain call | s1 | deck step 1/1 | presenter: slide 42 "קליק 1 מתוך 1"
+   ON SCREEN LINE: על המסך עכשיוGrok Bot Claude Code
+   appears now on slide: Grok BotClaude Code
+   note: קליק: Grok Bot ו-Claude Code צועדים קדימה ולוחצים ידיים. שני הכלים שעשו את העבודה.
+   note: השקף נשאר על המסך בזמן מחיאות הכפיים. אם צריך את ה-QR לשאלות, חוזרים שקף אחד אחורה.
+   note: אחרי מחיאות הכפיים: קליק לשקף הסיום של הכנס.
+   (did not advance, pressing again)
+
+[42] Thank you · curtain call | s1 | deck step 1/1 | presenter: slide 42 "קליק 1 מתוך 1"
+   ON SCREEN LINE: על המסך עכשיוGrok Bot Claude Code
+   appears now on slide: Grok BotClaude Code
+   note: קליק: Grok Bot ו-Claude Code צועדים קדימה ולוחצים ידיים. שני הכלים שעשו את העבודה.
+   note: השקף נשאר על המסך בזמן מחיאות הכפיים. אם צריך את ה-QR לשאלות, חוזרים שקף אחד אחורה.
+   note: אחרי מחיאות הכפיים: קליק לשקף הסיום של הכנס.
+   (did not advance, pressing again)
+
+[42] Thank you · curtain call | s1 | deck step 1/1 | presenter: slide 42 "קליק 1 מתוך 1"
+   ON SCREEN LINE: על המסך עכשיוGrok Bot Claude Code
+   appears now on slide: Grok BotClaude Code
+   note: קליק: Grok Bot ו-Claude Code צועדים קדימה ולוחצים ידיים. שני הכלים שעשו את העבודה.
+   note: השקף נשאר על המסך בזמן מחיאות הכפיים. אם צריך את ה-QR לשאלות, חוזרים שקף אחד אחורה.
+   note: אחרי מחיאות הכפיים: קליק לשקף הסיום של הכנס.
+   (did not advance, pressing again)
+
+[42] Thank you · curtain call | s1 | deck step 1/1 | presenter: slide 42 "קליק 1 מתוך 1"
+   ON SCREEN LINE: על המסך עכשיוGrok Bot Claude Code
+   appears now on slide: Grok BotClaude Code
+   note: קליק: Grok Bot ו-Claude Code צועדים קדימה ולוחצים ידיים. שני הכלים שעשו את העבודה.
+   note: השקף נשאר על המסך בזמן מחיאות הכפיים. אם צריך את ה-QR לשאלות, חוזרים שקף אחד אחורה.
+   note: אחרי מחיאות הכפיים: קליק לשקף הסיום של הכנס.
+   (did not advance, pressing again)
+
+[42] Thank you · curtain call | s1 | deck step 1/1 | presenter: slide 42 "קליק 1 מתוך 1"
+   ON SCREEN LINE: על המסך עכשיוGrok Bot Claude Code
+   appears now on slide: Grok BotClaude Code
+   note: קליק: Grok Bot ו-Claude Code צועדים קדימה ולוחצים ידיים. שני הכלים שעשו את העבודה.
+   note: השקף נשאר על המסך בזמן מחיאות הכפיים. אם צריך את ה-QR לשאלות, חוזרים שקף אחד אחורה.
+   note: אחרי מחיאות הכפיים: קליק לשקף הסיום של הכנס.
+   (did not advance, pressing again)
+
+[42] Thank you · curtain call | s1 | deck step 1/1 | presenter: slide 42 "קליק 1 מתוך 1"
+   ON SCREEN LINE: על המסך עכשיוGrok Bot Claude Code
+   appears now on slide: Grok BotClaude Code
+   note: קליק: Grok Bot ו-Claude Code צועדים קדימה ולוחצים ידיים. שני הכלים שעשו את העבודה.
+   note: השקף נשאר על המסך בזמן מחיאות הכפיים. אם צריך את ה-QR לשאלות, חוזרים שקף אחד אחורה.
+   note: אחרי מחיאות הכפיים: קליק לשקף הסיום של הכנס.
+   (did not advance, pressing again)
+
+[42] Thank you · curtain call | s1 | deck step 1/1 | presenter: slide 42 "קליק 1 מתוך 1"
+   ON SCREEN LINE: על המסך עכשיוGrok Bot Claude Code
+   appears now on slide: Grok BotClaude Code
+   note: קליק: Grok Bot ו-Claude Code צועדים קדימה ולוחצים ידיים. שני הכלים שעשו את העבודה.
+   note: השקף נשאר על המסך בזמן מחיאות הכפיים. אם צריך את ה-QR לשאלות, חוזרים שקף אחד אחורה.
+   note: אחרי מחיאות הכפיים: קליק לשקף הסיום של הכנס.
+   (did not advance, pressing again)
+
+[42] Thank you · curtain call | s1 | deck step 1/1 | presenter: slide 42 "קליק 1 מתוך 1"
+   ON SCREEN LINE: על המסך עכשיוGrok Bot Claude Code
+   appears now on slide: Grok BotClaude Code
+   note: קליק: Grok Bot ו-Claude Code צועדים קדימה ולוחצים ידיים. שני הכלים שעשו את העבודה.
+   note: השקף נשאר על המסך בזמן מחיאות הכפיים. אם צריך את ה-QR לשאלות, חוזרים שקף אחד אחורה.
+   note: אחרי מחיאות הכפיים: קליק לשקף הסיום של הכנס.
+   (did not advance, pressing again)
+
+[42] Thank you · curtain call | s1 | deck step 1/1 | presenter: slide 42 "קליק 1 מתוך 1"
+   ON SCREEN LINE: על המסך עכשיוGrok Bot Claude Code
+   appears now on slide: Grok BotClaude Code
+   note: קליק: Grok Bot ו-Claude Code צועדים קדימה ולוחצים ידיים. שני הכלים שעשו את העבודה.
+   note: השקף נשאר על המסך בזמן מחיאות הכפיים. אם צריך את ה-QR לשאלות, חוזרים שקף אחד אחורה.
+   note: אחרי מחיאות הכפיים: קליק לשקף הסיום של הכנס.
+   (did not advance, pressing again)
+
+[42] Thank you · curtain call | s1 | deck step 1/1 | presenter: slide 42 "קליק 1 מתוך 1"
+   ON SCREEN LINE: על המסך עכשיוGrok Bot Claude Code
+   appears now on slide: Grok BotClaude Code
+   note: קליק: Grok Bot ו-Claude Code צועדים קדימה ולוחצים ידיים. שני הכלים שעשו את העבודה.
+   note: השקף נשאר על המסך בזמן מחיאות הכפיים. אם צריך את ה-QR לשאלות, חוזרים שקף אחד אחורה.
+   note: אחרי מחיאות הכפיים: קליק לשקף הסיום של הכנס.
+   (did not advance, pressing again)
+
+[42] Thank you · curtain call | s1 | deck step 1/1 | presenter: slide 42 "קליק 1 מתוך 1"
+   ON SCREEN LINE: על המסך עכשיוGrok Bot Claude Code
+   appears now on slide: Grok BotClaude Code
+   note: קליק: Grok Bot ו-Claude Code צועדים קדימה ולוחצים ידיים. שני הכלים שעשו את העבודה.
+   note: השקף נשאר על המסך בזמן מחיאות הכפיים. אם צריך את ה-QR לשאלות, חוזרים שקף אחד אחורה.
+   note: אחרי מחיאות הכפיים: קליק לשקף הסיום של הכנס.
+   (did not advance, pressing again)
+
+[42] Thank you · curtain call | s1 | deck step 1/1 | presenter: slide 42 "קליק 1 מתוך 1"
+   ON SCREEN LINE: על המסך עכשיוGrok Bot Claude Code
+   appears now on slide: Grok BotClaude Code
+   note: קליק: Grok Bot ו-Claude Code צועדים קדימה ולוחצים ידיים. שני הכלים שעשו את העבודה.
+   note: השקף נשאר על המסך בזמן מחיאות הכפיים. אם צריך את ה-QR לשאלות, חוזרים שקף אחד אחורה.
+   note: אחרי מחיאות הכפיים: קליק לשקף הסיום של הכנס.
+   (did not advance, pressing again)
+
+[42] Thank you · curtain call | s1 | deck step 1/1 | presenter: slide 42 "קליק 1 מתוך 1"
+   ON SCREEN LINE: על המסך עכשיוGrok Bot Claude Code
+   appears now on slide: Grok BotClaude Code
+   note: קליק: Grok Bot ו-Claude Code צועדים קדימה ולוחצים ידיים. שני הכלים שעשו את העבודה.
+   note: השקף נשאר על המסך בזמן מחיאות הכפיים. אם צריך את ה-QR לשאלות, חוזרים שקף אחד אחורה.
+   note: אחרי מחיאות הכפיים: קליק לשקף הסיום של הכנס.
+   (did not advance, pressing again)
+
+[42] Thank you · curtain call | s1 | deck step 1/1 | presenter: slide 42 "קליק 1 מתוך 1"
+   ON SCREEN LINE: על המסך עכשיוGrok Bot Claude Code
+   appears now on slide: Grok BotClaude Code
+   note: קליק: Grok Bot ו-Claude Code צועדים קדימה ולוחצים ידיים. שני הכלים שעשו את העבודה.
+   note: השקף נשאר על המסך בזמן מחיאות הכפיים. אם צריך את ה-QR לשאלות, חוזרים שקף אחד אחורה.
+   note: אחרי מחיאות הכפיים: קליק לשקף הסיום של הכנס.
+   (did not advance, pressing again)
+
+[42] Thank you · curtain call | s1 | deck step 1/1 | presenter: slide 42 "קליק 1 מתוך 1"
+   ON SCREEN LINE: על המסך עכשיוGrok Bot Claude Code
+   appears now on slide: Grok BotClaude Code
+   note: קליק: Grok Bot ו-Claude Code צועדים קדימה ולוחצים ידיים. שני הכלים שעשו את העבודה.
+   note: השקף נשאר על המסך בזמן מחיאות הכפיים. אם צריך את ה-QR לשאלות, חוזרים שקף אחד אחורה.
+   note: אחרי מחיאות הכפיים: קליק לשקף הסיום של הכנס.
+   (did not advance, pressing again)
+
+[42] Thank you · curtain call | s1 | deck step 1/1 | presenter: slide 42 "קליק 1 מתוך 1"
+   ON SCREEN LINE: על המסך עכשיוGrok Bot Claude Code
+   appears now on slide: Grok BotClaude Code
+   note: קליק: Grok Bot ו-Claude Code צועדים קדימה ולוחצים ידיים. שני הכלים שעשו את העבודה.
+   note: השקף נשאר על המסך בזמן מחיאות הכפיים. אם צריך את ה-QR לשאלות, חוזרים שקף אחד אחורה.
+   note: אחרי מחיאות הכפיים: קליק לשקף הסיום של הכנס.
+   (did not advance, pressing again)
+
+[42] Thank you · curtain call | s1 | deck step 1/1 | presenter: slide 42 "קליק 1 מתוך 1"
+   ON SCREEN LINE: על המסך עכשיוGrok Bot Claude Code
+   appears now on slide: Grok BotClaude Code
+   note: קליק: Grok Bot ו-Claude Code צועדים קדימה ולוחצים ידיים. שני הכלים שעשו את העבודה.
+   note: השקף נשאר על המסך בזמן מחיאות הכפיים. אם צריך את ה-QR לשאלות, חוזרים שקף אחד אחורה.
+   note: אחרי מחיאות הכפיים: קליק לשקף הסיום של הכנס.
+   (did not advance, pressing again)
+
+[42] Thank you · curtain call | s1 | deck step 1/1 | presenter: slide 42 "קליק 1 מתוך 1"
+   ON SCREEN LINE: על המסך עכשיוGrok Bot Claude Code
+   appears now on slide: Grok BotClaude Code
+   note: קליק: Grok Bot ו-Claude Code צועדים קדימה ולוחצים ידיים. שני הכלים שעשו את העבודה.
+   note: השקף נשאר על המסך בזמן מחיאות הכפיים. אם צריך את ה-QR לשאלות, חוזרים שקף אחד אחורה.
+   note: אחרי מחיאות הכפיים: קליק לשקף הסיום של הכנס.
+   (did not advance, pressing again)
+
+[42] Thank you · curtain call | s1 | deck step 1/1 | presenter: slide 42 "קליק 1 מתוך 1"
+   ON SCREEN LINE: על המסך עכשיוGrok Bot Claude Code
+   appears now on slide: Grok BotClaude Code
+   note: קליק: Grok Bot ו-Claude Code צועדים קדימה ולוחצים ידיים. שני הכלים שעשו את העבודה.
+   note: השקף נשאר על המסך בזמן מחיאות הכפיים. אם צריך את ה-QR לשאלות, חוזרים שקף אחד אחורה.
+   note: אחרי מחיאות הכפיים: קליק לשקף הסיום של הכנס.
+   (did not advance, pressing again)
+
+[42] Thank you · curtain call | s1 | deck step 1/1 | presenter: slide 42 "קליק 1 מתוך 1"
+   ON SCREEN LINE: על המסך עכשיוGrok Bot Claude Code
+   appears now on slide: Grok BotClaude Code
+   note: קליק: Grok Bot ו-Claude Code צועדים קדימה ולוחצים ידיים. שני הכלים שעשו את העבודה.
+   note: השקף נשאר על המסך בזמן מחיאות הכפיים. אם צריך את ה-QR לשאלות, חוזרים שקף אחד אחורה.
+   note: אחרי מחיאות הכפיים: קליק לשקף הסיום של הכנס.
+   (did not advance, pressing again)
+
+[42] Thank you · curtain call | s1 | deck step 1/1 | presenter: slide 42 "קליק 1 מתוך 1"
+   ON SCREEN LINE: על המסך עכשיוGrok Bot Claude Code
+   appears now on slide: Grok BotClaude Code
+   note: קליק: Grok Bot ו-Claude Code צועדים קדימה ולוחצים ידיים. שני הכלים שעשו את העבודה.
+   note: השקף נשאר על המסך בזמן מחיאות הכפיים. אם צריך את ה-QR לשאלות, חוזרים שקף אחד אחורה.
+   note: אחרי מחיאות הכפיים: קליק לשקף הסיום של הכנס.
+   (did not advance, pressing again)
+
+[42] Thank you · curtain call | s1 | deck step 1/1 | presenter: slide 42 "קליק 1 מתוך 1"
+   ON SCREEN LINE: על המסך עכשיוGrok Bot Claude Code
+   appears now on slide: Grok BotClaude Code
+   note: קליק: Grok Bot ו-Claude Code צועדים קדימה ולוחצים ידיים. שני הכלים שעשו את העבודה.
+   note: השקף נשאר על המסך בזמן מחיאות הכפיים. אם צריך את ה-QR לשאלות, חוזרים שקף אחד אחורה.
+   note: אחרי מחיאות הכפיים: קליק לשקף הסיום של הכנס.
+   (did not advance, pressing again)
+
+[42] Thank you · curtain call | s1 | deck step 1/1 | presenter: slide 42 "קליק 1 מתוך 1"
+   ON SCREEN LINE: על המסך עכשיוGrok Bot Claude Code
+   appears now on slide: Grok BotClaude Code
+   note: קליק: Grok Bot ו-Claude Code צועדים קדימה ולוחצים ידיים. שני הכלים שעשו את העבודה.
+   note: השקף נשאר על המסך בזמן מחיאות הכפיים. אם צריך את ה-QR לשאלות, חוזרים שקף אחד אחורה.
+   note: אחרי מחיאות הכפיים: קליק לשקף הסיום של הכנס.
+   (did not advance, pressing again)
+
+[42] Thank you · curtain call | s1 | deck step 1/1 | presenter: slide 42 "קליק 1 מתוך 1"
+   ON SCREEN LINE: על המסך עכשיוGrok Bot Claude Code
+   appears now on slide: Grok BotClaude Code
+   note: קליק: Grok Bot ו-Claude Code צועדים קדימה ולוחצים ידיים. שני הכלים שעשו את העבודה.
+   note: השקף נשאר על המסך בזמן מחיאות הכפיים. אם צריך את ה-QR לשאלות, חוזרים שקף אחד אחורה.
+   note: אחרי מחיאות הכפיים: קליק לשקף הסיום של הכנס.
+   (did not advance, pressing again)
+
+[42] Thank you · curtain call | s1 | deck step 1/1 | presenter: slide 42 "קליק 1 מתוך 1"
+   ON SCREEN LINE: על המסך עכשיוGrok Bot Claude Code
+   appears now on slide: Grok BotClaude Code
+   note: קליק: Grok Bot ו-Claude Code צועדים קדימה ולוחצים ידיים. שני הכלים שעשו את העבודה.
+   note: השקף נשאר על המסך בזמן מחיאות הכפיים. אם צריך את ה-QR לשאלות, חוזרים שקף אחד אחורה.
+   note: אחרי מחיאות הכפיים: קליק לשקף הסיום של הכנס.
+   (did not advance, pressing again)
+
+[42] Thank you · curtain call | s1 | deck step 1/1 | presenter: slide 42 "קליק 1 מתוך 1"
+   ON SCREEN LINE: על המסך עכשיוGrok Bot Claude Code
+   appears now on slide: Grok BotClaude Code
+   note: קליק: Grok Bot ו-Claude Code צועדים קדימה ולוחצים ידיים. שני הכלים שעשו את העבודה.
+   note: השקף נשאר על המסך בזמן מחיאות הכפיים. אם צריך את ה-QR לשאלות, חוזרים שקף אחד אחורה.
+   note: אחרי מחיאות הכפיים: קליק לשקף הסיום של הכנס.
+   (did not advance, pressing again)

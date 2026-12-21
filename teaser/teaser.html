@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>Three Gates · teaser</title>
+<!--
+  The social teaser for the keynote, drawn on one canvas from the deck's own art. 22 seconds (31 with ?slow), two shapes:
+    teaser.html          tall, 1080x1920 (Reels, LinkedIn mobile)
+    teaser.html?fmt=h    wide, 1920x1080
+  It sells the question, not the answer: no Gate Card, no gate names, no results, no Grok Bot interface.
+
+  One frame, to check:   teaser.html?t=20.5      teaser.html?fmt=h&t=20.5
+  The cover image:       teaser.html?cover       teaser.html?fmt=h&cover
+  Every line of text is in TEXT below, with its place in each shape. Change a line there and export again.
+  Export: window.exportFrames(url) posts every frame as a JPEG to a local receiver; frames2mp4.swift joins them.
+-->
+<style>
+@font-face{font-family:'Heebo';src:url('../fonts/Heebo-Thin.ttf') format('truetype');font-weight:100}
+@font-face{font-family:'Heebo';src:url('../fonts/Heebo-Light.ttf') format('truetype');font-weight:300}
+@font-face{font-family:'Heebo';src:url('../fonts/Heebo-Regular.ttf') format('truetype');font-weight:400}
+@font-face{font-family:'Heebo';src:url('../fonts/Heebo-Medium.ttf') format('truetype');font-weight:500}
+@font-face{font-family:'ElmsSans';src:url('../fonts/ElmsSans-VariableFont_wght.ttf') format('truetype');font-weight:100 900}
+html,body{margin:0;height:100%;background:#111;display:flex;align-items:center;justify-content:center;overflow:hidden}
+canvas{flex:none;background:#050506;box-shadow:0 0 0 1px #333}
+</style>
+</head>
+<body>
+<canvas id="c" dir="rtl"></canvas>
+<script>
+(async function(){
+  var WIDE = /[?&]fmt=h/.test(location.search), K = WIDE ? 'h' : 'v';
+  var W = WIDE ? 1920 : 1080, H = WIDE ? 1080 : 1920, FPS = 30;
+  /* The pace. Every beat is written on the original 31-second clock (CUTS); PACE says when each beat starts in the film that is
+     actually shown. The default is the tight 22-second cut; ?slow gives the first, 31-second one. */
+  var CUTS = [0, 3.7, 7.2, 10.8, 14.2, 18.6, 22.8, 26.2, 31];
+  var PACE = /[?&]slow/.test(location.search) ? CUTS : [0, 2.5, 5.0, 7.6, 10.0, 13.2, 16.0, 18.2, 22];
+  var DUR = PACE[PACE.length - 1];
+  function warp(tn){ for (var i = 1; i < PACE.length; i++) if (tn <= PACE[i] || i === PACE.length - 1) return CUTS[i - 1] + (tn - PACE[i - 1]) / (PACE[i] - PACE[i - 1]) * (CUTS[i] - CUTS[i - 1]); }
+  var INK = '#050506', PAPER = '#F4F4F1', LIME = '#D6F225', DIM = 'rgba(244,244,241,.72)';
+
+  /* Every line. `at` = when it appears (seconds). { } = lime. v / h = [x, y, size] in the tall and the wide shape;
+     a shape can carry its own wording (vs / hs), and a line with no place in a shape is not drawn there. */
+  var TEXT = {
+    four:  { out: 3.7, lines: [
+      { at: 0.15,  w: 300, s: 'ארבעה טרמינלים.',  v: [540, 400, 96],  h: [520, 190, 84] },
+      { at: 0.85,  w: 300, s: 'ו{אני} אחד.',       v: [540, 522, 96],  h: [520, 292, 84] }] },
+    test:  { out: 7.2, lines: [
+      { at: 3.9,   w: 300, s: 'אז יצאתי',          v: [540, 330, 96],  h: [520, 230, 84] },
+      { at: 4.5,   w: 300, s: 'ל{טיסת ניסוי}.',    v: [540, 452, 96],  h: [520, 332, 84] }] },
+    hook:  { out: 10.8, lines: [
+      { at: 7.4,   w: 300, s: 'נתתי לסוכני AI',    v: [540, 560, 94],  h: [520, 300, 84] },
+      { at: 8.0,   w: 300, s: 'לבנות {במקומי}.',   v: [540, 682, 94],  h: [520, 402, 84] }] },
+    scary: { out: 14.2, lines: [
+      { at: 11.0,  w: 100, s: 'מדהים.',            v: [540, 470, 128], h: [960, 250, 112] },
+      { at: 12.0,  w: 300, s: '{וגם קצת מפחיד.}',  v: [540, 612, 92],  h: [960, 352, 76] }] },
+    ask:   { out: 18.6, lines: [
+      { at: 14.4,  w: 300, s: 'הסוכנים כבר יודעים לטוס.', dim: true, v: [540, 300, 52], h: [960, 122, 44] },
+      { at: 15.0,  w: 100, s: '{לאן} תהליך העיצוב', hs: '{לאן} תהליך העיצוב יכול להגיע?', v: [540, 424, 98], h: [960, 216, 88] },
+      { at: 15.3,  w: 100, s: 'יכול להגיע?',        v: [540, 540, 98] }] },
+    name:  { out: 22.8, lines: [
+      { at: 18.8,  w: 100, s: 'שלושת {השערים}', hs: 'שלושת {השערים} של המעצב', v: [540, 350, 108], h: [960, 188, 100] },
+      { at: 19.05, w: 100, s: 'של המעצב',           v: [540, 466, 108] },
+      { at: 19.5,  w: 300, s: 'לאן תהליך העיצוב הולך כשהסוכנים בונים', dim: true, v: [540, 530, 36], h: [960, 254, 38] }] },
+    who:   { out: 26.2, lines: [
+      { at: 22.95, w: 100, s: 'דניאל בוארון',       v: [540, 330, 118], h: [600, 500, 132] },
+      { at: 23.4,  w: 300, s: 'מייסד Design AI', dim: true, v: [540, 436, 48], h: [600, 596, 50] }] },
+    end:   { lines: [
+      { at: 27.9,  w: 300, s: '16.12 · הבימה, תל אביב', v: [540, 905, 58],  h: [960, 446, 50] },
+      { at: 28.1,  w: 100, s: 'שלושת {השערים} של המעצב', v: [540, 1050, 72], h: [960, 594, 78] },
+      { at: 28.3,  w: 300, s: 'לאן תהליך העיצוב הולך כשהסוכנים בונים', dim: true, v: [540, 1126, 37], h: [960, 662, 36] },
+      { at: 28.6,  w: 300, s: 'נתראה שם.',          v: [540, 1290, 62], h: [960, 806, 54] }] }
+  };
+  /* where things sit in each shape */
+  var L = WIDE
+    ? { dots: [960, 298], logoSmall: 226, card: { y: 330, lw: 460 }, wave: { h: 1060, cx: 1390 } }
+    : { dots: [540, 574], logoSmall: 300, card: { y: 770, lw: 500 }, wave: { h: 1421, cx: 540 } };
+
+  var cv = document.getElementById('c'); cv.width = W; cv.height = H; var x = cv.getContext('2d');
+  cv.style.aspectRatio = W + ' / ' + H; cv.style.height = 'min(96vh, calc(96vw * ' + H + ' / ' + W + '))';   // on screen only: fit the window, keep the shape
+  function img(src){ return new Promise(function(ok, no){ var i = new Image(); i.onload = function(){ ok(i); }; i.onerror = no; i.src = src; }); }
+  async function vid(src){ var v = document.createElement('video'); v.muted = true; v.playsInline = true; v.src = URL.createObjectURL(await (await fetch(src)).blob()); await new Promise(function(ok){ v.addEventListener('loadeddata', ok, { once: true }); }); return v; }
+  async function seek(v, t){ if (Math.abs(v.currentTime - t) > 0.012){ v.currentTime = t; await new Promise(function(ok){ v.addEventListener('seeked', ok, { once: true }); }); } }
+
+  /* Tall: the full-size stills, cropped (the loops are too small to enlarge). Wide: the animated loops at their own size. */
+  var A = { gates: await img('../scenes/25-empty-cockpit-three-gates.png'), logo: await img('../assets/logo.svg'), wave: await vid('../assets/captain-wave.mp4') };
+  var PLATES = { four: '01-airport-four-terminals', test: '23-test-flight', phone: '24-away-with-phone', cockpit: '03-empty-cockpit' };
+  for (var k in PLATES) A[k] = WIDE ? await vid('../scenes/loops/' + PLATES[k] + '.mp4') : await img('../scenes/' + PLATES[k] + '.png');
+  await Promise.all(['100 100px Heebo', '300 100px Heebo', '400 100px Heebo', '100 100px ElmsSans', '200 100px ElmsSans'].map(function(f){ return document.fonts.load(f, 'אAI8'); }));
+
+  function clamp(v){ return Math.max(0, Math.min(1, v)); }
+  function ease(a, b, t){ var k = clamp((t - a) / (b - a)); return k * k * (3 - 2 * k); }
+  function easeIn(a, b, t){ var k = clamp((t - a) / (b - a)); return k * k * k; }
+  function lerp(a, b, k){ return a + (b - a) * k; }
+
+  /* draw a still or a video frame so that its point (ax, ay), 0..1, lands on canvas (cx, cy); zoom 1 = it exactly fills the height */
+  function plate(src, zoom, ax, ay, cx, cy, alpha){
+    var sw = src.videoWidth || src.naturalWidth, sh = src.videoHeight || src.naturalHeight, s = H / sh * zoom;
+    x.globalAlpha = alpha; x.drawImage(src, cx - ax * sw * s, cy - ay * sh * s, sw * s, sh * s); x.globalAlpha = 1;
+  }
+  async function scene(key, t, t0, t1, tall, wide){          // a beat's picture: fades in over the one before it, with a slow push-in
+    var p = WIDE ? wide : tall, k = (t - t0) / (t1 - t0), a = t0 ? ease(t0, t0 + 0.55, t) : ease(0, 0.6, t);
+    if (WIDE) await seek(A[key], (t - t0) % (A[key].duration - 0.1));
+    plate(A[key], lerp(p[0], p[1], k), p[2], p[3], p[2] * W, p[3] * H, a);
+  }
+  function shade(top, alpha){ var g = x.createLinearGradient(0, 0, 0, top); g.addColorStop(0, 'rgba(5,5,6,' + alpha + ')'); g.addColorStop(1, 'rgba(5,5,6,0)'); x.fillStyle = g; x.fillRect(0, 0, W, top); }
+
+  /* one line, centred on its x, right to left; the { } part in lime */
+  function line(l, t, out){
+    var p = l[K]; if (!p) return;
+    var a = ease(l.at, l.at + 0.5, t) * (out ? 1 - ease(out - 0.35, out, t) : 1); if (a <= 0) return;
+    var parts = (l[K + 's'] || l.s).split(/[{}]/);
+    x.font = l.w + ' ' + p[2] + 'px Heebo'; x.direction = 'rtl'; x.textAlign = 'right'; x.textBaseline = 'alphabetic';
+    var widths = parts.map(function(q){ return x.measureText(q).width; }), total = widths.reduce(function(s, v){ return s + v; }, 0);
+    var px = p[0] + total / 2, py = p[1] + (1 - ease(l.at, l.at + 0.6, t)) * 26;
+    x.globalAlpha = a; x.shadowColor = INK; x.shadowBlur = 26;
+    parts.forEach(function(q, i){ x.fillStyle = i % 2 ? LIME : (l.dim ? DIM : PAPER); x.fillText(q, px, py); px -= widths[i]; });
+    x.shadowBlur = 0; x.globalAlpha = 1;
+  }
+  function lines(g, t){ g.lines.forEach(function(l){ line(l, t, g.out); }); }
+
+  var STARS = []; (function(){ var s = 7; function r(){ s = (s * 16807) % 2147483647; return s / 2147483647; } for (var i = 0; i < 80; i++) STARS.push([r() * W, r() * H * 0.85, 0.8 + r() * 1.6, r() * 6.28]); })();
+  function stars(t, alpha){ STARS.forEach(function(s){ x.globalAlpha = alpha * (0.35 + 0.35 * Math.sin(t * 2.2 + s[3]) + 0.3); x.fillStyle = PAPER; x.beginPath(); x.arc(s[0], s[1], s[2], 0, 6.283); x.fill(); }); x.globalAlpha = 1; }
+  function logo(cx, cy, w, alpha){ var h = w * A.logo.height / A.logo.width; x.globalAlpha = alpha; x.drawImage(A.logo, cx - w / 2, cy - h / 2, w, h); x.globalAlpha = 1; }
+
+  /* the end card's first line: the logo, and "8.0" on the same line (left to right) */
+  function brand(cy, lw, t, at){
+    var lh = lw * A.logo.height / A.logo.width, fs = lh * 0.95, gap = lw * 0.07;
+    x.font = '200 ' + fs + 'px ElmsSans'; x.direction = 'ltr'; x.textAlign = 'left'; x.textBaseline = 'alphabetic';
+    var tw = x.measureText('8.0').width, left = W / 2 - (lw + gap + tw) / 2;
+    var a = ease(at, at + 0.5, t);
+    x.globalAlpha = a; x.fillStyle = LIME; x.fillText('8.0', left + lw + gap, cy - lh / 2 + lh * 0.8); x.globalAlpha = 1;
+    return left + lw / 2;                                     // where the logo's centre ends up
+  }
+
+  /* the logo sits between the two larger gates: this point of the gates still */
+  var LX = 0.5, LY = 0.365;
+  function gatesAt(z){ return H / 2 + (LY - 0.5) * H * z; }
+
+  async function draw(tn){
+    var t = warp(tn);
+    x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1; x.globalCompositeOperation = 'source-over'; x.fillStyle = INK; x.fillRect(0, 0, W, H);
+
+    /* 1 · four terminals, and one of me */
+    if (t < 4.3){ await scene('four', t, 0, 4.3, [1.02, 1.1, 0.665, 0.5], [1.03, 1.08, 0.6, 0.62]); shade(H * 0.42, 0.5); lines(TEXT.four, t); }
+    /* 2 · the test flight */
+    if (t >= 3.7 && t < 7.8){ await scene('test', t, 3.7, 7.8, [1.02, 1.1, 0.82, 0.5], [1.03, 1.08, 0.76, 0.56]); shade(H * 0.4, 0.5 * ease(3.7, 4.3, t)); lines(TEXT.test, t); }
+    /* 3 · away from the cockpit, the planes fly without him */
+    if (t >= 7.2 && t < 11.4){ await scene('phone', t, 7.2, 11.4, [1.02, 1.11, 0.795, 0.5], [1.03, 1.08, 0.78, 0.62]); shade(H * 0.43, 0.5 * ease(7.2, 7.8, t)); lines(TEXT.hook, t); }
+    /* 4 · the empty cockpit */
+    if (t >= 10.8 && t < 14.8){ await scene('cockpit', t, 10.8, 14.8, [1.04, 1.13, 0.5, 0.5], [1.03, 1.09, 0.5, 0.5]); shade(H * 0.4, 0.5 * ease(10.8, 11.4, t)); lines(TEXT.scary, t); }
+    /* 5 + 6 · the runway and the three gates: the question, then the name of the talk */
+    if (t >= 14.2 && t < 23.4){
+      var z = lerp(1.0, 1.06, (t - 14.2) / 9.2), a = ease(14.2, 14.75, t);
+      plate(A.gates, z, 0.5, 0.5, W / 2, H / 2, a);
+      logo(W / 2, gatesAt(z), L.logoSmall * z, a * ease(14.9, 15.5, t));
+      shade(H * 0.36, 0.5 * a);
+      lines(TEXT.ask, t); lines(TEXT.name, t);
+      for (var d = 0; d < 3; d++){                             // three gates, one after the other
+        var at = 19.9 + d * 0.4, da = ease(at, at + 0.3, t) * (1 - ease(22.45, 22.8, t)); if (da <= 0) continue;
+        x.globalAlpha = da; x.fillStyle = LIME; x.beginPath(); x.arc(L.dots[0] + (1 - d) * 46, L.dots[1], 9 * (1 + 0.7 * (1 - ease(at, at + 0.45, t))), 0, 6.283); x.fill(); x.globalAlpha = 1;
+      }
+    }
+    /* 7 · Daniel waves */
+    if (t >= 22.8 && t < 26.8){
+      var a7 = ease(22.8, 23.35, t);
+      x.globalAlpha = a7; x.fillStyle = INK; x.fillRect(0, 0, W, H); x.globalAlpha = 1; stars(t, a7);
+      await seek(A.wave, 0.9 + (t - 22.8) * 1.0);
+      var vh = L.wave.h, vw = vh * 1080 / 1920;
+      x.globalAlpha = a7; x.globalCompositeOperation = 'lighten'; x.drawImage(A.wave, L.wave.cx - vw / 2, H - vh + 26, vw, vh); x.globalCompositeOperation = 'source-over'; x.globalAlpha = 1;
+      lines(TEXT.who, t);
+    }
+    /* 8 · through the gates to the logo, and the end card */
+    if (t >= 26.2){
+      var a8 = ease(26.2, 26.6, t), k = easeIn(26.4, 27.7, t), z8 = lerp(1.06, 6.2, k), y0 = gatesAt(1.06), out = ease(27.15, 27.8, t);
+      x.globalAlpha = a8; x.fillStyle = INK; x.fillRect(0, 0, W, H); x.globalAlpha = 1;
+      plate(A.gates, z8, LX, LY, W / 2, y0, a8 * (1 - out));
+      stars(t, out * 0.9);
+      var settle = ease(27.3, 28.0, t), lx = brand(L.card.y, L.card.lw, t, 27.85);
+      logo(lerp(W / 2, lx, settle), lerp(y0, L.card.y, settle), lerp(lerp(L.logoSmall * 1.06, W * 0.92, k), L.card.lw, settle), a8);
+      lines(TEXT.end, t);
+    }
+  }
+
+  /* ── the cover image: the name of the talk over the three gates, and where and when. Kept inside the middle 4:5 of the tall shape, which is what a profile grid shows. ── */
+  var COVER = WIDE
+    ? { z: 1.0, dy: 0,  title: [{ w: 100, s: 'שלושת {השערים} של המעצב', h: [960, 188, 100] }, { w: 300, dim: true, s: 'לאן תהליך העיצוב הולך כשהסוכנים בונים', h: [960, 254, 38] }], dots: [960, 298], brand: [930, 300], date: [960, 1010, 42], shade: 780 }
+    : { z: 1.08, dy: 70, title: [{ w: 100, s: 'שלושת {השערים}', v: [540, 400, 108] }, { w: 100, s: 'של המעצב', v: [540, 516, 108] }, { w: 300, dim: true, s: 'לאן תהליך העיצוב הולך כשהסוכנים בונים', v: [540, 582, 37] }], dots: [540, 628], brand: [1436, 340], date: [540, 1532, 46], shade: 1200 };
+  async function cover(){
+    var c = COVER, T = 99;
+    x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1; x.globalCompositeOperation = 'source-over'; x.fillStyle = INK; x.fillRect(0, 0, W, H);
+    plate(A.gates, c.z, 0.5, 0.5, W / 2, H / 2 + c.dy, 1);
+    shade(H * 0.38, 0.55);                                    // no logo between the gates here: the cover names the conference once, at the bottom
+    var g = x.createLinearGradient(0, c.shade, 0, H); g.addColorStop(0, 'rgba(5,5,6,0)'); g.addColorStop(0.36, 'rgba(5,5,6,.92)'); g.addColorStop(1, 'rgba(5,5,6,.97)'); x.fillStyle = g; x.fillRect(0, c.shade, W, H - c.shade);
+    c.title.forEach(function(l){ l.at = -9; line(l, T); });
+    for (var d = 0; d < 3; d++){ x.fillStyle = LIME; x.beginPath(); x.arc(c.dots[0] + (1 - d) * 46, c.dots[1], 9, 0, 6.283); x.fill(); }
+    logo(brand(c.brand[0], c.brand[1], T, 0), c.brand[0], c.brand[1], 1);
+    var dl = { at: -9, w: 300, s: '16.12 · הבימה, תל אביב' }; dl[K] = c.date; line(dl, T);
+  }
+  window.exportCover = async function(base, name){
+    await cover();
+    var blob = await new Promise(function(ok){ cv.toBlob(ok, 'image/png'); });
+    var r = await fetch(base + name, { method: 'POST', body: blob }); return r.status + ' ' + Math.round(blob.size / 1024) + 'k';
+  };
+
+  /* ── watching and exporting ── */
+  window.teaser = { draw: draw, DUR: DUR, FPS: FPS, frames: DUR * FPS, W: W, H: H };
+  window.exportFrames = async function(base){
+    window.exportState = { done: 0, total: DUR * FPS, error: null };
+    try {
+      for (var i = 0; i < DUR * FPS; i++){
+        await draw(i / FPS);
+        var blob = await new Promise(function(ok){ cv.toBlob(ok, 'image/jpeg', 0.96); });
+        var r = await fetch(base + 'f' + String(i + 1).padStart(4, '0') + '.jpg', { method: 'POST', body: blob });
+        if (!r.ok) throw new Error('receiver said ' + r.status + ' on frame ' + i);
+        window.exportState.done = i + 1;
+      }
+    } catch (e){ window.exportState.error = String(e); }
+  };
+
+  if (/[?&]cover/.test(location.search)){ await cover(); window.teaserReady = true; return; }
+  var one = (location.search.match(/[?&]t=([0-9.]+)/) || [])[1];
+  if (one){ await draw(+one); window.teaserReady = true; return; }
+  if (/[?&]hold/.test(location.search)){ await draw(0); window.teaserReady = true; return; }
+  var t0 = performance.now(), busy = false;
+  (function loop(now){ requestAnimationFrame(loop); if (busy) return; busy = true; draw(((now - t0) / 1000) % (DUR + 0.8)).then(function(){ busy = false; }); })(t0);
+  window.teaserReady = true;
+})();
+</script>
+</body>
+</html>

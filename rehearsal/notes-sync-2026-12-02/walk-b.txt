@@ -1,0 +1,102 @@
+
+[11] Stage · The meeting: three tickets | s0 | deck step 0/0 | presenter: slide 11 ""
+   note: מכאן מתחילים. פגישה אחת עם מנהל המוצר, שלוש בעיות במוצר. השקף רץ לבד, בערך שמונה שניות.
+   note: ה-PM שלי ב-Grok Bot מקשיב לשיחה. בסופה יש שלושה טיקטים ב-Linear, אחד לכל בעיה, ואף אחד לא 
+   note: קליק: הסרטון.
+
+[12] V1 · The meeting | s0 | deck step 0/1 | presenter: slide 12 "קליק 0 מתוך 1"
+   video {"t":5.8,"d":40.4,"paused":false,"ended":false} | caption: 
+   note: ככה זה מתחיל. פגישה רגילה ב-Zoom: ה-PM שלי מביא שלוש בעיות במוצר.
+   note: Grok Bot יושב בשיחה ומקשיב. כשהיא נגמרת הוא מסכם ופותח שלושה טיקטים, והם מגיעים אליי לטלפו
+   note: בסרטון יש קול: ה-PM מדבר באנגלית, עם כתוביות בעברית. בזמן שהוא מדבר אני שותק.
+   upnext: בקליק הבאהפגישה נגמרה. העבודה לא.
+
+[12] V1 · The meeting | clip-ended | deck step 1/1 | presenter: slide 12 "קליק 1 מתוך 1"
+   video {"t":40.4,"d":40.4,"paused":true,"ended":true} | caption: 
+   appears now on slide: הפגישה נגמרה. העבודה לא.
+   note: קליק בסוף הסרטון: הפגישה נגמרה. העבודה לא.
+   note: שלוש בעיות, שלושה טיקטים. אני אעקוב עכשיו אחרי אחד מהם, ה-Help Center, מההתחלה ועד הסוף. ש
+   note: משקף G0 ועד ההודעה למפתח כתוב בסרגל למעלה "1 מתוך 3", כדי שהקהל יזכור שיש עוד שניים. התג נ
+
+[13] Stage · The research: something to decide on | s0 | deck step 0/0 | presenter: slide 13 ""
+   note: לפני השער הראשון: המחקר. שלושת הטיקטים מחכים, וסוכן המחקר מביא לכל אחד שלושה מסכים של מוצר
+   note: זו המחשה, לא חלק מהריצה המצולמת. קליק: הסרטון.
+
+[14] V1c · The research (illustration) | s0 | deck step 0/1 | presenter: slide 14 "קליק 0 מתוך 1"
+   video {"t":5.9,"d":24.4,"paused":false,"ended":false} | caption: 
+   note: לפני שמחליטים אם לבנות, יש עוד תחנה: המחקר. מה אחרים כבר בנו.
+   note: זו המחשה. בריצה שצילמתי דילגתי על השלב הזה, אז אני מראה אותו בנפרד. המסכים אמיתיים, מ-Mobb
+   note: לכל אחד משלושת הטיקטים: שלושה מסכים של מוצרים אחרים, ותובנה אחת.
+   note: Help Center: שתי גישות, חיפוש קודם או קטגוריות קודם. Download report: כפתור אחד, ושניים מת
+   upnext: בקליק הבאתשעה מסכים. שלוש תובנות.
+
+[14] V1c · The research (illustration) | clip-ended | deck step 1/1 | presenter: slide 14 "קליק 1 מתוך 1"
+   video {"t":24.4,"d":24.4,"paused":true,"ended":true} | caption: 
+   appears now on slide: תשעה מסכים. שלוש תובנות.
+   note: קליק בסוף הסרטון: תשעה מסכים. שלוש תובנות.
+   note: עם זה מגיעים לשער הראשון.
+
+[15] G0 · Is this worth building? | s0 | deck step 0/1 | presenter: slide 15 "קליק 0 מתוך 1"
+   note: מתחילים עם ה-Help Center. היום יש בתפריט קישור שמוביל לעמוד שכתוב בו Coming Soon. מי שלוחץ
+   note: שער ראשון. שאלה אחת: שווה לבנות את זה?
+   note: מה אני צריך לראות כדי לענות: מה בפנים, מה בחוץ, ואילו החלטות פתוחות.
+   upnext: בקליק הבאובמקביל: ה"כן" שלי בשער הזה היה לשלושת הפיצ'רים יחד, לא רק ל-Help Center.
+
+[15] G0 · Is this worth building? | s1 | deck step 1/1 | presenter: slide 15 "קליק 1 מתוך 1"
+   appears now on slide: כן ¦ כןעוברים לעיצוב
+   note: ובמקביל: ה"כן" שלי בשער הזה היה לשלושת הפיצ'רים יחד, לא רק ל-Help Center.
+
+[16] V2 · The room (G0) | s0 | deck step 0/2 | presenter: slide 16 "קליק 0 מתוך 2"
+   video {"t":2.3,"d":22.4,"paused":false,"ended":false} | caption: ה־PM מביא היקף: מה בפנים ומה בחוץ
+   note: החדר של צוות המוצר. ה-PM מביא היקף: מה בפנים, מה בחוץ, וארבע החלטות פתוחות.
+   note: אני עונה מהטלפון: כן, לכל הארבע, ומנמק פעמיים. עמודי מאמר נכנסים, כי חיפוש שאין ממנו מה לפ
+   note: ה-PM רושם את G0 ומעביר את הטיקט ל-In Design.
+   note: קליק 1: ״כן״ והסיבה הראשונה. קליק 2: הסיבה השנייה. (בסוף הסרטון שניהם עולים לבד.)
+
+[16] V2 · The room (G0) | clip-ended | deck step 2/2 | presenter: slide 16 "קליק 2 מתוך 2"
+   video {"t":22.4,"d":22.4,"paused":true,"ended":true} | caption: השער עבר. התור עובר למעצב.
+   appears now on slide: ← ״קומפוננטה אחת משותפת. שלוש נפרדות מתרחקות.״
+   note: החדר של צוות המוצר. ה-PM מביא היקף: מה בפנים, מה בחוץ, וארבע החלטות פתוחות.
+   note: אני עונה מהטלפון: כן, לכל הארבע, ומנמק פעמיים. עמודי מאמר נכנסים, כי חיפוש שאין ממנו מה לפ
+   note: ה-PM רושם את G0 ומעביר את הטיקט ל-In Design.
+   note: קליק 1: ״כן״ והסיבה הראשונה. קליק 2: הסיבה השנייה. (בסוף הסרטון שניהם עולים לבד.)
+
+[17] G1 · Three directions. I pick one. | s0 | deck step 0/1 | presenter: slide 17 "קליק 0 מתוך 1"
+   note: שער שני. האם זה הכיוון?
+   note: ה-Product Designer הציע שלושה. רשת קטגוריות: מכריחה אותי לדפדף בדיוק כשאני תקוע. מבנה של d
+   upnext: בקליק הבאאני בוחר באמצעי. חיפוש גדול, ומיד מתחתיו המאמרים. השאלה קודם. זה השיקול שאני לא מ
+
+[17] G1 · Three directions. I pick one. | s1 | deck step 1/1 | presenter: slide 17 "קליק 1 מתוך 1"
+   appears now on slide: כן ¦ כןClaude Code בונה
+   note: קליק: אני בוחר באמצעי. חיפוש גדול, ומיד מתחתיו המאמרים. השאלה קודם. זה השיקול שאני לא מעבי
+   note: Figma זה כבר לא המקום שבו אני מייצר. זה המקום שבו אני מחליט.
+   note: ולפעמים אני בכלל מדלג על Figma. אני מבקש לינק ל-prototype חי, ומחליט עליו. השער אותו שער, 
+   note: ובמקביל: כמה דקות אחר כך בחרתי כיוון גם ל-Download button ול-Empty results. שלוש הודעות, א
+
+[18] V3 · Three directions (G1) | s0 | deck step 0/1 | presenter: slide 18 "קליק 0 מתוך 1"
+   video {"t":2.3,"d":26.4,"paused":false,"ended":false} | caption: המעצב מביא שלושה כיוונים, עם היתרון והמחיר של כל אחד
+   note: בסרטון: ה-Product Designer מביא לחדר שלושה כיוונים, עם היתרון והמחיר של כל אחד. רואים אותם
+   note: מכאן Claude Code קורא את הכיוון שנבחר מתוך Figma, ובונה ממנו.
+   upnext: בקליק הבאכן.
+
+[18] V3 · Three directions (G1) | clip-ended | deck step 1/1 | presenter: slide 18 "קליק 1 מתוך 1"
+   video {"t":26.4,"d":26.4,"paused":true,"ended":true} | caption: ב־Figma הכיוון מסומן כמאושר. מתחילים לבנות.
+   appears now on slide: כן
+   note: קליק בסוף הסרטון: כן.
+
+[19] Stage · Grok Bot starts Claude Code on my Mac | s0 | deck step 0/0 | presenter: slide 19 ""
+   note: אחרי שבחרתי כיוון, ה-PM שלי ב-Grok Bot פותח את Claude Code אצלי ב-Mac ומדביק לו את המשימה:
+   note: Claude Code קורא, מציג תוכנית ומחכה ל-go שלי.
+   note: קליק: הסרטון. זה מה שקרה על המסך.
+
+[20] V3b · The build | s0 | deck step 0/0 | presenter: slide 20 ""
+   video {"t":5.9,"d":31.9,"paused":false,"ended":false} | caption: ה־prompt נוחת בטרמינל. מימין העמוד הישן: Coming Soon
+   note: אחרי שבחרתי כיוון, הבוט פותח את Claude Code אצלי ב-Mac. כמו בפתיחה, לא אני פתחתי אותו.
+   note: Claude Code קורא את הטיקט ואת הכיוון, מציג תוכנית ומחכה. אני אומר go מהטלפון. הוא בונה, וה
+   note: שימו לב לשורה המסומנת בתוכנית: הוא אומר לי שבנתונים יש 12 מאמרים, ולא 8 כמו בעיצוב. הוא לא
+
+[20] V3b · The build | clip-ended | deck step 0/0 | presenter: slide 20 ""
+   video {"t":31.9,"d":31.9,"paused":true,"ended":true} | caption: העמוד עלה. מהבחירה ב־Figma לעמוד חי.
+   note: אחרי שבחרתי כיוון, הבוט פותח את Claude Code אצלי ב-Mac. כמו בפתיחה, לא אני פתחתי אותו.
+   note: Claude Code קורא את הטיקט ואת הכיוון, מציג תוכנית ומחכה. אני אומר go מהטלפון. הוא בונה, וה
+   note: שימו לב לשורה המסומנת בתוכנית: הוא אומר לי שבנתונים יש 12 מאמרים, ולא 8 כמו בעיצוב. הוא לא

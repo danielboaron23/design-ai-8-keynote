@@ -1,0 +1,608 @@
+{
+ "n": 41,
+ "errors": [
+  "Failed to load resource: the server responded with a status of 404 (File not found) http://localhost:4180/favicon.ico",
+  "Failed to load resource: the server responded with a status of 404 (File not found) http://localhost:4180/favicon.ico"
+ ],
+ "report": [
+  {
+   "k": 1,
+   "active": true,
+   "steps": 0,
+   "title": "Opening · where can the design process go",
+   "idx": 1,
+   "on": 0,
+   "all": 0,
+   "broken": [],
+   "video": {
+    "src": "25-empty-cockpit-three-gates.mp4",
+    "ready": 4,
+    "w": 1912
+   }
+  },
+  {
+   "k": 2,
+   "active": true,
+   "steps": 0,
+   "title": "Daniel Boaron",
+   "idx": 2,
+   "on": 0,
+   "all": 0,
+   "broken": [],
+   "video": null
+  },
+  {
+   "k": 3,
+   "active": true,
+   "steps": 2,
+   "title": "Four terminals. One of me.",
+   "idx": 3,
+   "on": 3,
+   "all": 3,
+   "broken": [],
+   "video": {
+    "src": "01-airport-four-terminals.mp4",
+    "ready": 4,
+    "w": 1912
+   }
+  },
+  {
+   "k": 4,
+   "active": true,
+   "steps": 1,
+   "title": "Test flight",
+   "idx": 4,
+   "on": 1,
+   "all": 1,
+   "broken": [],
+   "video": {
+    "src": "23-test-flight.mp4",
+    "ready": 4,
+    "w": 1912
+   }
+  },
+  {
+   "k": 5,
+   "active": true,
+   "steps": 1,
+   "title": "Five personal agents. Pick one.",
+   "idx": 5,
+   "on": 2,
+   "all": 2,
+   "broken": [],
+   "video": null
+  },
+  {
+   "k": 6,
+   "active": true,
+   "steps": 3,
+   "title": "What is Grok Bot",
+   "idx": 6,
+   "on": 3,
+   "all": 3,
+   "broken": [],
+   "video": null
+  },
+  {
+   "k": 7,
+   "active": true,
+   "steps": 1,
+   "title": "A team feeds them. I decide three times.",
+   "idx": 7,
+   "on": 2,
+   "all": 2,
+   "broken": [],
+   "video": {
+    "src": "02-boarding.mp4",
+    "ready": 4,
+    "w": 1912
+   }
+  },
+  {
+   "k": 8,
+   "active": true,
+   "steps": 0,
+   "title": "DESIGNERS ___",
+   "idx": 8,
+   "on": 0,
+   "all": 0,
+   "broken": [],
+   "video": {
+    "src": "19-departure-board.mp4",
+    "ready": 4,
+    "w": 1912
+   }
+  },
+  {
+   "k": 9,
+   "active": true,
+   "steps": 2,
+   "title": "Claude Code lives in the repo. My work doesn't.",
+   "idx": 9,
+   "on": 3,
+   "all": 3,
+   "broken": [],
+   "video": {
+    "src": "12-hangar-and-outside.mp4",
+    "ready": 4,
+    "w": 1912
+   }
+  },
+  {
+   "k": 10,
+   "active": true,
+   "steps": 0,
+   "title": "V1b · The first screen",
+   "idx": 10,
+   "on": 0,
+   "all": 0,
+   "broken": [],
+   "video": {
+    "src": "v1b-terminal.mp4",
+    "ready": 4,
+    "w": 1920
+   }
+  },
+  {
+   "k": 11,
+   "active": true,
+   "steps": 0,
+   "title": "Amazing. And a little scary.",
+   "idx": 11,
+   "on": 0,
+   "all": 0,
+   "broken": [],
+   "video": {
+    "src": "03-empty-cockpit.mp4",
+    "ready": 4,
+    "w": 1912
+   }
+  },
+  {
+   "k": 12,
+   "active": true,
+   "steps": 1,
+   "title": "Agents do the work. I hold the gates.",
+   "idx": 12,
+   "on": 4,
+   "all": 4,
+   "broken": [],
+   "video": {
+    "src": "04-cockpit-thesis.mp4",
+    "ready": 4,
+    "w": 1912
+   }
+  },
+  {
+   "k": 13,
+   "active": true,
+   "steps": 3,
+   "title": "The interface. The power. The decision.",
+   "idx": 13,
+   "on": 8,
+   "all": 8,
+   "broken": [],
+   "video": {
+    "src": "05-crew-plane.mp4",
+    "ready": 4,
+    "w": 1912
+   }
+  },
+  {
+   "k": 14,
+   "active": true,
+   "steps": 0,
+   "title": "One feature. Three stops.",
+   "idx": 14,
+   "on": 0,
+   "all": 0,
+   "broken": [],
+   "video": {
+    "src": "06-route-map.mp4",
+    "ready": 4,
+    "w": 1912
+   }
+  },
+  {
+   "k": 15,
+   "active": true,
+   "steps": 1,
+   "title": "V1 · The meeting",
+   "idx": 15,
+   "on": 1,
+   "all": 1,
+   "broken": [],
+   "video": {
+    "src": "v1-meeting.mp4",
+    "ready": 4,
+    "w": 1920
+   }
+  },
+  {
+   "k": 16,
+   "active": true,
+   "steps": 1,
+   "title": "V1c · The research (illustration)",
+   "idx": 16,
+   "on": 1,
+   "all": 1,
+   "broken": [],
+   "video": {
+    "src": "v1c-research.mp4",
+    "ready": 4,
+    "w": 1920
+   }
+  },
+  {
+   "k": 17,
+   "active": true,
+   "steps": 0,
+   "title": "G0 · Is this worth building?",
+   "idx": 17,
+   "on": 0,
+   "all": 0,
+   "broken": [],
+   "video": {
+    "src": "07-g0-runway.mp4",
+    "ready": 4,
+    "w": 1912
+   }
+  },
+  {
+   "k": 18,
+   "active": true,
+   "steps": 2,
+   "title": "V2 · The room (G0)",
+   "idx": 18,
+   "on": 2,
+   "all": 2,
+   "broken": [],
+   "video": {
+    "src": "v2-g0-room.mp4",
+    "ready": 4,
+    "w": 1920
+   }
+  },
+  {
+   "k": 19,
+   "active": true,
+   "steps": 1,
+   "title": "G1 · Three directions. I pick one.",
+   "idx": 19,
+   "on": 3,
+   "all": 3,
+   "broken": [],
+   "video": {
+    "src": "08-g1-three-routes.mp4",
+    "ready": 4,
+    "w": 1912
+   }
+  },
+  {
+   "k": 20,
+   "active": true,
+   "steps": 1,
+   "title": "V3 · Three directions (G1)",
+   "idx": 20,
+   "on": 1,
+   "all": 1,
+   "broken": [],
+   "video": {
+    "src": "v3-g1-keyframe.mp4",
+    "ready": 4,
+    "w": 1920
+   }
+  },
+  {
+   "k": 21,
+   "active": true,
+   "steps": 0,
+   "title": "V3b · The build",
+   "idx": 21,
+   "on": 0,
+   "all": 0,
+   "broken": [],
+   "video": {
+    "src": "v3b-build.mp4",
+    "ready": 4,
+    "w": 1920
+   }
+  },
+  {
+   "k": 22,
+   "active": true,
+   "steps": 1,
+   "title": "Not a mockup. A pull request.",
+   "idx": 22,
+   "on": 1,
+   "all": 1,
+   "broken": [],
+   "video": {
+    "src": "13-blueprint-vs-plane.mp4",
+    "ready": 4,
+    "w": 1912
+   }
+  },
+  {
+   "k": 23,
+   "active": true,
+   "steps": 0,
+   "title": "V5 · It checks itself",
+   "idx": 23,
+   "on": 0,
+   "all": 0,
+   "broken": [],
+   "video": {
+    "src": "v5-checks.mp4",
+    "ready": 4,
+    "w": 1920
+   }
+  },
+  {
+   "k": 24,
+   "active": true,
+   "steps": 1,
+   "title": "V6 · Your review",
+   "idx": 24,
+   "on": 1,
+   "all": 1,
+   "broken": [],
+   "video": {
+    "src": "v6-review.mp4",
+    "ready": 4,
+    "w": 1920
+   }
+  },
+  {
+   "k": 25,
+   "active": true,
+   "steps": 3,
+   "title": "Every review comment is a training session.",
+   "idx": 25,
+   "on": 3,
+   "all": 3,
+   "broken": [],
+   "video": {
+    "src": "14-logbook.mp4",
+    "ready": 4,
+    "w": 1912
+   }
+  },
+  {
+   "k": 26,
+   "active": true,
+   "steps": 0,
+   "title": "G2 · Ready for dev?",
+   "idx": 26,
+   "on": 0,
+   "all": 0,
+   "broken": [],
+   "video": {
+    "src": "09-g2-approach.mp4",
+    "ready": 4,
+    "w": 1912
+   }
+  },
+  {
+   "k": 27,
+   "active": true,
+   "steps": 1,
+   "title": "V7 · The handoff",
+   "idx": 27,
+   "on": 1,
+   "all": 1,
+   "broken": [],
+   "video": {
+    "src": "v7-handoff.mp4",
+    "ready": 4,
+    "w": 1920
+   }
+  },
+  {
+   "k": 28,
+   "active": true,
+   "steps": 0,
+   "title": "The handoff message",
+   "idx": 28,
+   "on": 0,
+   "all": 0,
+   "broken": [],
+   "video": {
+    "src": "15-handoff.mp4",
+    "ready": 4,
+    "w": 1912
+   }
+  },
+  {
+   "k": 29,
+   "active": true,
+   "steps": 1,
+   "title": "V4 · Three at once",
+   "idx": 29,
+   "on": 1,
+   "all": 1,
+   "broken": [],
+   "video": {
+    "src": "v4-parallel.mp4",
+    "ready": 4,
+    "w": 1920
+   }
+  },
+  {
+   "k": 30,
+   "active": true,
+   "steps": 0,
+   "title": "3 features, ready for dev at the same time",
+   "idx": 30,
+   "on": 0,
+   "all": 0,
+   "broken": [],
+   "video": {
+    "src": "10-three-planes-one-tower.mp4",
+    "ready": 4,
+    "w": 1912
+   }
+  },
+  {
+   "k": 31,
+   "active": true,
+   "steps": 3,
+   "title": "What I saw",
+   "idx": 31,
+   "on": 4,
+   "all": 4,
+   "broken": [],
+   "video": {
+    "src": "24-away-with-phone.mp4",
+    "ready": 4,
+    "w": 1912
+   }
+  },
+  {
+   "k": 32,
+   "active": true,
+   "steps": 6,
+   "title": "The Gate Card",
+   "idx": 32,
+   "on": 6,
+   "all": 6,
+   "broken": [],
+   "video": {
+    "src": "17-the-gate.mp4",
+    "ready": 4,
+    "w": 1912
+   }
+  },
+  {
+   "k": 33,
+   "active": true,
+   "steps": 3,
+   "title": "Good gate, bad gate",
+   "idx": 33,
+   "on": 3,
+   "all": 3,
+   "broken": [],
+   "video": {
+    "src": "17-the-gate.mp4",
+    "ready": 4,
+    "w": 1912
+   }
+  },
+  {
+   "k": 34,
+   "active": true,
+   "steps": 4,
+   "title": "Watch → Correct → Skill → Routine",
+   "idx": 34,
+   "on": 8,
+   "all": 8,
+   "broken": [],
+   "video": {
+    "src": "16-training-stairs.mp4",
+    "ready": 4,
+    "w": 1912
+   }
+  },
+  {
+   "k": 35,
+   "active": true,
+   "steps": 0,
+   "title": "DESIGNERS BUILD",
+   "idx": 35,
+   "on": 0,
+   "all": 0,
+   "broken": [],
+   "video": {
+    "src": "19-departure-board.mp4",
+    "ready": 4,
+    "w": 1912
+   }
+  },
+  {
+   "k": 36,
+   "active": true,
+   "steps": 1,
+   "title": "The next design system isn't only components. It's gates.",
+   "idx": 36,
+   "on": 1,
+   "all": 1,
+   "broken": [],
+   "video": {
+    "src": "11-dawn-at-the-gate.mp4",
+    "ready": 4,
+    "w": 1912
+   }
+  },
+  {
+   "k": 37,
+   "active": true,
+   "steps": 3,
+   "title": "Pick one workflow. Write three gates. This week.",
+   "idx": 37,
+   "on": 3,
+   "all": 3,
+   "broken": [],
+   "video": {
+    "src": "11-dawn-at-the-gate.mp4",
+    "ready": 4,
+    "w": 1912
+   }
+  },
+  {
+   "k": 38,
+   "active": true,
+   "steps": 1,
+   "title": "V8 · Closing",
+   "idx": 38,
+   "on": 1,
+   "all": 1,
+   "broken": [],
+   "video": {
+    "src": "21-takeoff-at-dawn.mp4",
+    "ready": 4,
+    "w": 1912
+   }
+  },
+  {
+   "k": 39,
+   "active": true,
+   "steps": 0,
+   "title": "QR · Gate Card and resources",
+   "idx": 39,
+   "on": 0,
+   "all": 0,
+   "broken": [],
+   "video": {
+    "src": "21-takeoff-at-dawn.mp4",
+    "ready": 4,
+    "w": 1912
+   }
+  },
+  {
+   "k": 40,
+   "active": true,
+   "steps": 1,
+   "title": "Thank you · curtain call",
+   "idx": 40,
+   "on": 1,
+   "all": 1,
+   "broken": [],
+   "video": {
+    "src": "22-curtain-call.mp4",
+    "ready": 4,
+    "w": 1912
+   }
+  },
+  {
+   "k": 41,
+   "active": true,
+   "steps": 0,
+   "title": "Design AI 8.0 · today's speakers",
+   "idx": 41,
+   "on": 0,
+   "all": 0,
+   "broken": [],
+   "video": null
+  }
+ ]
+}
